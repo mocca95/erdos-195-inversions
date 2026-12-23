@@ -1,0 +1,3 @@
+126 schedules. Fours of cases 1, 2 and containing 0: (22020, 50578, 1638)
+Minimum ratio 131/26 descent steps 32 affine margin 343/13000
+Invalid certificates rejected 5
