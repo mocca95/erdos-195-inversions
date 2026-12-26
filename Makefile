@@ -21,3 +21,16 @@ paper:
 	SOURCE_DATE_EPOCH=1798066800 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build paper.tex >build/latex1.log
 	SOURCE_DATE_EPOCH=1798066800 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build paper.tex >build/latex2.log
 	cp build/paper.pdf output/pdf/paper.pdf
+
+.PHONY: cuts cut-tests cut-paper
+all: cuts
+cuts: cut-tests cut-paper
+cut-tests:
+	mkdir -p build
+	$(PYTHON) -B cut_tests.py >build/cut_results.txt
+	diff -u cut_checks.txt build/cut_results.txt
+cut-paper:
+	mkdir -p build output/pdf
+	SOURCE_DATE_EPOCH=1798243200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build cuts.tex >build/cuts1.log
+	SOURCE_DATE_EPOCH=1798243200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build cuts.tex >build/cuts2.log
+	cp build/cuts.pdf output/pdf/cuts.pdf

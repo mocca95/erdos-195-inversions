@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183950}
+\definecolor{sea}{HTML}{006762}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Long steps beyond a finite cut},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 195 \quad $\cdot$ \quad Long steps beyond a finite cut}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ap}{\mathcal A}
+\newcommand{\inv}{\mathcal I}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\B}[1]{B_{#1}}
+\newcommand{\ord}{\prec}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea} ERD\H OS PROBLEM 195 \quad / \quad PARTIAL RESULT \hfill 26 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} Long steps beyond a finite cut\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+Let an ordered prefix of $m=O(r)$ distinct integers cover $[-r,r]$.
+Suppose it covers a sufficiently long but fixed interval there in $o(r)$ entries.
+In every continuation over the remaining points of a sufficiently large
+\emph{linear} window, either there are $\Omega(r)$ crossing fours
+with pairwise disjoint last three terms, or the continuation alone contains
+$\Omega(r^2)$ ordered three-term progressions of step $\Omega(r)$ in magnitude.
+We give uniform bounds for growing $m/r$. The main ingredient is a stability
+theorem for orders with holes and few long triples, obtained by applying a
+large sieve estimate to the order ranks. The question whether four terms
+are inevitable in every listing of $\mathbb Z$ remains open.
+
+\section{The cut and the conclusion}
+
+Write $\B R=[-R,R]\cap\Z$. An ordered progression has distinct terms
+$a,a+d,\ldots$ in occurrence order, with either sign of $d$. Indices need
+only increase. Erd\H os problem 195 asks for the maximum length forced
+in every bijection $\mathbb N_0\to\Z$ \cite{problem}. Three is forced
+\cite{degs}. Indeed, after the first entry $a$, avoiding three would put
+$a+2^{j+1}$ before $a+2^j$ for every $j\ge0$. Five can be avoided \cite{aden}.
+
+Let $P$ be a word of $m$ distinct integers containing $\B r$, where
+$r\ge1$ is integral. Entries of $P$ can be arbitrarily far away. Put
+\[
+ C=m/r,\qquad k=2^{\lceil\log_2(32768\log(4C))\rceil},\qquad H=512k ,
+\]
+where $\log$ denotes natural logarithm. Fix an interval $I$ of $H$
+consecutive integers in $\B r$. Write $t$ for the least prefix length
+covering $I$. Append an arbitrary total order of $S=\B{4N}\setminus P$,
+the \emph{tail}, for a positive integer $N$. A crossing is an ordered four
+\[
+ a,\ b,\ c=2b-a,\ d=3b-2a
+\]
+with $a\in I$, $b$ in $P$ after position $t$, and $c,d\in S$. Let $\rho$
+be the minimum size of a set meeting all the triples $\{b,c,d\}$ of
+crossings. First terms are never charged.
+\begin{thm}\label{main}
+There is an absolute $A\ge1$ such that whenever $N\ge A r C^5$, the
+number $L$ of ordered triples in $S$ of absolute step at least
+$N/A$ satisfies
+\begin{equation}\label{result}
+             t+\rho+\frac{L}{N}\ \ge\ 10^{-12}r .
+\end{equation}
+\end{thm}
+The constants are large. The point of the window bound is its dependence
+on the ratio $C$. The lower bound on step as a fraction of $N$ is absolute. The union of a maximal disjoint family of crossing
+triples is a hitting set, so that one can replace $\rho$ by three times
+the maximum size of such a family.
+
+\section{Consequences and comparison}
+For bounded $C$ and $N$ a sufficiently large constant multiple of $r$,
+the hypothesis on $I$ requires only a bounded number of consecutive
+early entries in value, irrespective of how dispersed their positions
+are among the first $t$ entries. If $t=o(r)$, each sufficiently large
+instance has either $\Omega(r)$ disjoint crossing triples or
+$\Omega(r^2)$ long tail triples, with constants uniform in the tail. In the latter case $\Omega(r)$ different step magnitudes each
+support $\Omega(r)$ triples, since there are $O(r)$ possible magnitudes
+and $O(r)$ triples per magnitude. If an early interval in $\B r$ of length
+$\Omega(r)$ is covered in at most $10^{-13}r$ positions, partition it
+into blocks of length $H$, ignoring a remainder. Unless the long-triple
+term in \eqref{result} is at least $10^{-13}r$, the crossings sum to
+$\Omega(r^2)$ by distinct first-term ranges.
+
+\begin{cor}\label{listing}
+For a listing avoiding four, let $T(r)$ be the number of entries
+needed to cover $\B r$. Take $P$ to be the prefix of length $m=T(r)$
+and use the above $C,k,H$. If $T(H)\le10^{-13}r$, then for every
+$N\ge A r C^5$ every ordering of $\B{4N}\setminus P$ avoiding
+crossings for $I=[0,H-1]$ has at least $10^{-13}rN$ long triples.
+This includes the actual remaining order restricted to that window.
+\end{cor}
+\begin{proof}
+The time hypothesis implies $H<r$ and $t\le T(H)$. Apply
+Theorem~\ref{main} with $\rho=0$.
+\end{proof}
+This applies along any unbounded sequence with $T(r)/r$ bounded,
+and for all large $r$ if $T(r)=O(r^b)$ for a fixed $b\ge1$, since
+then $H=O(\log r)$ and $T(H)=o(r)$. In the latter case one can take
+$N$ of order $r^{5b-4}$. The theorem also applies to finite orders
+with no global completion assumption.
+
+\paragraph{Antecedents.}
+Ledesma M\'arquez \cite{led} proves qualitative rigidity and finite
+packing results, including local estimates depending on the largest
+prefix magnitude. His \texttt{PeakQuadratic} counts earlier pairs whose
+reflected point is missing or comes later. Such a point can be outside
+a chosen window. Lopez \cite{fans} forces opposing families of requests
+on a single ray at arbitrarily late cuts. L\'opez Sanz \cite{cuts} gives
+a finite packing inequality with a window of radius $m^{100}$ and
+an early interval of logarithmic length in $4C$. We use her crossing
+count and weight idea. We replace the subtree average recurrence by
+a comparison of reflected residue classes and an iteration over
+initial segments of the leaf order. We include the details. Our longer early interval
+and smaller numerical constant allow us to control long steps, the number
+of distinct triples, and the window size. In particular a fixed early
+interval with $t=o(r)$ suffices for quadratic growth at bounded $C$
+in the absence of crossings.
+
+\paragraph{Why the radius alone does not give the count.}
+A disjoint packing of linear size can by itself certify only linearly
+many triples. Sampling dilates of a fixed configuration also dilates
+its required early interval. Instead we sample residue classes in the
+tail, keeping all the original anchors. Peng \cite[Sections 4.1--4.3]{peng}
+also uses intact progressions to study triple-free lists of dense sets.
+We test four rank groups simultaneously in the presence of long triples.
+
+\section{Testing a cut in the order by a single progression}
+
+We use $X\ll Y$ for $X\le cY$ with an absolute constant $c$.
+Here and in the next section $H\ge2$ is any power of two.
+Fix a sufficiently large absolute integer $B$. Suppose
+\begin{equation}\label{sizes}
+ N/H\ge \exp(B^4),\qquad
+ h\le N/(HB^{32}),\qquad U\le N^2/(H^2 B^{64}),
+\end{equation}
+where $h$ counts holes in the ordered subset $S\subseteq\B{4N}$
+and $U$ counts its ordered triples of absolute step at least
+$Z=N/(2B^2)$. Call these triples \emph{tested triples}.
+
+\begin{lem}\label{sample}
+Fix a class modulo $p$, with $p\le H$ a power of two.
+Put $M=N/p$ and $Q=\lfloor M/B^2\rfloor$.
+Given four subsets of this class in $S\cap\B N$, each of size at least
+$M/10000$, there is an odd $q\in[Q,2Q)$ and a single class modulo
+$pq$ meeting all four sets whose intersection with $\B{4N}$ is intact
+and has no ordered triple.
+\end{lem}
+\begin{proof}
+Write the class as $x=g+pn$ with $0\le g<p$. Each of the four sets
+in $n$ coordinates lies in $[-2M,2M]$. We first bound the number of
+pairs $(q,v)$ for which a given set $D$ misses the class $n\equiv v$
+modulo $q$. Suppose the candidate moduli $q\in[Q,2Q)$ have no prime
+factor below $Y$, where $2\le Y\le Q$. For
+$F(u)=\sum_{n\in D}\exp(2\pi i n u)$ and $D_{q,v}$ the corresponding
+residue count, orthogonality gives
+\begin{equation}\label{sieve}
+ \sum_q\sum_{v\bmod q}\left(D_{q,v}-\frac{|D|}{q}\right)^2
+   =\sum_q\frac1q\sum_{j=1}^{q-1}|F(j/q)|^2
+   \ll (Q+M/Y)|D| .
+\end{equation}
+Here is the large sieve estimate in detail. A reduced denominator
+$d$ is at least $Y$. The total coefficient of a reduced fraction
+is at most $\sum_{Q\le q<2Q,\ d\mid q}1/q\le3/d$.
+For $V\le d<2V$, distinct reduced fractions are separated by at
+least $1/(4V^2)$ on the circle. Integrate $|F|^2$ on disjoint arcs
+of that length centred on the fractions. Each centre value is at
+most the arc average plus the integral of $|(|F|^2)'|$ on that arc.
+The sum of centre values is therefore at most
+\[
+ 4V^2\|F\|_2^2+2\|F\|_2\|F'\|_2 \le (4V^2+8\pi M)|D|
+\]
+by Parseval. Multiplying by $3/V$ and summing over $V=2^jY\le 2Q$
+gives \eqref{sieve}. Every missed residue costs at least $|D|^2/(4Q^2)$,
+so all four sets together exclude at most
+\begin{equation}\label{empty}
+                  O\big(Q^2(B^{-2}+Y^{-1})\big)
+\end{equation}
+pairs.
+
+Set $Y=B^2$ and take all $q\in[Q,2Q)$ free of prime factors below
+$Y$. There are $\gg Q/B^{2/3}$ such moduli. Indeed inclusion-exclusion gives at least
+\[
+ Q\prod_{\ell<Y\ {\rm prime}}(1-1/\ell)-2^{Y}
+\]
+choices, since each divisibility count costs at most one in rounding.
+Here $2^Y=o(Q/B)$ as $B$ grows by \eqref{sizes}.
+The product is $\gg Y^{-1/3}$, since including every integer
+$j\ge5$ below $Y$ coprime to six in place of the primes above
+three only decreases it. The logarithm of this smaller product
+is $-\tfrac13\log Y+O(1)$ by summing $-1/j+O(j^{-2})$ in the two
+residue classes. Thus \eqref{empty} costs $O(Q^2/B^2)$ against
+$\gg Q^2/B^{2/3}$ candidate pairs.
+
+A missing point spoils at most one class for each $q$. A tested
+triple of step $e$ spoils at most $8M/Q$ pairs in total, since
+$pq\mid e$ and each $q$ determines at most one residue, with
+$1\le |e|/(pq)\le8M/Q$. These exclusions cost at most
+\[
+          Qh+8MU/Q\le QM/B^{32}+8M^3/(QB^{64})\ll Q^2/B^{16}.
+\]
+All triples on a chosen line would have absolute step at least $pq\ge Z$.
+A pair survives for sufficiently large $B$.
+\end{proof}
+
+\section{From order cuts to individual comparisons}
+
+The binary tree has root $\Z$. A node modulo $p$ has two children
+modulo $2p$, and the leaves are the classes modulo $H$. Choosing
+an early and a late child at each node gives a linear order on leaves
+by placing the entire early subtree before the late one.
+
+\begin{lem}\label{rigid}
+Under \eqref{sizes} there is an order on the leaves as above and
+a set $E\subseteq S$ of size at most $300HU/N$ with two properties.
+Call points of $S\setminus E$ regular.
+\begin{enumerate}
+\item At each node of modulus $p<H$, its four grandchildren
+(classes modulo $4p$) can be ordered consistently with the tree,
+using also one extra level down to modulus $2H$. Regular points in
+$\B{3N/4}$ in nonconsecutive distinct grandchildren follow their order.
+\item Regular points in $\B{N/4}$ in nonconsecutive distinct leaves
+modulo $H$ follow their leaf order.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+We recall the interval argument of Sharma \cite{sharma}, also used by Peng \cite{peng}. In a
+triple-free order on an intact interval of indices the unit comparisons
+alternate, so one parity comes first in every adjacent pair. At any
+index $z$ with $[z-d,z+d]$ intact, the same rule holds between $z$
+and $z\pm d$ for odd $d>0$. Indeed the two endpoints are on the
+same side of $z$ in the order. At a first failure in increasing odd
+$d$, necessarily $d\ge3$, the inner points of their parity would
+all be on the opposite side of $z$ to the endpoints. Along the $d$
+edges of step two from $z-d$ to $z+d$ the first and last signs
+would differ. They agree by alternation since $d$ is odd.
+
+For each node of modulus $p\le H$ we can cut the order of its points in $S\cap\B N$ so
+as to put one child first with at most $N/(1000p)$ misclassified
+points. To see this, take the first and last
+$u=\lceil N/(10000p)\rceil$ points of each child there. Both
+children have at least $2u$ points by the hole bound. Unless each
+first group precedes the entire last group of the other child, a cut
+just before the $u$-th point of one child leaves at most $2u-2$
+errors in the other-first direction. If both precedences hold,
+Lemma~\ref{sample} gives an intact progression meeting all four
+groups. Its indices alternate children since $q$ is odd. All pairs
+in the inner window have room for the reflected point in $\B{3N}$
+and must follow the same parity rule. The two opposite comparisons
+are impossible. Choose the resulting cut and child order at each node.
+
+\paragraph{First comparison.}
+Discard into $E$ every point in more than $N/(100H)$ tested triples.
+The size bound follows by incidence counting. Fix a node of
+modulus $p<H$ and regular points $x,y\in\B{3N/4}$ in its grandchildren
+with at least one grandchild strictly between, $x$ on the earlier side.
+Choose $z\in\B{N/8}$ in an intermediate grandchild, initially with
+at least $N/(16p)-1$ choices. Require $z,2z-x,2z-y\in S$ and
+$|z-x|,|z-y|\ge Z$. At the split of $x$ and $z$, of modulus $p$ or
+$2p$, the reflection $2z-x$ lies in the same child as $x$. Require
+that it and $z$ be correctly classified there. Likewise require
+$2z-y$ and $z$ correct at the split of $y$ and $z$. Both reflections
+lie in $\B N$. Finally exclude ordered triples on either reflected
+configuration. We lose at most
+\[
+    3h+Z/p+2+4N/(1000p)+2N/(100H)
+\]
+choices by injectivity and the degree bounds. In particular each
+excluded short interval has at most $2Z/(4p)+1$ candidates.
+By \eqref{sizes} a choice remains. Then $2z-x\prec z\prec 2z-y$,
+so $x\prec z\prec y$ by the two triple exclusions.
+
+\paragraph{Second comparison.}
+Let regular $x,y\in\B{N/4}$ be in leaves modulo $H$ with a leaf
+strictly between them. At their first split, say of modulus $p$,
+write $J,K$ for the early and late children with $x\in J$, $y\in K$.
+Suppose first that $x$ is not in the last leaf of $J$. Choose
+$z\in\B{N/8}$ in the last fine leaf of $J$ modulo $2H$.
+Require $z,2y-z$ regular, $|z-y|\ge Z$ and no ordered triple on
+$z,y,2y-z$. Of at least $N/(8H)-1$ choices this excludes at most
+\[
+          2(h+|E|)+Z/H+1+N/(100H),
+\]
+which suffices by \eqref{sizes} and $|E|\le300HU/N$. At the split
+of $x,z$, of modulus at most $H/2$, the point $z$ occupies the last
+grandchild since it follows the late branch throughout $J$. As $x$
+is in the early half, the first comparison gives $x\prec z$.
+At the original split $z$ lies in the second grandchild. The point
+$2y-z$ differs from $z$ by $2p$ modulo $4p$ and lies in the first
+grandchild. Thus $2y-z\prec y$, since $y$ is in the third or fourth
+grandchild and the reflection lies in $\B{3N/4}$. It follows that
+$z\prec y$.
+
+If $x$ is in the last leaf of $J$, then $y$ is not in the first
+leaf of $K$. Choose $z$ in the first fine leaf of $K$, now reflecting
+about $x$ with the same exclusions. We have $z\prec y$ at their
+split, and $2x-z$ is in the fourth grandchild at the original split.
+Hence $x\prec 2x-z$, which forces $x\prec z$. This proves both
+assertions.
+\end{proof}
+
+\begin{cor}\label{parity}
+For an order of a subset $S$ of $\B{4N}$ with $h$ holes and $T$ ordered
+triples of any step, consider the restricted order on $S\cap\B{N/4}$.
+For all sufficiently large $N$, one can delete $O(h+\sqrt T)$ points
+there so that all remaining points of one parity precede all of the other.
+\end{cor}
+\begin{proof}
+Use $H=4$. If either smallness bound fails, the assertion follows
+by deleting all points, as $B,H$ are constant. Otherwise first
+remove $E$, of size $O(T/N)$. Write $X,Y$ for the early and late
+parities. If $s$ last remaining $X$ points and $s$ first remaining
+$Y$ points in the small window form a complete inversion, then for
+each such pair $y\prec x$ the leaves must be the two middle leaves.
+The reflection $x'=2y-x$ is in the first leaf, since it is in $X$
+and differs from $x$ modulo four. It lies in $\B{3N/4}$, so unless
+missing or discarded it gives $x'\prec y\prec x$ by Lemma~\ref{rigid}.
+For each $y$ the reflections are distinct. Hence
+$s^2\le s(h+|E|)+T$. Take $s$ maximal, allowing zero. Removing these
+two groups leaves no inversion by maximality, and the bound follows
+since $T\ll N^2$.
+\end{proof}
+
+\begin{cor}\label{visits}
+Given $0<\eta\le1$, there are constants $D_\eta,c_\eta>0$ with
+the following property. Let $r\ge 8/\eta$. Suppose after deleting the first $m$ entries
+of a listing of $\Z$, the next $n$ entries contain at least $\eta r$
+points of $\B r$. If $N\ge D_\eta(m+n+r)$, then the part after
+position $m$ in $\B{4N}$ has at least $c_\eta rN$ ordered triples
+of absolute step at least $c_\eta N$. No restriction on fours is needed.
+\end{cor}
+\begin{proof}
+Fix a power of two $H\ge32/\eta$ and take $D_\eta$ large enough
+for the size and hole bounds of Lemma~\ref{rigid}. Apply it to the order in $\B{4N}$ after the first $m$ entries,
+calling tail points outside $E$ regular. Suppose $U<c_\eta rN$
+for sufficiently small $c_\eta$. Then its triple bound holds as well
+and $|E|<\eta r/4$. The first leaf in $\B{N/4}$ contains at least
+$N/(2H)-1-m-|E|>n$ regular tail points. Thus every regular point of
+$\B r$ among the next $n$ entries belongs to one of the first two leaves.
+They contain at most $2(2r/H+1)$ such points. This contradicts
+the visit count for $r\ge 8/\eta$. Finally $Z=N/(2B^2)$, so reduce $c_\eta$ if needed.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+
+We use the crossing test of L\'opez Sanz \cite{cuts} at a sequence of resolutions.
+Suppose \eqref{result} fails. Use $H=512k$ and the absolute $B$
+of Lemma~\ref{rigid}. By choosing $A$ large enough we may assume
+\[
+ \begin{gathered}
+ N/H\ge\exp(B^4),\quad m\le N/(HB^{32}),\quad rN\le N^2/(H^2B^{64}),\\
+ N/A\le Z,\qquad N\ge20r,\qquad m(20r/N)^{1/5}\le10^{-12}r .
+ \end{gathered}
+\]
+Indeed $H=O(\log(4C))$, $m=rC$ and $N\ge ArC^5$.
+Thus $U\le L$ and \eqref{sizes} holds.
+
+Choose the cuts of Lemma~\ref{rigid} once through modulus $2H$.
+Put $q_0=1024$. For each power of two $q_0\le q\le k$, use that lemma with
+$q$ leaves and the same cuts down to modulus $2q$. Indeed
+\eqref{sizes} persists on replacing $H$ by $q$, and the cut at
+a node depends only on that node and the order. The exceptional set
+$E_q$ has size at most $300qL/N$.
+
+Fix a minimum hitting set. Mark its prefix points and the first $t$
+prefix entries. Write $X_q$ for its tail points together with $E_q$.
+For each residue class $J$ let $W(J)$ be the sum over $P\cap J$
+of the weights
+\[
+                      w(b)=(1+|b|/r)^{-1/5}.
+\]
+The weight of marked entries and entries of $P$ of magnitude $>N/20$,
+plus $|X_q|$, is at most
+\begin{equation}\label{err}
+   t+\rho+m(20r/N)^{1/5}+300qL/N
+           \le (300q+2)10^{-12}r=:R_q .
+\end{equation}
+
+\paragraph{Pairing later leaves.}
+Write $J_0,\ldots,J_{q-1}$ for the leaves modulo $q$ in tree order.
+We identify classes with their residues when doing arithmetic, never
+with their indices. Fix $i$ and consider $j\ge i+2$. The reflection
+$J'=2J_i-J_j$ is in the same child as $J_j$ at the split of
+$J_i,J_j$, hence is later than $J_i$. Indeed $J'-J_j$ is twice
+$J_i-J_j$. Exclude the at most one $j$ for which $J'=J_{i+1}$,
+by injectivity. For each remaining $j$ let $J$ be the heavier
+of $J_j,J'$ and $V=W(J)$. The partner $2J_i-J$ has weight at
+most $V$. Both are separated from $J_i$ by at least one leaf.
+
+Let $F$ be $J_i$ itself or either child of $J_i$, of modulus
+$v=q$ or $2q$ with $v\le k$. We claim
+\begin{equation}\label{rec}
+        (v/q) W(F)\ \ge\ 1.016 W(J_j)-5R_q .
+\end{equation}
+For each unmarked $b\in P\cap J$ with $|b|\le N/20$, try the
+$n=H/v\ge512$ anchors
+\[
+            a\in I,\qquad a\equiv 2b-F\pmod v .
+\]
+Then $c=2b-a$ lies in $F$, and $d=2c-b$ in the partner modulo $q$.
+Both have magnitude at most $3N/20+2r\le N/4$. If neither is
+in $P\cup X_q$, the second comparison of Lemma~\ref{rigid} gives
+$c\prec d$. This yields a crossing missed by the hitting set.
+Thus every test hits $P\cup X_q$.
+
+For a fixed $c$, the identity $a=2b-c$ and $b\in J$ fix $a$
+modulo $2q$, allowing at most $H/(2q)$ tests. For a fixed $d$,
+the identity $b=2c-d$ fixes $b$ modulo $v$ and hence $a$ modulo
+$v$. Also $d\equiv-2a\pmod3$. This allows at most
+$\lceil n/3\rceil\le171 n/512$ tests, since $n$ is a multiple of $512$. In both counts $a$ determines $b$.
+As $|a|\le r$, we have $w(b)\le2^{1/5}w(c)$ and
+$w(b)\le3^{1/5}w(d)$. Charge all tests and divide by $n$ to get
+\[
+ V-R_q\le \frac{v}{2q}2^{1/5}(W(F)+R_q)
+            +\frac{171}{512}3^{1/5}(V+R_q).
+\]
+Now $2^{1/5}<1.149$, $3^{1/5}<1.246$, and
+$2(1-171\cdot1.246/512)/1.149>1.016$.
+The coefficient of the error after rearranging is at most
+$2(1+171\cdot1.246/512)+2<5$. This proves \eqref{rec}.
+
+\paragraph{Growing an initial segment.}
+Put $g_q=(q/q_0)^2/2$. Suppose that the first $\ell_q$ leaves
+at resolution $q$ have weights at least $g_q r/q$. Start with
+$\ell_{q_0}=q_0$, since $\B r$ supplies at least $r/q_0$ entries per
+leaf of weight at least $1/2$. Here $H\le2r+1$ by the existence of $I$.
+For $i\le\ell_q-4$ at least one of $j=i+2,i+3$ is usable.
+By \eqref{err} we have $5R_q\le0.006 g_q r/q$ for every $q\ge q_0$,
+so \eqref{rec} gives $(v/q)W(F)\ge1.01 W(J_j)$.
+Descending in $i$ gives
+\[
+ W(J_i)\ge (1.01)^{\lfloor(\ell_q-1-i)/3\rfloor}g_q r/q
+                   \qquad(0\le i<\ell_q).
+\]
+The last three indices use the assumed floor. Each earlier index uses
+a successor at most three places away. For $q<k$ and $i\le\ell_q-4$,
+the same bound holds for $2W(F)$ for each child, using that same $j$.
+
+Since $1.01^{140}>4$ and $g_{2q}=4g_q$, we can take
+$\ell_{2q}=2(\ell_q-420)$. Indeed for $i<\ell_q-420$ the exponent
+is at least $140$, and children are consecutive in the finer order.
+The recurrence gives $\ell_q=840+23q/128$ by induction, so
+$\ell_q>420$ and $\ell_q/q>1/6$ throughout.
+Finally $k\ge65536$ gives $\lfloor(\ell_k-1)/3\rfloor\ge k/19$
+and $g_k/k\ge1/32$. As $\log(1.01)/19>1/2000$, at resolution
+$k$ the first leaf has weight at least
+\[
+                  (r/32)\exp(k/2000)>Cr=m
+\]
+by the choice of $k$. This is impossible, proving the theorem.
+\hfill$\square$
+
+\section{Sharpness in the linear regime and the missing step}
+
+In a binary order, compare two integers at their least significant
+differing bit, read modulo powers of two, putting bit zero first. No ordered triple exists:
+at the lowest nonzero bit of the step the endpoints agree and the
+middle term differs, with all lower bits common. The reverse order
+also avoids triples. For four terms, if the first two lie in one
+binary block and the last two in a subsequent reversed binary block,
+their comparisons are incompatible, since the four bits alternate.
+
+\paragraph{Tests of the two alternatives.}
+Take $P$ to list $\B r$ with $I$ first, $r$ large and $C=(2r+1)/r$.
+A binary tail has no triple, and $\rho\le m$ by using every second
+term. Alternatively, place the $8r$ points in $r<|x|\le5r$ first
+in decreasing magnitude, breaking ties arbitrarily, then order the
+rest of the tail by the binary rule. For a potential crossing
+$|c|\le3r$, $|d|\le5r$ and
+$|d|=|3c-a|/2>|c|$ since $|c|>r$. Thus there are no crossings.
+Every tail triple meets those $8r$ points, giving $O(rN)$ triples.
+These examples, adapted from \cite{cuts}, attain the respective
+orders of magnitude for $N$ a sufficiently large constant multiple
+of $r$.
+
+\paragraph{Many long triples can coexist with avoidance of four.}
+Here is a separate example testing the inference from a triple count
+alone. For odd $r$, use the following five blocks on $\B M$, $M\ge5r$.
+\[
+\begin{array}{ccll}
+ &\text{parity}&\text{range}&\text{rule}\\ \hline
+ 1&\text{even}&|x|\le 2r&\text{binary}\\
+ 2&\text{odd}&|x|\le r&\text{binary}\\
+ 3&\text{odd}&|x|>3r&\text{binary}\\
+ 4&\text{even}&|x|>2r&\text{reverse binary}\\
+ 5&\text{odd}&r<|x|\le3r&\text{reverse binary}
+\end{array}
+\]
+An odd-step four would have to use blocks $1,(2\text{ or }3),4,5$
+in that order. By convexity $|b|\le3r$, hence $|b|\le r$ and then
+$|c|=|b+d|/2\le2r$, impossible. With even step, each block supplies
+at most two terms. Two even blocks, or an odd binary block followed
+by the reversed odd block, cannot supply two terms apiece. Two terms
+from block 2 give $|c|\le3r$, excluding block 3 as the next block.
+Finally a progression using all three odd blocks cannot visit block 3
+between endpoints of magnitude at most $3r$.
+
+Take $M=4N$ with $N\ge5r$. After blocks 1 and 2, which cover
+$\B r$ in $3r+2$ entries, there are $\Omega(rN)$ ordered triples
+$(x,(x+y)/2,y)$ with $3N<x\le4N$, $2r<y\le3r$, both odd and
+$x+y\equiv0\pmod4$. They use blocks 3, 4, 5 and have absolute
+step $>N$. This example delays all odds until after $2r+1$ entries.
+It lacks the early interval in our small-$t$ regime.
+
+\paragraph{Attempting to promote an early interval.}
+Even flexible thresholds in this example give an obstruction.
+Let $r\ge7$ be odd and $X\ge r$ even, with $M\ge3X$.
+Move $\B u$ to the front for $1\le u\le r/3$, in any order.
+Take the remaining evens up to magnitude $X$, then the remaining
+odds up to magnitude $r$. Place any subset of the other odds next,
+then all remaining evens, then the remaining odds. Inside each block
+allow arbitrary order. Let $s$ be the largest integer at most $r$
+congruent to $1$ modulo four. Put
+\[
+          y=2X+4-s,\qquad b=(y+1)/2.
+\]
+Here $s\in\{r-2,r\}$, $s\ge5$, $y>r$ is odd, and
+$b=X+(5-s)/2\in[(X+5)/2,X]$ is even. If $y$ comes before the
+outer evens, $1,b,y,3b-2$ is an ordered four since $X<3b-2\le3X$.
+If it comes after them, then $2s-X-2,s,X+2,y$ is one, since
+$|2s-X-2|\le X$ and $s>u$. Thus this approach cannot make the
+finite models compatible by inserting an early core.
+
+For the general problem one must still force a correctly placed
+extension of a triple or construct an avoiding listing. If $T(r)$ grows too fast, $I$ might not even fit in $\B r$ or
+the time term may dominate \eqref{result}. Even in the useful range,
+our estimate alone gives no earlier occurrence of $2x-y$ for a tail
+triple starting $x,y$.
+
+\paragraph{Provenance.}
+Tony Montero Canete initiated and authorized the project. OpenAI Codex
+(GPT-6) developed and wrote the mathematics, code and text. Separate
+Codex agents examined the arguments adversarially. Finite tests are
+illustrative. No human peer review, personal verification by the
+submitter or formal verification is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{problem} \href{https://erdosproblemaday.com/problem/195}{Erd\H os Problem a Day, problem 195} and \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean}{Formal Conjectures, problem 195}.
+\bibitem{degs} J. A. Davis, R. C. Entringer, R. L. Graham and G. J. Simmons, \href{https://doi.org/10.4064/aa-34-1-81-90}{On permutations containing no long arithmetic progressions}, \emph{Acta Arith.} 34 (1977), 81--90.
+\bibitem{aden} S. Adenwalla, \href{https://arxiv.org/abs/2211.04451}{Avoiding monotone arithmetic progressions in permutations of integers}, \emph{Discrete Math.} 347 (2024), 114183.
+\bibitem{sharma} A. Sharma, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v16i1r63}{Enumerating permutations that avoid three term arithmetic progressions}, Electron. J. Combin. 16 (2009), R63.
+\bibitem{led} A. Ledesma M\'arquez, \href{https://github.com/AbrahamCete/erdos-195-lean/tree/a5c9023399edfbafa54a6162ae64ccf6c2a9e1b6/Erdos195}{Erd\H os 195 Lean}, especially \texttt{RigidTail}, \texttt{LocalTail}, \texttt{Chord} and \texttt{PeakQuadratic}, 2026.
+\bibitem{fans} J. Lopez, \href{https://erdosproblemaday.com/submission/mjg9ve}{Opposing demands on a single ray in listings of the integers}, Theorems 1 and 10, 2026.
+\bibitem{cuts} L. L\'opez Sanz, \href{https://github.com/llopez-s/erdos-195-finite-cuts/blob/117e86e34bdf0d7450e4880d80aade58e8456172/note.md}{Packing progressions across a finite cut in Erd\H os problem 195}, especially Sections 2--3 and the sharpness examples, 2026.
+\bibitem{peng} X. Peng, \href{https://hexagonmath.org/pdf/2612.00104v1}{A density-one approximation to the Erd\H os--Graham two-set permutation problem}, Sections 4.1--4.3, 2026.
+\end{thebibliography}
+\end{document}

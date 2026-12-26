@@ -1,4 +1,18 @@
-# Large inversions in orderings of the integers
+# Erdős problem 195
+
+## Long steps beyond a finite cut
+
+**Tony Montero Canete · 26 December 2026 · Partial result**
+
+[New manuscript](output/pdf/cuts.pdf) · [LaTeX](cuts.tex) · [Tests](cut_tests.py) · [Recorded output](cut_checks.txt) · [Research log in Spanish](RESEARCH.md)
+
+Suppose a prefix of $O(r)$ distinct integers covers $[-r,r]$, and a sufficiently long fixed interval there occurs among the first $o(r)$ entries. In any continuation on the unused points of a sufficiently large linear window, either there are $\Omega(r)$ crossing fours with pairwise disjoint last three terms or the tail contains $\Omega(r^2)$ ordered triples with absolute step $\Omega(r)$. Both signs are counted. Theorem 1 gives the bound for arbitrary prefix lengths. The argument uses a large sieve estimate, two comparisons by reflection and a count across successive powers of two. It builds on [López Sanz](https://github.com/llopez-s/erdos-195-finite-cuts/blob/117e86e34bdf0d7450e4880d80aade58e8456172/note.md).
+
+The final section constructs finite orders with many long triples and no four, then exhibits a forced four when an early interval is inserted under the stated block restrictions. The full problem remains open.
+
+Run `make cuts` with Python 3.10+ and pdfLaTeX. The argument in this note is mathematical and independent of the earlier certificate. The finite computations test identities and examples. Run `make cut-tests` for just these computations. The [earlier submission](https://erdosproblemaday.com/submission/yfgd3e) was marked VERIFIED for its inversion theorem and finite lemma. That verdict applies only to the earlier work.
+
+## Large inversions in orderings of the integers
 
 **Tony Montero Canete · 24 December 2026 · Partial result on Erdős problem 195**
 
