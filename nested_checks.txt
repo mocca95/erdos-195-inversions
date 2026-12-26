@@ -1,0 +1,17 @@
+radius pairs tested in the two regimes: 72271 128867
+nearby-radius extensions tested: 124496
+n triples fours positive_grid_discrepancy negative_grid_discrepancy
+16 94 29 7/32 3/16
+32 349 108 47/256 3/16
+64 1273 403 41/256 5/32
+128 4626 1417 69/512 131/1024
+256 17011 5091 1865/16384 115/1024
+512 63267 18762 1649/16384 411/4096
+1024 236326 69311 5965/65536 185/2048
+rejected by both: unit
+rejected by both: fake axiom
+rejected by both: self hint
+rejected by both: empty axiom
+rejected by both: missing conflict
+rejected by both: truncated
+rejected by both: extra

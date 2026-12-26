@@ -1,0 +1,619 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183950}
+\definecolor{sea}{HTML}{006762}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Two nested cuts and a change of scale},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 195 \quad $\cdot$ \quad Two nested cuts and a change of scale}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ap}{\mathcal A}
+\newcommand{\inv}{\mathcal I}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\B}[1]{B_{#1}}
+\newcommand{\ord}{\prec}
+\newcommand{\dist}{\mathop{\rm dist}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\half}{\lfloor n/2\rfloor}
+\newcommand{\Hh}{\mathcal H}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea} ERD\H OS PROBLEM 195 \quad / \quad PARTIAL RESULT \hfill 26 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} Two nested cuts and a change of scale\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+In a listing of the integers avoiding ordered four-term arithmetic progressions,
+two initial segments cannot both closely approximate concentric intervals
+at comparable, separated radii. In particular successive exact centred
+intervals must eventually expand by a factor at least $28/3-o(1)$.
+A finite certificate and affine copies give an explicit error bound.
+For any finite chain of radii with consecutive ratios at least $2^{m-1}$,
+the induced cuts on any $m$ labels admit an order avoiding four.
+We also prove a separate obstruction on each ray without computation.
+If the normalized order of the first $n$ values in magnitude and that
+of the first $\lfloor n/2\rfloor$ become indistinguishable in rectangle
+counts, covering an initial interval must take superlinear time.
+A more general statement applies when there are $o(n^2)$ ordered fours.
+Whether every listing forces four remains open.
+
+\section{Two initial segments}
+
+Write $B_s=[-s,s]\cap\Z$. An \emph{ordered four} is a sequence of
+distinct integers $a,b,c,d$ in occurrence order with
+$c=2b-a$ and $d=2c-b$. Either sign of the step is allowed. Only the
+order of the positions matters. Erd\H os problem 195 asks for the
+largest length forced in every one-sided listing of $\Z$ without
+repetition \cite{problem}. Three is forced \cite{degs}: if the first
+entry is $a$, avoiding three requires $a+2^{j+1}$ before $a+2^j$
+for every $j\ge0$. Five can be avoided \cite{aden}.
+
+A cut means the set of entries in an initial segment. Given integer
+radii $s<R$ and nested cuts $P\subseteq Q$, measure the error by
+\[
+  e= |P\mathbin{\triangle} B_s|+|Q\mathbin{\triangle} B_R|,
+  \qquad D=\min\{R-s,\,28s/3-R\}.
+\]
+Write $F$ for the number of ordered fours contained in $B_{4R}$.
+The following theorem applies to a listing or just to a total order
+on $B_{4R}$ with two cuts.
+
+\begin{thm}\label{finite}
+If $1\le s<R<28s/3$, then
+\begin{equation}\label{finitebound}
+ e+\sqrt{217\cdot216\,F}\ \ge\ D/1512-1 .
+\end{equation}
+In particular, when $R/s$ stays in a compact subinterval of $(1,28/3)$,
+an error $o(s)$ forces $\Omega(s^2)$ ordered fours.
+\end{thm}
+
+For a listing let $T(r)$ be the number of entries needed to cover
+$B_r$ and put $E(r)=T(r)-(2r+1)$. At these particular cuts $e=E(s)+E(R)$.
+The next result includes adjacent radii.
+
+\begin{cor}\label{exact}
+In a listing avoiding four, for all sufficiently large $s$ and every
+$R>s$ one has
+\begin{equation}\label{gaps}
+ E(s)+E(R)\ge\frac{1}{3024}\min\{R-s,\,28\lfloor s/3\rfloor-R\}.
+\end{equation}
+Thus, if $B_s,B_R$ are both cuts, then $R\ge28\lfloor s/3\rfloor$.
+For $s<R\le3s/2$ one has the stronger bound $E(s)+E(R)\ge2(R-s)$.
+\end{cor}
+
+\paragraph{Context.}
+An individual interval cut is possible in arbitrarily large finite
+orders. Put the interval first in binary order (compare at the least
+significant differing bit, zero first) and the complement in reverse
+binary order. Neither part has an ordered triple, since the endpoints
+agree and the middle differs at the first differing bit. A two-plus-two
+split fails by the opposite comparisons at that same bit.
+Feingold \cite{fei} studies interval prefixes and outstanding comparisons.
+Lopez \cite[Sections 4.3--4.4]{alex} uses finite tests and rescaling for
+asymmetric windows extended along a ray. Here both signs can be mixed
+freely between two symmetric cuts. Martini \cite{martini} bounds a
+limsup of $T(r)/r$. Our two-radius bound constrains even pairs of
+exceptionally efficient cuts. The tail-triple counts of \cite{lidia,previous} motivate the direct count of ordered fours in \eqref{finitebound}.
+
+\section{The finite obstruction and its transfer}
+
+\begin{lem}[Computer-assisted]\label{cert}
+In every total order on $B_{108}$ satisfying
+\begin{align*}
+ i\prec j &\quad\text{if } |i|\le3,\ |j|\ge7,\\
+ i\prec j &\quad\text{if } |i|\le27,\ |j|\ge28,
+\end{align*}
+there is an ordered four.
+\end{lem}
+\begin{proof}
+For $i<j$ use a signed literal $v(i,j)$ for $i\prec j$ and set
+$v(j,i)=-v(i,j)$. Reserve variable 1 with unit clause $(1)$.
+A forced comparison uses $1$ or $-1$. Number the remaining variables
+consecutively from 2 in lexicographic order of the pairs $i<j$.
+For $i<j<k$ admit as axioms both
+\[
+  (v(i,j),v(j,k),v(k,i))
+   \quad\text{and its termwise negation}.
+\]
+These exclude the two cycles. For every increasing arithmetic
+progression $i,j,k,l$ admit $(v(i,j),v(j,k),v(k,l))$ and its termwise
+negation. They exclude occurrence in either direction. A total order
+avoiding four would satisfy all axioms.
+
+The supplied \texttt{nested.rup.gz} derives the empty clause from
+a subset of those axioms. Each line starts with its sequential
+identifier and a clause terminated by zero. A derived line adds
+earlier identifiers and a final zero. To justify the clause, assume
+all its literals false. Each cited clause in turn forces its only
+unassigned literal, ending with a fully false clause. This proves
+each line by induction. The last line has no literals. The two
+replays in Section~\ref{checks} check the sources and the derivation
+by different algorithms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Write $L,U$ for the following endpoints and $w=U-L$.
+\[
+ (L,U)=
+ \begin{cases}
+  (\max(s/3,R/5),\min(s,R/3)),& R<4s,\\
+  (R/28,\min(R/27,s/3)),& R\ge4s.
+ \end{cases}
+\]
+In the first case $w$ is the minimum of $2s/3,(R-s)/3,s-R/5,2R/15$,
+and in the second it is the minimum of $R/756,(28s/3-R)/28$.
+Thus $w\ge D/756$ and $L\ge w/2$. We may take $w>2$, since otherwise
+the stated right hand side is nonpositive.
+
+Use all pairs of integers $q,z$ with
+\[
+  |q-(L+U)/2|<w/4,\qquad |z|<w/4 .
+\]
+Each parameter has at least $m_0=w/2-1$ choices. For fixed $q$ the
+grids $i\mapsto z+qi$ for distinct $z$ are disjoint, since
+$|z-z'|<w/2<q$. At most $e$ grids for this $q$ contain a point on
+which membership in $P$ or $Q$ disagrees with its prescribed interval.
+
+For $R<4s$ take $i\in\{\pm1,\pm3,\pm5\}$. The first pair lies in
+$B_s$, the second in $B_R\setminus B_s$, the last outside $B_R$,
+all in $B_{4R}$. Indeed $q$ is more than $w/4$ from both endpoints
+and $|z|<w/4$ (also $q<R/3$ and $|z|<q$).
+On a grid without a membership error, the two entries $z\pm q$,
+in whichever order they occur, extend by steps of the same sign
+and magnitude $2q$ to an ordered four.
+
+For $R\ge4s$ use $i\in B_{108}$. Now
+\[
+ |z|+3q<s,\quad 7q-|z|>s,\quad 27q+|z|<R,
+ \quad 28q-|z|>R,\quad 108q+|z|<4R,
+\]
+since $R/28\ge s/7$ and the same margins hold. A grid without an
+error satisfies Lemma~\ref{cert} in its index order, hence supplies
+an ordered four.
+
+For any particular ordered four, its first two values and their two
+distinct indices determine $z,q$ uniquely. Its multiplicity is at most
+$217\cdot216$. If $e<m_0$, the number of grids without errors is
+at least $m_0(m_0-e)\ge(m_0-e)^2$. Otherwise $e$ already suffices.
+This proves \eqref{finitebound}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{exact}]
+Take $s$ large enough that 0 and 1 precede every value of magnitude
+at least $s/2$. For $s<R\le3s/2$ consider every $c$ with
+$s<|c|\le R$. Choose $a\in\{0,1\}$ of the same parity as $c$, and put
+\[
+      b=(c+a)/2,\qquad d=(3c-a)/2=\lfloor 3c/2\rfloor .
+\]
+We have $s/2\le |b|\le s$ and $|d|\ge(3s+2)/2>R$.
+If $c$ is already in the first $T(s)$ entries, charge it to $E(s)$.
+Otherwise $a\prec b\prec c$, so $d\prec c$ and $d$ is charged to
+$E(R)$. Both maps are injective in their respective accounts,
+proving the stronger bound.
+
+For $R>3s/2$ put $D'=\min(R-s,28\lfloor s/3\rfloor-R)$ and assume
+$D'>0$. If $D'\ge3024$, \eqref{finitebound} suffices.
+Otherwise we need only rule out $e=0$. Up to $R\le9s$, the width
+$w$ above grows at least linearly with $s$ uniformly in this range.
+For $9s<R<28\lfloor s/3\rfloor$, use $z=0$, $q=\lfloor s/3\rfloor$
+directly. Then $3q\le s<7q$, $27q\le R<28q$ and $108q\le4R$.
+If both cuts were exact, Lemma~\ref{cert} would give a four.
+\end{proof}
+
+\section{Comparing a ray with its first half}
+
+Here we work without the certificate. For an order of $[n]=\{1,\ldots,n\}$
+write $p_n(i)$ for the rank of $i$, starting at one. Use the probability
+measure and rectangle distance
+\[
+ \mu_n=\frac1n\sum_{i=1}^n\delta_{(i/n,p_n(i)/n)},\qquad
+ d(\mu,\nu)=\sup_{s,t\in[0,1]}|(\mu-\nu)([0,s]\times[0,t])|.
+\]
+Let $\widehat\mu_n$ be the same construction for the restriction to
+$[\half]$, with ranks computed afresh within the restriction.
+A rectangle count measures the fraction of all entries lying in
+an initial interval of values and an initial segment in time.
+Write $A_n$ for the number of ordered fours in $[n]$.
+
+\begin{thm}\label{scale}
+Consider any sequence of these finite orders with $n\to\infty$.
+Suppose
+\[
+          A_n=o(n^2),\qquad d(\mu_n,\widehat\mu_n)\to0.
+\]
+For each fixed integer $k\ge1$, put
+$j=\lceil k\log 2/\log(3/2)\rceil$. If the first $\lfloor tn\rfloor$
+entries cover a fraction $b_n$ of $[\lfloor n/2^k\rfloor]$, then
+\begin{equation}\label{trade}
+             1\le (1+2j)t+(2j+3/2)(1-\limsup b_n).
+\end{equation}
+The cutoff may also be $\lfloor t_n n\rfloor$ with $t_n\to t$.
+\end{thm}
+
+\begin{cor}\label{super}
+For a listing avoiding four, restrict to either ray, ordering the
+magnitudes $1,2,\ldots$ by their appearance on that ray. Let $T_+(r)$
+count the number of visits to this ray needed to cover $[r]$.
+If $d(\mu_n,\widehat\mu_n)\to0$ on this ray, then $T_+(r)/r\to\infty$.
+Consequently $T(r)/r\to\infty$ for the original listing.
+\end{cor}
+\begin{proof}
+Otherwise along some sequence $T_+(r)\le Kr$. Choose $k$ so large
+that $(1+2j)K<2^k$ and take $n=2^k r$. In the restriction to $[n]$
+the first $\lfloor Kn/2^k\rfloor$ entries cover $[r]$, contradicting
+\eqref{trade}.
+\end{proof}
+
+\paragraph{Conditional distributions.}
+Pass to a subsequence realizing the limsup and a further weakly
+convergent subsequence of $\mu_n$. Its limit $\mu$ has uniform
+marginals by the two uniform grids. All rectangle boundaries have
+zero mass, so rectangle probabilities converge, uniformly by
+bracketing on a finite mesh. The restricted measures have the same
+limit. Such a probability measure is called a permuton. See \cite{perm} for background.
+
+Let $F_x(t)$ be the conditional distribution function of the second
+coordinate given the first coordinate $x$. Equivalently,
+$\int_I F_x(t)\,dx=\mu(I\times[0,t])$. One can take derivatives
+of the interval integrals for rational $t$, choose the common set
+of full measure where these derivatives are monotone in $t$, and
+extend by right continuity. This gives the stated identity for all
+$t$ by continuity of the marginal. Set
+\[
+  H(s,t)=\frac1s\int_0^s F_x(t)\,dx\quad(0<s\le1),
+        \qquad g(t)=H(1/2,t).
+\]
+The function $g$ is continuous, nondecreasing, and fixes 0 and 1.
+
+\begin{lem}\label{dyad}
+For almost every $x\in(0,1)$, simultaneously for all $t$,
+\[
+      F_{x/2}(t)=F_x(g(t)).
+\]
+In particular $H(2^{-k}s,t)=H(s,g^k(t))$ where the power denotes
+iteration, and $\limsup b_n=g^k(t)$.
+\end{lem}
+\begin{proof}
+In the first half of the values, those of full rank at most $tn$
+are precisely the earliest ones in the restricted order.
+Their fraction in the restriction tends to $g(t)$. Counting those
+also in the first $s$ fraction of that half and passing to the limit
+gives $H(s/2,t)=H(s,g(t))$. Rounding and the moving rank threshold
+are harmless by uniform convergence on rectangles. Differentiate
+$sH(s/2,t)=sH(s,g(t))$ in $s$ for rational $t$, then use right
+continuity and continuity of $g$. Iteration proves the remaining
+claims, since $H(1,y)=y$.
+\end{proof}
+
+\section{An inequality at a moving third term}
+
+Suppose $g(t)>t$ and let $(l,h)$ be the component of
+$\{y:g(y)>y\}$ containing $t$. Both endpoints are fixed. For any
+$u\in(l,h)$ we have $g^m(u)\to h$ by monotonicity and continuity.
+In particular, at time $u$ the fraction of late entries among the
+first $2^{-m}$ fraction of labels tends to $1-h$ as $m\to\infty$,
+taking the finite-order limit first.
+
+\begin{lem}\label{move}
+For almost all $0<x<2/3$ we have
+\begin{equation}\label{flow}
+       F_x(t)\le F_{3x/2}(t)+F_x(l)+2(1-h).
+\end{equation}
+\end{lem}
+\begin{proof}
+Take $x$ satisfying Lemma~\ref{dyad} and such that $x/2,x,3x/2$
+are Lebesgue points for every $F_{\cdot}(v)$ with $v$ rational.
+This is a full-measure choice. For any $y\in(l,t]$ in the support
+of the conditional distribution at $x$, we first show
+\begin{equation}\label{reflect}
+ F_{x/2}(y-)-F_{x/2}(l)\le F_{3x/2}(y)+2(1-h).
+\end{equation}
+Choose rationals $u,v,r$ with $l<u<v<y<r<1$, and take $0<\eta<1/8$ and $w=2^{-m}$
+sufficiently small. Use third terms $c$ satisfying
+\[
+     |c/n-x|<\eta w/4,\qquad v<p_n(c)/n<r.
+\]
+For fixed $w,\eta$ and all large $n$ there are $\gg_{w,\eta,x,v,r}n$
+such terms. Indeed $F_x(r)-F_x(v)>0$ by support, the local average
+tends to this difference as $w\downarrow0$, and excluding equality
+at $r$ costs at most one label.
+We may pick one occurring as third term of $o(n)$ ordered fours,
+since $A_n=o(n^2)$. Try all $b$ with
+\[
+    x/2+\eta w<b/n<x/2+(1/2-\eta)w,\qquad u<p_n(b)/n\le v.
+\]
+Then $a=2b-c$ and $d=2c-b$ satisfy
+\[
+        0<a/n<w,\qquad 3x/2-w/2<d/n<3x/2 .
+\]
+These are valid distinct terms for small $w$. Unless $a$ is later
+than the cut at $u$ or $d$ is at or before the cut at $r$, the
+four occurs in order. Both maps from $b$ are injective for fixed $c$.
+
+Count all points in each of the two exceptional rectangles,
+divide by $nw/2$ and let $n\to\infty$ for fixed $w$. The late-anchor
+rectangle contributes at most $2(1-H(w,u))$. The factor two retains
+the possible parity bias of $a=2b-c$. Now send $m\to\infty$.
+The Lebesgue point conditions on the $b,d$ intervals give
+\[
+ (1-4\eta)(F_{x/2}(v)-F_{x/2}(u))
+       \le F_{3x/2}(r)+2(1-h).
+\]
+Take $\eta\downarrow0$, $u\downarrow l$, $v\uparrow y$ and
+$r\downarrow y$ to obtain \eqref{reflect}.
+
+Since $g(y)>y$, some $z<y$ has $g(z)>y$. Thus
+$F_{x/2}(y-)\ge F_{x/2}(z)=F_x(g(z))\ge F_x(y)$.
+Also $F_{x/2}(l)=F_x(l)$. If $F_x(t)>F_x(l)$ take for $y$
+the largest support point at or below $t$. It is above $l$ and
+$F_x(y)=F_x(t)$, proving \eqref{flow}. Otherwise the claim is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{scale}]
+If $g(t)\le t$, then $g^k(t)\le t$, which suffices. Otherwise
+$H(s,l)\le2l$ for every $s$, by enclosing $[0,s]$ in the smallest
+dyadic initial interval containing it and using $H(2^{-m},l)=l$.
+Integrating \eqref{flow} over $[0,s]$ gives
+\[
+ H(s,t)\le H(3s/2,t)+2l+2(1-h)\qquad(0<s\le2/3).
+\]
+Iterate $j$ times from $s=(2/3)^j$ to 1. Since
+$(2/3)2^{-k}<s\le 2^{-k}$, comparing the missing mass gives
+\[
+ 1-\tfrac32(1-g^k(t))\le H(s,t)\le t+2j(l+1-h).
+\]
+Use $l\le t$ and $h\ge g^k(t)$ to conclude.
+\end{proof}
+
+\begin{cor}\label{tight}
+Fix a ray and a sequence of positive integers $R_i\to\infty$.
+Suppose for every $\epsilon>0$ there is
+$K$ such that at least $(1-\epsilon)R_i$ labels of $[R_i]$ appear
+among the first $K R_i$ visits to this ray for all large $i$.
+If $A_{2^kR_i}=o(R_i^2)$ on that ray for each fixed $k\ge1$, then
+for some fixed integer $b\ge1$,
+\[
+  \liminf_i\ \max_{1\le k\le b}
+  d(\mu_{2^k R_i},\mu_{2^{k-1}R_i})>0 .
+\]
+\end{cor}
+\begin{proof}
+Take $K_1\ge1$ for $\epsilon=1/10$ and choose $a$ so large that
+$t=K_1/2^a$ satisfies $(1+2j)t\le1/4$ with
+$j=\lceil a\log2/\log(3/2)\rceil$. Take $K_2$ for
+$\epsilon=1/(8j)$ and $b\ge a$ so large that $2^b t\ge K_2$.
+Round visit budgets down. A change of rank origin can be absorbed by enlarging the budgets. If the asserted liminf is zero, pass
+to a subsequence on which the maximum tends to zero and the measures
+at these finitely many scales including $k=0$ converge to the same
+limit. Apply Lemma~\ref{dyad} to the orders at $2^a R_i$ and $2^b R_i$.
+The two visit budgets give
+\[
+                  g^a(t)\ge9/10,\qquad g^b(t)\ge1-1/(8j).
+\]
+Thus $g(t)>t$ and $h\ge g^b(t)$. The last display of the proof of
+Theorem~\ref{scale}, applied with $k=a$, now yields
+$0.85\le t+2j(l+1-h)\le1/2$, a contradiction.
+\end{proof}
+This conclusion uses only two fixed coverage levels, with the
+second chosen after the first budget. Under the hypotheses for affine
+extraction in \cite[Theorem 5]{inv}, take $L=1$ for coverage and
+$L=2^k$ for sparsity, on either ray separately.
+All witnesses in Lemma~\ref{move} are increasing
+in magnitude, so the ray argument only requires sparsity in that
+direction.
+
+\section{Why the two tests do not settle the problem}
+
+The quantitative result for two radii still allows very widely
+separated accurate cuts. The result on a ray allows the rank profiles
+to change with scale. It also allows escape from every linear visit
+budget. To illustrate the last possibility we give a direct construction
+with few even shorter progressions. It differs from the alternating
+visits in \cite[Theorem 6]{inv}, which give additional control of
+five-term progressions and of valuations.
+
+\begin{prop}\label{example}
+Let $G(n)\ge1$ be nondecreasing and tend to infinity. There is a listing
+of $\Z$ for which the following properties hold.
+\begin{enumerate}
+\item Every predecessor $y$ of a nonzero $x$ has $|y|\le |x|G(|x|)$.
+\item In $B_N$ the number of ordered triples is $o(N^2)$ and hence
+so is the number of ordered fours. There are infinitely many fours.
+\item On each ray the measures $\mu_n$ tend to uniform area measure
+on the square. For each fixed $K$ only $o(n)$ labels in $[n]$
+appear in the first $Kn$ visits to that ray.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Choose an unbounded nondecreasing $f$ with $1\le f(n)\le G(n)$,
+$f(1)=1$ and $f(2n)\le 2f(n)$. For example take
+$f(n)=\min_{1\le j\le n} G_0(j)n/j$, with $G_0(1)=1$ and
+$G_0(j)=G(j)$ for $j>1$. The old terms grow with $n$, the new one
+is at least $f(n-1)$, and splitting the minimum at a fixed large $j$
+proves divergence.
+
+Read the bits of $x$ from low to high, using residues modulo powers
+of two, and put
+\[
+ u(x)=\sum_{j\ge0}2^{-j-1}(\lfloor x/2^j\rfloor\bmod2).
+\]
+List zero first. Sort the rest by increasing $|x|f(|x|)^{u(x)}$,
+breaking ties by integer value. These keys are at least $|x|$,
+hence have finite sublevel sets. This proves the first assertion.
+
+On any interval containing a fixed positive fraction of $B_N$,
+the $u$ values are asymptotically uniform. Indeed prescribing the
+first $d$ bits fixes a residue modulo $2^d$, and binary endpoints
+can be handled by the adjacent bins. The convention for negative
+integers allows ties such as $u(1)=u(-2)$, counted below among
+pairs at small distance. In particular for fixed
+$\epsilon>0$ and $\epsilon N\le |x|\le N$ the logarithm of the key is
+\[
+          \log N+u(x)\log f(N)+O_\epsilon(1),
+\]
+by the doubling bound on $f$. Consequently on $B_N$ only $o(N^2)$
+pairs disagree with lexicographic order of the bits. To see this,
+discard the $O(\epsilon N^2)$ pairs touching the small central interval.
+For fixed $\delta>0$ the remaining disagreements eventually require
+$|u(x)-u(y)|\le\delta$, giving $O(\delta N^2)+o(N^2)$ pairs
+by uniformity. Then let both parameters tend to zero.
+The bit order has no ordered triples. Every triple in our order
+therefore uses a disagreeing pair, which belongs to at most three
+unoriented three-term progressions. An ordered triple determines
+its forward extension. Conversely, for $x=2^j$ we have
+$u(x),u(2x),u(3x)\le 2/x$ and $f(n)\le n$, so the three keys are
+respectively $(1+o(1))$ times $x,2x,3x$. Thus $0,x,2x,3x$
+occurs in order for every sufficiently large $j$.
+
+On either ray the sum of absolute rank changes relative to bit order
+is at most twice the number of disagreeing pairs, by counting changed
+predecessors. Dividing by $n^2$ gives $o(1)$. In bit order the
+normalized ranks differ uniformly from $u(x)$ by $o(1)$ by the
+residue count. The joint distribution with the normalized magnitude
+therefore tends to uniform area measure, as claimed.
+Finally, among $[Ln]$ on this ray, the initial $\lfloor Kn\rfloor$
+visits contain asymptotically $Kn/L+o(n)$ labels from $[n]$ for
+each fixed integer $L>K$, by the same convergence. This bounds
+the count from the unrestricted ray above. Let $L$ grow.
+\end{proof}
+
+\section{A limitation for arbitrarily separated cuts}
+
+There is an obstruction to extending the finite method by searching
+for a single pattern of bounded size. It persists even if one
+prescribes many cuts exactly.
+
+\begin{thm}\label{locality}
+Let $X\subset\Z$ have at most $m$ elements, $m\ge1$. Suppose
+$0<r_1<\cdots<r_b$ and $r_{i+1}\ge2^{m-1}r_i$ throughout.
+There is an order of $X$ with no ordered four in which every
+$X\cap B_{r_i}$ is an initial segment.
+\end{thm}
+\begin{proof}
+Use induction on $b$ with $m$ fixed. With no cut or one cut the binary orders
+from Section 1 suffice. Write $s,R$ for the last two radii.
+We will construct a map $\pi:X\to\Z$ that vanishes on $X\cap B_s$,
+is nonzero on $X\setminus B_R$, and sends every four-term progression
+in $X$ to a progression, allowing the image to be constant.
+
+Use unknowns indexed by $X$ over $\mathbb Q$. Require zero on
+$X\cap B_s$ using unit rows $e_x$. For each progression impose
+its two second-difference equations, each with a row of the form
+$e_i-2e_j+e_k$. If a coordinate $y$ vanishes on the solution space,
+$e_y$ belongs to the row span. Start a basis with the $t$ unit
+rows and complete it with $a$ of the progression rows, so $t+a\le m$.
+Choose $t+a$ columns giving a nonsingular minor. In the expression
+of $e_y$ in this basis, each coefficient of a unit row has absolute
+value at most $2^a$. Indeed Cramer's rule replaces that row by $e_y$
+in the minor, with denominator a nonzero integer. Expand each
+progression row in the numerator as
+$(e_i-e_j)+(e_k-e_j)$. Each of the $2^a$ determinants has modulus
+at most one. After restricting columns, either some row has at most
+one nonzero entry and we expand by that row, or all row sums vanish.
+
+Evaluate the row identity on the vector of the original labels.
+The progression rows contribute zero, so
+\[
+              |y|\le t2^a s\le 2^{m-1}s\le R,
+\]
+using $t\le2^{t-1}$ for $t\ge1$, with the case $t=0$ immediate.
+Thus no exterior coordinate vanishes identically. Avoid the finite
+union of their proper hyperplanes in the rational solution space
+and clear denominators. This gives $\pi$.
+
+Order the points in $B_R$ first, by binary order of their images,
+then the exterior by reverse binary order of their images.
+Within each nonzero fibre break ties by binary order of the original
+labels inside and its reverse outside. The zero fibre lies entirely
+inside and comes first, since zero is the first binary value. Use
+induction on this fibre with the first $b-1$ radii. All earlier cuts
+are contained in that fibre. A progression with nonconstant image
+has four distinct images and cannot be ordered by the two-block
+argument of Section 1, applied to the images. A constant image leaves
+the progression in a single fibre, where it is excluded by construction.
+\end{proof}
+
+For example, given at most $d\ge1$ prescribed four-term progressions
+of integers, ratios of at least $2^{4d-1}$ suffice to avoid all of
+them while respecting the cuts. Apply the theorem to their union
+and insert other labels within their respective layers. This works
+even for an unbounded sequence of increasing integer radii, since
+only finitely many distinct restrictions to the union occur and
+each layer is finite. Thus no fixed number of progression constraints
+can rule out all choices of widely spaced exact cuts. The bound
+depends on the test size. A compactness argument with prescribed
+cuts would need the same radii to work for every finite test.
+
+\section{Verification and scope}\label{checks}
+
+The certificate is needed only for Lemma~\ref{cert} and the part of
+the two-radius result that invokes it. From the repository root,
+\texttt{make nested-cert} runs the Python checker by forward unit
+propagation and a separate C++17 checker by reverse resolution.
+The latter starts at the conflicting hint and resolves backwards
+against the previously cited clauses, checking that the resulting
+clause is contained in the target. Weakening to the target is valid.
+Both checkers generate the admissible axioms themselves.
+The compressed certificate has SHA-256
+\begin{center}\small\ttfamily
+92fa556c111880bda0843c9226df6ef583289e5dbbda480e80290a3ca2dbf7c6
+\end{center}
+The replays agree on 27,938 sources and 30,748 derived clauses.
+The second replay counts one unit, 3,517 progression clauses,
+24,420 cycle clauses, 1,844,537 resolutions and 7,593 weakenings.
+The empty clause is line 58,686. The optional discovery scripts use
+a SAT solver and a proof trimmer. Neither is needed for either replay.
+
+\paragraph{Illustrations.}
+The command \texttt{make nested-tests} checks margins on 201,138
+pairs of radii, 124,496 explicit extensions in the small-gap case
+and rejection of seven altered proofs by both checkers.
+It also samples Proposition~\ref{example} with $G(n)=n$ by raising
+keys to a common power of two to compare integers exactly.
+At $N=1024$ the order restricted to $B_N$ has 236,326 ordered
+triples and 69,311 ordered fours. These finite observations are
+separate from the asymptotic arguments.
+
+\paragraph{Remaining problem.}
+The interval estimate does not control two cuts of arbitrarily
+different sizes, or cuts with large errors at all radii. The ray
+argument relies on agreement of normalized orders after halving
+and gives no such agreement for an arbitrary listing. One cannot
+simply replace exact avoidance by a subquadratic count and discard
+the condition on visits. The construction above satisfies the count
+and has infinitely many ordered fours. The answer to problem 195
+remains either three or four.
+
+\paragraph{Provenance.}
+Tony Montero Canete initiated and authorized the project.
+OpenAI Codex (GPT-6) developed and wrote the mathematics, code and
+manuscript, and ran the computations. Separate Codex agents reviewed
+the arguments adversarially. No personal verification by the submitter,
+human peer review or formal verification of the full text is claimed.
+
+\begin{thebibliography}{10}\small
+\bibitem{problem} \href{https://erdosproblemaday.com/problem/195}{Erd\H os Problem a Day, problem 195} and \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean}{Formal Conjectures, problem 195}.
+\bibitem{degs} J. A. Davis, R. C. Entringer, R. L. Graham and G. J. Simmons, \href{https://doi.org/10.4064/aa-34-1-81-90}{On permutations containing no long arithmetic progressions}, \emph{Acta Arith.} 34 (1977), 81--90.
+\bibitem{aden} S. Adenwalla, \href{https://arxiv.org/abs/2211.04451}{Avoiding monotone arithmetic progressions in permutations of integers}, \emph{Discrete Math.} 347 (2024), 114183.
+\bibitem{fei} J. Feingold, \href{https://erdosproblemaday.com/submission/2a55xr}{Prefix experiments for problem 195} and \href{https://erdosproblemaday.com/submission/8qc3x6}{revised submission and certificates}, December 2026.
+\bibitem{alex} A. Lopez, \href{https://github.com/Alex-lop/erdos-195-197-paper}{Monotone arithmetic progressions in lists of the integers}, 2026.
+\bibitem{martini} N. F. Martini, \href{https://github.com/rolottr/erdos-195-rank-growth/tree/v1.2.0}{Rank-growth lower bounds for monotone 4-AP-free permutations of $\Z$}, v1.2.0, 2026.
+\bibitem{lidia} L. L\'opez Sanz, \href{https://github.com/llopez-s/erdos-195-finite-cuts/blob/117e86e34bdf0d7450e4880d80aade58e8456172/note.md}{Packing progressions across a finite cut in Erd\H os problem 195}, 2026.
+\bibitem{previous} T. Montero Canete, \href{https://github.com/mocca95/erdos-195-inversions/blob/584be975b3fdb1c481a0505e3e99013f882a44ba/output/pdf/cuts.pdf}{Long steps beyond a finite cut}, 2026.
+\bibitem{inv} T. Montero Canete, \href{https://github.com/mocca95/erdos-195-inversions/blob/b072b95ac5a17e66fc3ee6ec30034ab8a9c0b471/output/pdf/paper.pdf}{Large inversions in orderings of the integers}, 2026.
+\bibitem{perm} C. Hoppen et al., \href{https://arxiv.org/abs/1103.5844}{Limits of permutation sequences}, 2011.
+\end{thebibliography}
+\end{document}

@@ -34,3 +34,21 @@ cut-paper:
 	SOURCE_DATE_EPOCH=1798243200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build cuts.tex >build/cuts1.log
 	SOURCE_DATE_EPOCH=1798243200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build cuts.tex >build/cuts2.log
 	cp build/cuts.pdf output/pdf/cuts.pdf
+
+.PHONY: nested nested-cert nested-tests nested-paper
+all: nested
+nested: nested-cert nested-tests nested-paper
+nested-cert: build/nested_resolve
+	$(PYTHON) -B -O nested_verify.py nested.rup.gz
+	gzip -dc nested.rup.gz | build/nested_resolve
+build/nested_resolve: nested_resolve.cpp
+	mkdir -p build
+	$(CXX) $(CPPFLAGS) -std=c++17 -O2 -Wall -Wextra -pedantic $< -o $@
+nested-tests: build/nested_resolve
+	$(PYTHON) -B nested_tests.py >build/nested_results.txt
+	diff -u nested_checks.txt build/nested_results.txt
+nested-paper:
+	mkdir -p build output/pdf
+	SOURCE_DATE_EPOCH=1798297200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build nested.tex >build/nested1.log
+	SOURCE_DATE_EPOCH=1798297200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build nested.tex >build/nested2.log
+	cp build/nested.pdf output/pdf/nested.pdf

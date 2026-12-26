@@ -1,10 +1,43 @@
 # Erdős problem 195
 
+## Two nested cuts and a change of scale
+
+**Tony Montero Canete · 26 December 2026 · Partial result**
+
+[Manuscript](output/pdf/nested.pdf) · [LaTeX](nested.tex) · [Certificate](nested.rup.gz) · [Python replay](nested_verify.py) · [C++ replay](nested_resolve.cpp) · [Research log in Spanish](RESEARCH.md)
+
+Does every one-sided list of all integers contain an increasing or decreasing arithmetic progression of length four in occurrence order? [Problem 195](https://erdosproblemaday.com/problem/195) remains open.
+
+Suppose a listing avoids four. If two initial segments consist exactly of the integers in $[-s,s]$ and $[-R,R]$, with $R>s$ and $s$ sufficiently large, then $R \ge 28\lfloor s/3\rfloor$. Theorem 1 gives a tradeoff between errors in the two sets and the number of ordered progressions of length four. The proof transfers a certified finite obstruction by affine copies. Theorem 10 gives a limitation. On any set of at most $m$ labels one can respect a chain of cuts with successive radius ratios at least $2^{m-1}$ and still avoid four. A test of bounded size therefore cannot work for all ratios.
+
+Theorem 4 uses a separate argument on a ray. If halving the range of magnitudes and recomputing ranks asymptotically preserves all normalized rectangle counts, then avoidance forces superlinear covering time. Proposition 9 constructs a listing with subquadratically many ordered triples in symmetric windows and infinitely many ordered fours.
+
+Run `make nested` from the repository root with Python 3.10+, gzip, a C++17 compiler and pdfLaTeX. The individual steps are as follows.
+
+- `make nested-cert` checks Lemma 3 by forward unit propagation and reverse resolution. No SAT solver is needed. The certificate has SHA-256 `92fa556c111880bda0843c9226df6ef583289e5dbbda480e80290a3ca2dbf7c6`. Both checkers accept 27,938 sources and 30,748 derived lines, ending in the empty clause.
+- `make nested-tests` compares [finite controls](nested_tests.py) with [recorded output](nested_checks.txt), including seven corruptions rejected by both checkers. These experiments do not establish the asymptotic statements.
+- `make nested-paper` rebuilds the eight-page paper. Theorems 4 and 10 and Proposition 9 are independent of the certificate. No result from either previous manuscript is required.
+
+To repeat the optional discovery step, use `python-sat==1.9.dev27` and [drat-trim](https://github.com/marijnheule/drat-trim/tree/2e3b2dc0ecf938addbd779d42877b6ed69d9a985) on the path. From the repository root, run the following in a POSIX shell. Different solver builds may change the output or exceed the search budget.
+
+```sh
+make build/nested_resolve
+mkdir -p build/rediscover
+cd build/rediscover
+python3 -B ../../discovery/nested_find.py
+drat-trim nested.cnf nested.drat -L nested.lrat -U -w
+python3 -B ../../discovery/nested_compact.py
+python3 -B -O ../../nested_verify.py nested.rup.gz
+gzip -dc nested.rup.gz | ../nested_resolve
+```
+
+See the [earlier review of the single-cut paper](https://erdosproblemaday.com/submission/25s5dg) for the scope of its PARTIAL verdict.
+
 ## Long steps beyond a finite cut
 
 **Tony Montero Canete · 26 December 2026 · Partial result**
 
-[New manuscript](output/pdf/cuts.pdf) · [LaTeX](cuts.tex) · [Tests](cut_tests.py) · [Recorded output](cut_checks.txt) · [Research log in Spanish](RESEARCH.md)
+[Manuscript](output/pdf/cuts.pdf) · [LaTeX](cuts.tex) · [Tests](cut_tests.py) · [Recorded output](cut_checks.txt) · [Research log in Spanish](RESEARCH.md)
 
 Suppose a prefix of $O(r)$ distinct integers covers $[-r,r]$, and a sufficiently long fixed interval there occurs among the first $o(r)$ entries. In any continuation on the unused points of a sufficiently large linear window, either there are $\Omega(r)$ crossing fours with pairwise disjoint last three terms or the tail contains $\Omega(r^2)$ ordered triples with absolute step $\Omega(r)$. Both signs are counted. Theorem 1 gives the bound for arbitrary prefix lengths. The argument uses a large sieve estimate, two comparisons by reflection and a count across successive powers of two. It builds on [López Sanz](https://github.com/llopez-s/erdos-195-finite-cuts/blob/117e86e34bdf0d7450e4880d80aade58e8456172/note.md).
 
@@ -46,7 +79,7 @@ The first command needs Python 3.10 or later and uses the standard library. The 
 - Python reports 105,187 axioms and 98,940 inferences. The independent replay uses 1 unit, 8,204 AP clauses and 96,982 cycle clauses. It performs 10,636,823 resolutions and ends at empty clause 2,117,226.
 - The certificate concerns only Lemma 2. The remaining arguments are in the paper.
 
-`make experiments` runs the [finite tests](experiments.py) and compares the output to [checks.txt](checks.txt). These include 126 schedules on the signed interval of radius 192, five invalid proof controls and exact rational checks. The schedules test the block rules with different activation times. They do not prove any asymptotic claim. `make paper` builds the PDF using pdfLaTeX. `make all` runs both proofs, the experiments and the build.
+`make experiments` runs the [finite tests](experiments.py) and compares the output to [checks.txt](checks.txt). These include 126 schedules on the signed interval of radius 192, five invalid proof controls and exact rational checks. The schedules test the block rules with different activation times. They do not prove any asymptotic claim. `make paper` builds the PDF using pdfLaTeX. `make all` runs all three manuscripts’ checks and builds.
 
 ## Optional rediscovery
 
