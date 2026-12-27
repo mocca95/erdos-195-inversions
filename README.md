@@ -1,5 +1,13 @@
 # Erdős problem 195
 
+## Long triples at almost every numerical centre
+
+**Tony Montero Canete · 27 December 2026 · Partial result**
+
+[Theorem and proof](outward/pivots.md) · [Alternating sums in occurrence order](outward/sums.md) · [Finite checks](outward/sums_checks.py)
+
+In **any** listing of the positive integers, fix a fraction $\delta>0$ and any number $B$ of triples. For every sufficiently large $N$, at least $(1-\delta)N$ labels $b$ in $[1,N]$ occur as the middle term of at least $B$ arithmetic triples of step magnitude $\ge c_\delta N$. Both endpoints are positive and smaller than $2b$. The signs are counted together. For a hypothetical four-free listing of the integers every such triple forces a further comparison. We also obtain bounds with prescribed residues of the step.
+
 ## One order admits every finite addition but fails for the entire negative ray
 
 **Tony Montero Canete · 27 December 2026 · Partial results**

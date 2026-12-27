@@ -1,0 +1,8 @@
+Subsets of edges 8190
+Step forms with a unit minor 8192
+First failed reflections giving distinct triples 15232
+Previous end, radius, maximum triple count 0 8 0
+Previous end, radius, maximum triple count 16 64 16
+Previous end, radius, maximum triple count 128 512 128
+Peak outer multiplicities in all orders of eight [(2, 24960), (3, 8448), (4, 5760), (6, 1152)]
+Sharp residue examples 120

@@ -163,3 +163,5 @@ outward-tests: walk-cert
 	mkdir -p build
 	$(PYTHON) -B outward/outward_checks.py >build/outward_results.txt
 	diff -u outward/outward_checks.txt build/outward_results.txt
+	$(PYTHON) -B outward/sums_checks.py >build/sums_results.txt
+	diff -u outward/sums_checks.txt build/sums_results.txt
