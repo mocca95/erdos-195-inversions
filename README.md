@@ -1,5 +1,17 @@
 # Erdős problem 195
 
+## Two possible ranks from linear phases
+
+**Tony Montero Canete · 27 December 2026 · Partial result**
+
+[Manuscript](output/pdf/choices.pdf) · [LaTeX](choices.tex) · [Tests](choices_tests.py) · [Output](choices_checks.txt) · [Spanish research log](RESEARCH.md)
+
+In any order of $[N]$ with few ordered arithmetic fours, two real trigonometric polynomials suffice to approximate almost all normalized positions. For each fixed tolerance, their number of frequencies and the sum of absolute coefficients are bounded independently of $N$. The choice of which polynomial to use may depend arbitrarily on the label. An explicit family built from Ho's two binary orders and the Rudin–Shapiro signs shows why one polynomial need not suffice.
+
+Also, the first third or the first two thirds of the order must have a large Fourier coefficient after centering. Both conditions apply inside every long arithmetic progression in a hypothetical avoiding listing of all integers. The question of existence of such a listing remains open.
+
+Run `make choices` with Python 3.10+ and pdfLaTeX. The integer tests require only the standard library. The asymptotic proofs use the arithmetic regularity and counting lemmas of Green and Tao and Tao's inverse theorem for Kneser's inequality.
+
 ## A uniform obstruction to two dilations
 
 **Tony Montero Canete · 27 December 2026 · Partial result**

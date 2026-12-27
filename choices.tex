@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183950}
+\definecolor{sea}{HTML}{006762}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Two possible ranks from linear phases},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 195 \quad $\cdot$ \quad Two possible ranks from linear phases}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ap}{\mathcal A}
+\newcommand{\inv}{\mathcal I}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea} ERD\H OS PROBLEM 195 \quad / \quad PARTIAL RESULT \hfill 27 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} Two possible ranks from linear phases\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+In an order on $[N]$ with few monotone arithmetic progressions of length four, the normalized rank of almost every label is close to one of two trigonometric polynomials of bounded complexity. One polynomial does not suffice in general. Also, the initial third or the initial two thirds has a large nonconstant component after centering, detectable by a single linear phase. Our proof combines arithmetic regularity, an inverse theorem for Kneser's inequality, and a local division of the middle ranks. The full problem on one-sided listings of all integers remains open.
+
+\section{Results}
+
+Let $p$ be any permutation of $[N]=\{1,\ldots,N\}$, with $p(n)$ the position of label $n$. An ordered four is a pair $(a,d)$ with $d\ne0$, all four labels in $[N]$, and
+\[
+            p(a)<p(a+d)<p(a+2d)<p(a+3d).
+\]
+We count both signs of $d$. Write $e(t)=\exp(2\pi i t)$. A real trigonometric polynomial of complexity at most $L$ is a real-valued sum $\sum_{j=1}^k c_j e(\xi_j n)$ with real frequencies, $k\le L$ and $\sum_j|c_j|\le L$.
+
+\begin{thm}\label{two}
+For every $\rho>0$ there are $L,\gamma>0$ such that in every sufficiently long order on $[N]$ with fewer than $\gamma N^2$ ordered fours there are two real trigonometric polynomials $P,Q$ of complexity at most $L$ with
+\[
+ \#\{n\le N:\min(|p(n)/N-P(n)|,|p(n)/N-Q(n)|)>\rho\}\le\rho N.
+\]
+\end{thm}
+
+\begin{thm}\label{cuts}
+There is an absolute $c>0$ such that every sufficiently long order on $[N]$ has at least $cN^2$ ordered fours or satisfies
+\[
+ \left|\sum_{n=1}^N (1_{p(n)\le bN/3}-b/3)e(\xi n)\right|\ge cN
+\]
+for some $b\in\{1,2\}$ and $\xi\in\mathbb R$.
+\end{thm}
+
+Problem 195 asks how long a monotone arithmetic progression must appear as a subsequence in any one-sided listing of $\mathbb Z$ \cite{problem}. Three is forced by the doubling argument from the first label and five can be avoided \cite{aden}. Both theorems apply on every long finite arithmetic progression of labels in a possible counterexample for four, after passing to integer coordinates and ranking within that progression. The choice between the two predictions in Theorem~\ref{two} may depend on the label. We do not obtain a choice rule or a common list of frequencies across intervals. Section~\ref{sharp} explains the necessity of this distinction.
+
+The obstruction is local. For a fixed number of consecutive rank intervals we will prove that at almost every point of the linear coordinates of a regularity decomposition, at most two of the intervals have appreciable conditional probability. If three did, a median taken separately at each centre would split the middle one and give a four-colour problem on a torus. This step uses only the regularity of the original rank intervals.
+
+\section{Four colours on a torus}\label{four}
+\textbf{Lemma.} Fix $\delta>0$. Let $T$ be a torus, with Haar probability measure. Let $A,B,C,D$ be nonnegative functions summing to one, each of integral at least $\delta$. There is $c(\delta)>0$ independent of the dimension with
+\[
+ \int_{T^3} A(y_0)B(y_1)C(y_2)D(y_0-3y_1+3y_2)\,dy_0dy_1dy_2
+ \ge c(\delta). \tag{C}
+\]
+
+\textbf{Proof.} The trivial torus is immediate. Suppose the left side tends to zero on a sequence. Push $B,C$ forward by the map $y\mapsto3y$ to obtain densities $B',C'$ between zero and one with the same integrals. Indeed the map is Haar preserving. Our integral is the value at zero of the convolution of $A, B'(-\cdot), C',D(-\cdot)$.
+
+Take level sets of those four functions at threshold $\eta$, tending to zero so slowly that the corresponding convolution of indicators at zero is still $o(1)$. Write $S_1,\ldots,S_4$ for the sets, of measures $s_i$. Each $s_i$ is at least the integral of the corresponding function minus $\eta$. Thus $\sum s_i\ge1-o(1)$ and each is bounded below. For any partition into two pairs $i,j$ and $l,m$, the sets
+\[
+ U_{ij}=\{1_{S_i}*1_{S_j}\ge\tau\},\qquad -U_{lm}
+\]
+overlap in measure $o(1)$ for some $\tau\to0$ sufficiently slowly. This follows by the convolution bound after division by $\tau^2$. By Tao's Corollary 1.2 in \cite{tao},
+\[
+ |U_{ij}|\ge \min(1,s_i+s_j)-2\sqrt\tau.
+\]
+Since both sets have measures bounded away from zero, these inequalities force every pair sum to be bounded away from one on the lower side and $\sum s_i\le1+o(1)$. Therefore $\sum s_i=1+o(1)$, all $|U_{ij}|=s_i+s_j+o(1)$, and each of the four original convolution factors differs from its indicator by $o(1)$ in $L^1$.
+
+By Tao's Theorem 1.5 (also Theorem 4.1 of \cite{tao}) each pair of sets is $o(1)$ in measure from a pair of inverse images of arcs under the same surjective character. To see the quantifiers, apply the theorem with any fixed accuracy smaller than the three lower bounds on the two set sizes and one minus their sum, and use $\tau\to0$ and $|U_{ij}|-s_i-s_j=o(1)$. All four sets may use a single character $\chi$. Indeed, if the first set is approximated using both $\chi$ and $\psi$, the Fourier coefficient of its first approximating arc at $\chi$ has modulus $|\sin(\pi s_1)|/\pi+o(1)$ bounded below. Thus the second arc must have nonzero coefficient at $\chi$, which requires $\chi$ to be an integer multiple of $\psi$. Reversing roles gives $\chi=\pm\psi$ since the dual of a torus has no torsion. Changing the sign only reflects the arc.
+
+Reflecting the appropriate arcs, $A,D$ are therefore $o(1)$ in $L^1$ from indicators of arcs in $\chi(y)$ and $B',C'$ from two others in $\chi(y)$. The original $B,C$ are $o(1)$ in $L^1$ from indicators of those latter arcs in $3\chi(y)$. In fact for an indicator $1_E$ one has exactly
+\[
+ \int_T|B(y)-1_E(3y)|\,dy=\int_T|B'(z)-1_E(z)|\,dz.
+\]
+The four arcs have lengths bounded below. Pass to a subsequence on which they converge, parametrizing by their centres and lengths. As $\chi(y)$ is uniform on the circle, we obtain an almost everywhere partition
+\[
+ 1_{I_A}(x)+1_{I_D}(x)+1_{I_B}(3x)+1_{I_C}(3x)=1.
+\]
+Thus the union of the first two arcs is invariant modulo null sets under translation by $1/3$. Its measure lies strictly between zero and one. A union of two arcs of this kind has one or two entry endpoints after merging adjoining arcs and discarding endpoints of measure zero. Translation by $1/3$ would permute them in cycles of three, a contradiction.\hfill$\square$
+\section{The structured model}\label{model}
+Use the notation of Green and Tao \cite{GT}, abbreviated GT. All torus integrals use probability Haar measure. We take $J\ge3$ fixed and let $f_j$ indicate the labels with rank $p(n)/N$ in $((j-1)/J,j/J]$. The functions on $[N]$ are extended by zero off $[N]$ when counting progressions. Progression steps of both signs are included.
+
+For an error $\epsilon>0$ and a growth function $\mathcal F$ as rapid as needed below, apply the simultaneous degree-two version of GT Theorem 1.2,
+\[
+ f_j(n)=H_j(n)+b_j(n)+u_j(n),\qquad
+ H_j(n)=F_j(g(n)\Gamma,n\bmod q,n/N).
+\]
+All $F_j$ together form a probability vector. All data have complexity $\le M$ for some bounded $M=O_{\epsilon,J,\mathcal F}(1)$, including $q$ and the Lipschitz constants. The polynomial sequence $g$ on a common filtered nilmanifold $G/\Gamma$ is $(\mathcal F(M),N)$-irrational. We have $\|b_j\|_{L^2[N]}\le\epsilon$, $\|u_j\|_{U^3[N]}\le1/\mathcal F(M)$, and $H_j+b_j$ lies in $[0,1]$.
+
+Here are details on simultaneity, mentioned near the end of GT Section 7, just before Appendix A. In GT Corollaries 2.5--2.6 and Proposition 2.7 use one common partition and sum the $J$ conditional expectation energies. When any coordinate fails the uniformity test, refining for that coordinate increases the total energy, bounded above by $J$. Select successive partitions with small total energy difference as in Proposition 2.7. Approximate the vector of conditional expectations on the coarser one using the same approximants to its finitely many cells. Use a product nilmanifold and project the resulting vector pointwise onto the probability simplex. Nearest-point projection is nonexpanding in Euclidean norm and fixes the conditional expectation vector, so the approximation in $L^2$ stays as small as prescribed. Take $u_j$ to be the original function minus its conditional expectation on the finer partition, so $H_j+b_j$ is that conditional expectation. The passage to an irrational virtual sequence in GT Section 2 is applied once to the product orbit, with the same maps for all coordinates. Project the vector of Lipschitz functions onto the simplex again if an extension off the orbit is used. This leaves its sampled values unchanged.
+
+Let $T_1=G/(G_{(2)}\Gamma)$, $T_2=G_{(2)}/(G_{(2)}\cap\Gamma)$, as in GT Section 5. Both are tori, possibly trivial, and $T_2$ acts centrally. Write $\pi$ for the projection to $T_1$. Let $X$ denote the product of $T_1$, $\mathbb Z/q\mathbb Z$ and $[0,1]$ with probability measure. For $x=(v,r,t)$ choose a lift $s(v)$ of $v$ and write
+\[
+ H_{j,x}(y)=F_j(y s(v)\Gamma,r,t),\qquad
+ P_j(x)=\int_{T_2} H_{j,x}(y)\,dy.
+\]
+The second function is independent of the lift and is Lipschitz with a bound depending only on $M$. The joint law of the four vertical arguments used below is invariant under a common translation, so the lift may be chosen measurably.
+
+\subsection*{Tests by linear phases}
+
+Put $x(n)=(\pi(g(n)),n\bmod q,n/N)$. For any fixed $j$, if
+\[
+  \sup_\xi\left|\sum_{n=1}^N(f_j(n)-1/J)e(\xi n)\right|=o(N)
+\]
+along a sequence of orders, then
+\[
+ \int_X |P_j(x)-1/J|^2\,dx \le \epsilon+O(\epsilon^2)+o_{N\to\infty}(1), \tag{L}
+\]
+where $\mathcal F$ is taken sufficiently rapid in terms of $\epsilon,J$. Indeed, test $f_j-1/J$ against $P_j(x(n))-1/J$. This test can be uniformly approximated within $\epsilon^2$ by a sum of exponentials in $n$ of total coefficient mass bounded in terms of $M,\epsilon$, since $\pi(g(n))$ is an affine rotation and the last variable ranges over a compact interval. One can extend the last variable continuously and periodically on a circle of length two by reflection and use Fejér means. Thus the correlation is $O(\epsilon^2)+o(1)$ by the hypothesis. The $u_j$ correlation has the same bound since a normalized correlation with one exponential is $O(\|u_j\|_{U^3[N]})$. This follows by zero-extending to a cyclic group of prime size between $10N$ and $20N$, where multiplication by a real linear phase on the original interval preserves the norm because cubes on the support do not wrap. The $b_j$ correlation is bounded by $\epsilon$. Finally the structured correlation equals the left side of (L) up to $O(\epsilon^2)+o(1)$ by GT Theorem 1.11 for one form. To keep the virtual coordinates, split into residue classes modulo $q$ and a bounded partition of the $n/N$ interval into short pieces, freezing the last variable. These uses are uniform over bounded-complexity data.
+
+
+\section{Excluding three occupied rank intervals}\label{three}
+Fix finitely many bins in rank order, and decompose their indicators as in Section~\ref{model} using parameters $\epsilon,\mathcal F$. We will show that for every fixed $\delta>0$, the horizontal measure on which three distinct bins have vertical masses $\ge\delta$ can be made smaller than $\delta$, by taking $\epsilon$ small, the growth sufficiently rapid, the number of ordered fours sufficiently small compared with $N^2$, and $N$ sufficiently large, in this order.
+
+It suffices to do this for a partition into three consecutive groups of bins, with an arbitrarily prescribed bound on the measure of the exceptional set. Indeed for any three specified bins we may merge the ones before the middle bin, and those after it. Use a union bound over the $J-2$ choices of middle bin, requesting exceptional measure below $\nu=\delta/(J-2)$ for each. Linear combinations of the regularity decompositions have the same properties with errors multiplied by at most the fixed number of bins.
+
+For such a partition write the original indicators as $f_A,f_B,f_C$ and their corresponding structured functions as $H_A,H_B,H_C$. At a horizontal point $s=(v,r,t)$, write $A_s,B_s,C_s$ for the functions on $T_2$ obtained by fixing a bounded measurable lift $a$ of $v$ and evaluating the structured functions on $(ya\Gamma,r,t)$ with $y\in T_2$. They sum to one. Write $a_s,b_s,c_s$ for their integrals. We seek a contradiction if a set of centres of measure at least $\nu>0$ has all three masses $\ge\delta$. All following constants may depend on $\nu,\delta$.
+
+\subsection*{Localizing two middle terms}
+
+Use $t$ in $[0,1]$ as a circle coordinate for localization only. On
+\[
+ X=T_1\times\mathbb Z/q\mathbb Z\times\mathbb T
+\]
+take a nonnegative Lipschitz function $\Phi$ of integral one supported at residue zero and within distance $\sigma$ of zero in the other two coordinates. The radius is chosen sufficiently small depending on $M$ and a desired error $\tau>0$. Put
+\[
+ w_s(m)=\Phi(x(m)-s),\qquad x(m)=(\pi(g(m)),m\bmod q,m/N).
+\]
+All $m,n$ below are in $[N]$ and $E_m,E_{m,n}$ denote averages with denominators $N,N^2$. Uniformly for centres, $E_m w_s(m)=1+O(\tau)+o(1)$ by GT Theorem 1.11 for one form and the elementary freezing of virtual variables as in Section~\ref{model}. Also $\int_X w_s(m)\,ds=1$. Use only centres with $4\sigma<t<1-4\sigma$, losing at most $8\sigma$ in measure. For any two labels $m,n$ of positive weight the two outer labels $2m-n,2n-m$ are in $[N]$ and all four have residue $r$. All four horizontal and macroscopic coordinates are within $O(\sigma)$ of the centre. We always take $\sigma$ small enough for these statements.
+
+For each centre, split the middle group $B$ by a weighted median in occurrence order into $B'_s,B''_s$, the earlier and later parts. Choose the first minimizing cut in any tie for measurability. Here these symbols denote indicator functions on labels, with
+\[
+ |E_m w_s(m)(B'_s(m)-B''_s(m))|\le \|\Phi\|_\infty/N.
+\]
+We will evaluate
+\[
+ E_{m,n} w_s(m)w_s(n)
+ f_A(2m-n) B'_s(m) B''_s(n) f_C(2n-m).                 \tag{1}
+\]
+This counts only strictly monotone fours since the two middle groups are disjoint and ordered. It is at most $\|\Phi\|_\infty^2$ times the number of ordered fours divided by $N^2$.
+
+We may replace the endpoints in (1) by $H_A,H_C$ at an integrated absolute cost $O(\epsilon+\tau)+o(1)$ over any measurable set of centres. For the uniform errors use the generalized von Neumann bound for four arithmetic forms, with $w_s$ included in the two middle factors. The weights have bounded complexity after $M,\tau$ have been fixed. One may embed in the prime cyclic group used in Section~\ref{model}. The middle variables parametrize the progression bijectively and all four forms have their ordinary integer values on the relevant support. The bound follows by three Cauchy--Schwarz steps, eliminating the three factors other than the uniform error. This costs $O(\|\Phi\|_\infty^2/\mathcal F(M))$. For the small errors, integrate the weights over all centres, since absolute values permit this enlargement. The integral of $w_s(m)w_s(n)$ is a nonnegative function $W(n-m)$ because $x(n)-x(m)$ depends only on the difference. One has
+\[
+ \sum_{|d|<N}W(d)\le 4N
+\]
+for $N$ sufficiently large and $\tau$ small. Indeed this sum is bounded by the sum of the two row sums with $m=1,N$, each at most $2N$ by the mass bound and $\int w_s(m)\,ds=1$. At fixed $d=n-m$ each endpoint is injective in $m$. Its small error has total absolute sum $O(N\epsilon)$, as needed.
+
+\subsection*{Removing the end coordinates}
+
+We show how the product $H_A(2m-n)H_C(2n-m)$ in (1) can be replaced by a kernel of the two middle vertical coordinates. The labels on the support of $w_s$ have a well-defined vertical coordinate $y_s(m)$ by writing
+\[
+ g(m)\Gamma=y_s(m)\,a\,l(u_m)\Gamma,
+\]
+where $u_m=\pi(g(m))-v$ and $l$ is a smooth local lift near zero, with $l(0)$ the identity. Use the same convention for the endpoints. Such charts have uniformly bounded Lipschitz constants at bounded complexity, with bounded lifts $a$. They are used only on the indicated neighbourhood.
+
+For all four labels present, writing $y_j$ for these vertical coordinates in progression order gives
+\[
+ y_0-3y_1+3y_2-y_3=O_M(\sigma)\qquad\text{in }T_2.    \tag{2}
+\]
+Here is a justification. The polynomial orbit at four progression sites belongs to the filtered progression subgroup $G^\Psi$ modulo its lattice, where $\Psi$ is the four-term progression system. Its horizontal projection has initial point $v+u_0$ and increment $u_1-u_0$, the latter taken small. Use the lifts $a l(u_0)l(u_1-u_0)^j$ for the projected progression. Relative to these lifts the central coordinates obey exact third difference zero, as in GT (5.12). Indeed the lifts themselves form a group progression. After dividing by them, each horizontal coordinate is a lattice element. Lift the initial horizontal lattice value and the common lattice increment to $\gamma_0,\gamma\in\Gamma$. Thus with $b_j=a l(u_0)l(u_1-u_0)^j$, the coordinates $b_j^{-1}g(n_j)(\gamma_0\gamma^j)^{-1}$ are central, where $n_j$ denotes the successive labels. The remaining tuple lies in $G^\Psi\cap G_{(2)}^4$, the central tuples with third difference zero. This last description follows also from the degree-two Taylor form $g_0 g_1^j g_2^{\binom j2}$ on the subgroup. Changing from the progression lifts to $a l(u_j)$ changes central coordinates by $O_M(\sigma)$, proving (2).
+
+Expand each structured endpoint using a Fejér mean in its central variable with uniform error at most $\tau$, requiring finitely many frequencies depending on $M,\tau$. Use the actual horizontal arguments in this expansion, so each summand is a Lipschitz function on the nilmanifold transforming by a fixed vertical character. Denote the two characters by $\lambda,\mu$ in additive notation.
+
+\textbf{Unpaired frequencies.} If $\lambda+\mu\ne0$, the contribution to (1) is as small as desired, uniformly in the two bounded middle factors after taking $\mathcal F(M)$ sufficiently large. To prove this, freeze only the real and residue arguments at $t,r$ inside the structured endpoint functions, with error $O_M(\sigma)$ using Lipschitz continuity before expansion. Denote the resulting vertical summands on the nilmanifold by $U,V$. For
+\[
+ K(m,n)=U(g(2m-n)\Gamma)V(g(2n-m)\Gamma)
+\]
+apply Cauchy--Schwarz twice. The fourth power of the average of $K$ against factors of modulus at most one in $m,n$ is bounded by
+\[
+ E_{m_0,m_1,n_0,n_1}\prod_{a,b\in\{0,1\}}
+        \mathcal C^{a+b} K(m_a,n_b),
+\]
+where $\mathcal C$ denotes conjugation. The polynomial orbit is defined at every integer, so we use this kernel on the full square even if some endpoints are outside $[N]$ away from the support of the middle factors.
+
+The eight forms $2m_a-n_b,2n_b-m_a$ are translation invariant and have the flag property. Indeed the all-ones vector belongs to the first power span, so componentwise multiplication by it includes every power span in the next. In the span of their squares the coefficient of the mixed monomial $m_0n_0$ is $-4$ at the two entries for $(a,b)=(0,0)$ and zero elsewhere. Consequently the Leibman group contains a simultaneous vertical translation by an arbitrary element of $T_2$ on exactly those two entries. This follows directly from the definition using the degree-two span, or by polarization. In the Haar integral of GT Theorem 1.11, such translation multiplies the integrand by the nontrivial character $\lambda+\mu$, so the integral vanishes. The error can be taken arbitrarily small in terms of $M,\sigma,\tau$, also after restoring the bounded weight factors.
+
+\textbf{Paired frequencies.} For $\mu=-\lambda$, freeze the horizontal coordinates at the centre using the charts above, with cost as small as desired by reducing $\sigma$ after fixing the finite frequencies. The product of phases becomes $e(\lambda(3y_1-3y_2))$ up to the error in (2) times the frequency. Summing paired terms, and removing the Fejér approximation at cost $O(\tau)$, gives the kernel
+\[
+ K_s(y_1,y_2)=\int_{T_2} A_s(u) C_s(u-3y_1+3y_2)\,du. \tag{3}
+\]
+The signs follow from $y_3=y_0-3y_1+3y_2$. Thus the structured version of (1) differs by $O(\tau)+o(1)$ from
+\[
+ E_{m,n} w_s(m)w_s(n)B'_s(m)B''_s(n)K_s(y_s(m),y_s(n)).
+\]
+
+\subsection*{The two middle distributions}
+
+Take a nonnegative Lipschitz bump $\kappa$ of integral one on $T_2$ with support in a sufficiently small neighbourhood of zero, depending on $M,\tau$. Let
+\[
+ L_s(y)=E_m w_s(m)B'_s(m)\kappa(y-y_s(m)),\qquad
+ R_s(y)=E_m w_s(m)B''_s(m)\kappa(y-y_s(m)).
+\]
+The last average differs by $O(\tau)+o(1)$ from
+\[
+ \int_{T_2^2} L_s(y) R_s(z) K_s(y,z)\,dy\,dz                     \tag{4}
+\]
+by Lipschitz continuity of the kernel and the mass bound. We claim
+\[
+ \int_{4\sigma<t<1-4\sigma}\|L_s+R_s-B_s\|_1\,ds
+       \ll \epsilon+\tau+o(1).                                \tag{5}
+\]
+For the small error in $f_B$, this follows immediately by integrating the two bumps. For the uniform error, the test $w_s(m)\kappa(y-y_s(m))$ is a bounded-complexity degree-two virtual nilsequence with bounds depending on $M,\sigma,\tau$. The local chart is multiplied by a bump supported strictly inside a chart neighbourhood, and is extended by zero. Its correlation with the uniform error is arbitrarily small by the converse to the inverse theorem, as used in GT just after (7.6). Explicitly, add two circle factors with rotations $m/q$ and $m/N$, interpolating the residue on the grid $r/q$ and using the circular bump for the last coordinate. This gives an ordinary Lipschitz polynomial nilsequence of degree at most two with controlled complexity. After normalization one can apply \cite[Proposition 1.4 and Appendix G]{GTZ}. For $H_B$, one-form equidistribution gives the Haar integral of the test times the structured function. In these coordinates the Haar measure disintegrates as Haar on $T_2$ times Haar on the base. The bumps localize this integral within $O(\tau)$ of $B_s(y)$, by the Lipschitz bound and taking both supports sufficiently small. This proves (5).
+
+For all except a set of arbitrarily small measure of the centres with $a_s,b_s,c_s\ge\delta$, the error in (5) at that centre is as small as desired. The masses of $L_s,R_s$ differ by at most $\|\Phi\|_\infty/N$. Thus each has integral at least $\delta/3$ for large $N$ and sufficiently small errors. The four functions $A_s,L_s,R_s,C_s$ are nonnegative and their sum differs little in $L^1$ from one. Normalize pointwise to a partition of unity, taking $(1,0,0,0)$ where the sum vanishes, changing their total $L^1$ mass by at most that error and keeping all four integrals above $\delta/4$. Although the smoothed middle functions need not be bounded by one, (4) changes by at most a fixed multiple of this error. Indeed first replace the two middle functions by their normalized versions, using the bound $0\le K_s\le1$ and the separate mass bounds on $L_s,R_s$. Next replace the endpoint functions using the boundedness of the normalized middle functions and Haar marginals. By Section~\ref{four}, (4) is therefore bounded below by a positive constant depending on $\delta$ alone.
+
+If the set of centres had measure at least $\nu$, integrating the estimate for (1) would contradict its upper bound. Choose $\epsilon,\tau$ sufficiently small in terms of $\delta,\nu$. For each trial $M$ choose the vertical approximations and then $\sigma$ sufficiently small, and finally choose $\mathcal F(M)$ sufficiently large. The resulting bound on the weight is independent of $N$. Choose the allowed density of fours sufficiently small after the regularity complexity bound, then take $N$ large. This proves the claimed three-colour assertion.
+
+\section{Proof of the two theorems}
+
+For $J=3$ equal bins with both centred cut indicators having all exponential sums $o(N)$ uniformly in the frequency, equation (L) of Section~\ref{model} forces almost every centre, up to measure $O(\epsilon)+o(1)$, to have all three masses at least $1/6$. The three-colour assertion rules this out for $o(N^2)$ ordered fours. If Theorem~\ref{cuts} failed, taking $c\to0$ would give just such a sequence, which proves it.
+
+For Theorem~\ref{two}, assume $0<\rho<1$ without loss of generality and take $J>4/\rho$ equal bins, then choose $\delta$ sufficiently small in terms of $J,\rho$. At all but $\delta$ of the centres the third largest vertical mass is less than $\delta$. Select two distinct bin indices carrying the largest masses at each centre. To implement the selection by bounded Lipschitz functions, add independent offsets uniform in $[0,\delta]$ to the masses, constant over the whole base for each index. With expected horizontal measure at most $O(J^2\eta/\delta)$, two of the perturbed masses differ by less than $\eta$. The parameter $\eta$ is fixed sufficiently small in terms of $\delta,J$ before choosing the regularity tolerances. Choose offsets attaining this estimate for the actual model. On centres outside both exceptional sets the discarded mass is at most $2J\delta$, since a discarded bin of mass greater than $2\delta$ would have to be beaten by two bins of mass greater than $\delta$.
+
+For each ordered pair of distinct indices use a Lipschitz weight equal to one if the first perturbed mass beats every other by at least $\eta$ and the second beats all remaining ones by at least $\eta$. The weight is zero if either minimum gap is nonpositive. Interpolate by taking the minimum gap divided by $\eta$ clipped to $[0,1]$. At most one weight is nonzero at any point. Define the two predictors as weighted sums of the corresponding bin midpoints. By one-form equidistribution for $H_j$ and testing $f_j-H_j$ against these horizontal weights, the fraction of labels in selected bins with weight one up to a small loss is controlled as follows. Specifically, with weights $W_{ij}$ for $i\ne j$, put
+\[
+       S(n)=\sum_{i\ne j}W_{ij}(x(n))(f_i(n)+f_j(n)).
+\]
+Then $0\le S\le1$ and the mean of $S$ is at least
+\[
+ 1-\delta-2J\delta-O(J^2\eta/\delta)-O_J(\epsilon)-o(1),
+\]
+up to a tolerance as small as desired from equidistribution and the uniform errors. The tests have complexity bounded in terms of $M,J,\eta$ and the offsets, chosen after $M$ but uniformly bounded in those parameters. Ensure these requirements in $\mathcal F(M)$ as well. Except on a proportion smaller than $\rho$ the correct pair therefore receives weight at least $1-\rho/4$, by Markov's inequality after choosing the preceding errors so that $E_n(1-S(n))<\rho^2/4$. Here a correct pair means one containing the actual bin. At such labels one predictor differs from the true rank by at most $1/J+\rho/4$. Approximate the two bounded-complexity horizontal predictors uniformly within $\rho/4$ by real trigonometric polynomials as in (L) of Section~\ref{model}. Their arguments are affine linear in $n$. This proves the theorem.\hfill$\square$
+
+\section{Why two predictions are necessary}\label{sharp}
+
+Use the restriction of the construction in Ho \cite[Lemma~1]{ho} to $[N]$. Choose an arbitrary subset $A\subseteq[N]$. List its elements first, comparing them at their least significant differing bit, zero first. Append the complement in the reverse of that binary order. At the lowest nonzero bit of a step the four bits alternate. Thus no three consecutive terms of a progression can appear in progression order inside one block. In a split of two terms per block the two pairs have the same orientation in the original binary order, so one of the pairs fails in the listing. There are no ordered fours.
+
+For an explicit sequence take the Rudin--Shapiro polynomials \cite{rs}
+\[
+ P_0=Q_0=1,\quad P_{k+1}=P_k+z^{2^k}Q_k,\quad
+ Q_{k+1}=P_k-z^{2^k}Q_k .
+\]
+Here the notation $P_k,Q_k$ is local to this section. Put $N=2^{k+1}$ and define signs by
+\[
+        \sum_{n=1}^N \varepsilon_n z^n=z(1-z^{2^k})P_k(z).
+\]
+The two halves cancel at $z=1$. The disjoint supports in the recursion give signs of modulus one, and on the unit circle $|P_k|^2+|Q_k|^2=2^{k+1}$ by induction. Hence the supremum of the last sum is at most $2\sqrt N$. Take $A$ to be the positive signs. This disproves the analogue of Theorem~\ref{cuts} using only the initial half.
+
+Let $T$ be any one real trigonometric polynomial of fixed complexity at most $L$. Its clipping to $[0,1]$ has correlation $o(1)$ with the signs, uniformly over such $T$. Indeed approximate the clipping map on $[-L,L]$ within any fixed tolerance by a real polynomial. After composition the sum of absolute coefficients is bounded in terms of $L$ and the tolerance alone. Apply the exponential sum estimate, divide by $N$ and then let the tolerance tend to zero. On the other hand
+\[
+           \frac1N\sum_{n=1}^N \varepsilon_n p(n)/N=-1/4 .
+\]
+An approximation by $T$ to tolerance $\rho$ off at most $\rho N$ labels would give mean absolute error at most $2\rho$ after clipping. This is impossible for any fixed $\rho<1/8$ and large $N$.
+
+\section*{Scope and verification}
+The finite checks accompanying this paper illustrate the identities in the proof. The theorems concern arbitrary sufficiently long orders and are independent of these computations. The examples on finite intervals need not be compatible with a single listing of order type $\omega$.
+
+Tony Montero Canete initiated and authorized this project. OpenAI Codex (GPT-6) developed and wrote the mathematics, code and manuscript and ran the checks. Separate Codex agents reviewed the arguments adversarially. No personal verification by the submitter, human peer review or formal verification of this paper is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{problem} \href{https://erdosproblemaday.com/problem/195}{Erd\H os Problem a Day, problem 195}.
+\bibitem{aden} S. Adenwalla, \href{https://arxiv.org/abs/2211.04451}{Avoiding monotone arithmetic progressions in permutations of integers}, \emph{Discrete Math.} 347 (2024), 114183.
+\bibitem{GT} B. Green and T. Tao, \href{https://arxiv.org/abs/1002.2028}{An arithmetic regularity lemma, associated counting lemma, and applications}, arXiv:1002.2028v3.
+\bibitem{GTZ} B. Green, T. Tao and T. Ziegler, \href{https://arxiv.org/abs/0911.5681}{An inverse theorem for the Gowers $U^4$ norm}, arXiv:0911.5681, Proposition 1.4 and Appendix G.
+\bibitem{tao} T. Tao, \href{https://arxiv.org/abs/1711.04337}{An inverse theorem for an inequality of Kneser}, arXiv:1711.04337.
+\bibitem{ho} B. S. Ho, \href{https://arxiv.org/abs/2609.12780}{A 4AP-free permutation of the positive integers}, arXiv:2609.12780.
+\bibitem{rs} T. Erd\'elyi, \href{https://arxiv.org/abs/1802.02906}{Improved results on the oscillation of the modulus of the Rudin--Shapiro polynomials on the unit circle}, arXiv:1802.02906.
+\end{thebibliography}
+\end{document}

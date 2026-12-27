@@ -107,3 +107,15 @@ uniform-paper:
 	SOURCE_DATE_EPOCH=1798358700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build uniform.tex >build/uniform1.log
 	SOURCE_DATE_EPOCH=1798358700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build uniform.tex >build/uniform2.log
 	cp build/uniform.pdf output/pdf/uniform.pdf
+
+.PHONY: choices choices-tests choices-paper
+choices: choices-tests choices-paper
+choices-tests:
+	mkdir -p build
+	$(PYTHON) -B choices_tests.py >build/choices_results.txt
+	diff -u choices_checks.txt build/choices_results.txt
+choices-paper:
+	mkdir -p build output/pdf
+	SOURCE_DATE_EPOCH=1798359300 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build choices.tex >build/choices1.log
+	SOURCE_DATE_EPOCH=1798359300 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build choices.tex >build/choices2.log
+	cp build/choices.pdf output/pdf/choices.pdf

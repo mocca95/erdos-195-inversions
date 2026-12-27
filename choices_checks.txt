@@ -1,0 +1,6 @@
+Rudin-Shapiro orders and Laurent products, k = 0..11, N = 2..4096
+positive-step arithmetic fours checked in both orientations = 3724179
+monotone fours = 0
+mixed coefficients of the eight squared forms = 4 isolated pairs
+cyclic four-colour counts and convolutions = 18
+paired-frequency kernel evaluations = 6690
