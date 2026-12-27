@@ -1,5 +1,20 @@
 # Erdős problem 195
 
+## Two consecutive anchors and descending triples
+
+**Tony Montero Canete · 27 December 2026 · Partial result**
+
+[Manuscript](output/pdf/walk.pdf) · [LaTeX](walk.tex) · [Tests](walk_tests.py) · [Output](walk_checks.txt) · [Verifier](certify.py) · [Certificate](two.rup) · [Witness](two49.txt) · [Research log in Spanish](RESEARCH.md)
+
+Consider an order of the integers in $[A,2^D A)$ that puts each child $2x,2x+1$ before its parent $x$ when present.
+
+* For any fixed number of consecutive segments in occurrence order, a fixed depth independent of $A$ forces at least $cA^2$ descending arithmetic triples of step magnitude at least $A$, each inside one segment. It suffices to impose the comparisons on the descendant trees of a fixed positive fraction of the roots in $[A,2A)$.
+* On $[2,M]$ with both child comparisons, the least endpoint forcing an ordered four is exactly 50. In particular a listing of all integers avoiding four cannot place every label in $[2,26]$ before both 0 and 1 and both of these before all of $[-25,-2]$. It remains open whether every listing forces four.
+
+Run `make walk` with Python 3.10+, NumPy and pdfLaTeX. For the computer-assisted proof alone, run `make walk-cert` with Python and its standard library. The verifier regenerates the axioms, checks the witness and replays all 165 proof lines. The optional discovery command `python3 -B certify.py discover` uses CaDiCaL through python-sat 1.9.dev27 and writes separate files. The distributed proof was shortened with drat-trim. The analytic theorem is independent of the computer-assisted proof and the numerical tests.
+
+The preceding manuscript on balanced centres received submission reference 866F5A.
+
 ## Long triples around a balanced centre
 
 **Tony Montero Canete · 27 December 2026 · Partial result**

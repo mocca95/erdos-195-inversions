@@ -79,3 +79,17 @@ centre-paper:
 	SOURCE_DATE_EPOCH=1798331700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build centre.tex >build/centre1.log
 	SOURCE_DATE_EPOCH=1798331700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build centre.tex >build/centre2.log
 	cp build/centre.pdf output/pdf/centre.pdf
+
+.PHONY: walk walk-tests walk-paper walk-cert
+walk: walk-tests walk-paper
+walk-cert:
+	$(PYTHON) -B certify.py
+walk-tests: walk-cert
+	mkdir -p build
+	$(PYTHON) -B walk_tests.py >build/walk_results.txt
+	diff -u walk_checks.txt build/walk_results.txt
+walk-paper:
+	mkdir -p build output/pdf
+	SOURCE_DATE_EPOCH=1798355700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build walk.tex >build/walk1.log
+	SOURCE_DATE_EPOCH=1798355700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build walk.tex >build/walk2.log
+	cp build/walk.pdf output/pdf/walk.pdf

@@ -1,0 +1,4 @@
+Forests=282, good edges=23026, distinct bad-edge triples=19220
+Rounded window coefficients=445410, dyadic sums=336
+Operator products=30, walks=163680, walks hitting bad edges=97165
+Interval pairs=249, distinct retained triples=694

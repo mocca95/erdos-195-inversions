@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183950}
+\definecolor{sea}{HTML}{006762}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Two consecutive anchors},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 195 \quad $\cdot$ \quad Two consecutive anchors}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ap}{\mathcal A}
+\newcommand{\inv}{\mathcal I}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea} ERD\H OS PROBLEM 195 \quad / \quad PARTIAL RESULT \hfill 27 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} Two consecutive anchors and descending triples\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+Consider an order of the integers in $[A,2^D A)$ that puts $2x$ and
+$2x+1$ before $x$ throughout. For each fixed $J$, a depth $D$ independent
+of $A$ forces quadratically many long descending arithmetic triples
+inside the parts of any partition into $J$ consecutive segments of
+the order. The labels in a layer need not form an interval. The proof
+uses expansion of a set of early labels by doubling, followed by
+Fourier analysis of walks on a finite cyclic group. A separate
+computer-assisted result determines the exact endpoint forcing four
+terms when the lower endpoint is two.
+
+\section{Two anchors}
+
+Write $\prec$ for occurrence order. A triple or a four is an arithmetic
+progression of three or four terms occurring in progression order,
+with nonzero step of either sign. A layer is a consecutive segment
+in occurrence order. Intervals of labels below contain integers only.
+Problem 195 asks for the maximum length forced in every one-sided
+listing of all integers \cite{problem}. Three is forced and five can
+be avoided \cite{aden}. We study a local configuration on the two rays.
+
+\begin{thm}\label{walk}
+Given $J\ge1$ integral and $0<\rho\le1$, there exist $D\ge1$ and
+$c>0$ depending only on $J,\rho$ with the following property.
+In an order on $[A,2^D A)$, $A\ge1$ integral, call $r\in[A,2A)$
+good if in its tree with children $2x,2x+1$, every child in the
+range precedes its parent. Suppose at least $\rho A$ roots are good.
+For any partition into at most $J$ layers there are at least $cA^2$
+distinct triples with step $\le -A$, each inside a single layer.
+\end{thm}
+
+For a signed listing, take integers $A>t\ge0$. Use $w\in[A,2^D A)$
+as coordinate for the label $t-w$. Suppose that for each
+$w\in[A,2^{D-1}A)$ and $i\in\{0,1\}$ we have
+\[
+           w+t+2i \prec t+i \prec t-w .                         \tag{1}
+\]
+The three labels in (1) have fourth term $t-(2w+i)$. Thus each
+failed child comparison gives a distinct four, since the middle two
+labels determine $w,i$. Each failure spoils at most one root.
+Using Theorem~\ref{walk} with $\rho=1/2$, we obtain either at least
+$A/2$ fours or at least $cA^2$ \emph{increasing} triples of step
+$\ge A$ within layers on the negative side. The same holds in the
+integer coordinates of any affine copy. With just the rule
+$2x\prec x$ there is no such result. Comparing positive integers
+by the least significant differing bit, zero first, satisfies that
+rule and avoids all triples. At the lowest nonzero bit of a step,
+the endpoints of a triple agree and the middle term differs.
+
+The two-anchor hypothesis is essential to this argument. We do not
+know how to force (1) in a putative avoiding listing, or how to
+exclude such a listing from the triple count alone. Prior work
+on opposite rays includes the alternating blocks of Ledesma
+M\'arquez \cite{led} and the exposed pairs of Lopez \cite{lopez}.
+Unlike a spatial bound on triples in a whole interval
+\cite{centre}, the count here concerns the prescribed time layers.
+
+\section{Stable roots and a set of steps}
+
+Suppose Theorem~\ref{walk} fails. Take counterexamples with $D\to\infty$
+and $o(A^2)$ triples of the specified kind. We can make $A$ arbitrarily
+large while retaining unbounded depth by dropping the first
+$\lfloor D/2\rfloor$ levels and using $2^{\lfloor D/2\rfloor}A$ as the
+new $A$. All descendants of a good root remain good. The number of
+triples at the new threshold is no larger, and layers restrict to layers.
+
+Fix $K$, to be chosen in terms of $J,\rho$ alone. Number the layers
+from first to last. Follow the descendants of the good roots. The
+average layer index at each level cannot increase, since every child
+precedes its parent. Some block of $K+3$ successive transitions has
+total average drop less than $2^{-K-4}$ for $D$ large. On its starting
+level $[B,2B)$, at least half the tracked labels keep their layer
+throughout their subtree in this block. Indeed one descendant in an
+earlier layer costs at least $2^{-K-3}$ in the final average for that
+label. At least $\rho B/(2J)$ of these labels $v$ have the same layer.
+
+Replace the selected $v$ by their families of four grandchildren
+$4v,\ldots,4v+3$. Put $N=4B$. Take the earliest eighth of the union
+of the families, rounded down, as $Y\subset[N,2N)$. At least half the
+families avoid $Y$. From each such family take $4v,4v+1$ for $X$.
+Every member of $Y$ precedes every member of $X$. Set
+$\delta=\rho/(32J)$. Both sets have size at least $\delta N$ for
+large $N$, with all descendants through depth $K+1$ in the same layer.
+The set
+\[
+ S=\{\lceil x/2\rceil:x\in X\}\subset[N/2,N]
+\]
+is a disjoint union of pairs $2v,2v+1$ and has size $|X|$.
+
+Put $Y_k=\bigcup_{y\in Y}[2^ky,2^k(y+1))$. For each $2\le k\le K$,
+with at most $o(N^2)$ exceptions among the pairs $(v,h)$, we have
+\[
+ v,v-h\in Y_k,\quad h\in S\quad\Longrightarrow\quad v\prec v-h.   \tag{2}
+\]
+Indeed, for the corresponding $x\in X$, $2v-x$ is a child of $v-h$.
+It precedes $v-h$. Also $v\prec x$. A failure gives the descending
+triple $2v-x,v,x$ in this layer with $v-x\ge N\ge A$. The triple
+determines $v,h$, proving (2). All little-oh estimates refer to the
+counterexamples with fixed auxiliary parameters.
+
+\section{Walk probabilities}
+
+Let $p$ be uniform on $S$, with mean $\mu$ and standard deviation
+$\sigma$. Then $c_\delta N\le\sigma\le N$ for some $c_\delta>0$,
+since an interval of length $\delta N/2$ cannot carry three quarters
+of the mass when $N$ is large. For some $m_0(\delta)$, for all
+$m\ge m_0$,
+\[
+  p^{*m}(b)\gg_\delta 1/(N\sqrt m)
+          \quad\text{if}\quad |b-m\mu|\le\sigma\sqrt m.             \tag{3}
+\]
+Here is a justification of uniformity. Write
+$\phi(t)=\mathbb E\exp(2\pi i t(U-\mu))$ for $U$ of law $p$. For
+$|t|\le a/N$ with $a$ sufficiently small in terms of $\delta$, Taylor
+expansion gives
+\[
+ \phi(t)=1-2\pi^2\sigma^2t^2+O(N^3|t|^3),
+ \qquad |\phi(t)|\le\exp(-c'_\delta N^2t^2).
+\]
+On $a/N\le |t|\le1/2$ we have $|\phi(t)|\le1-\gamma$ with
+$\gamma>0$ depending only on $a,\delta$. Indeed above a fixed small
+$\tau>0$ the pairs give the bound $|\cos(\pi t)|$. For
+$a/N\le |t|\le\tau$ and any arc of length $\lambda<1$ in turns,
+at most
+\[
+                  (N|t|+2)(\lambda/|t|+1)
+\]
+of the integers in the supporting interval have phase in the arc.
+Choose $\tau$ and then $\lambda$ sufficiently small in terms of
+$a,\delta$. This bound is at most $\delta N/2$ for large $N$.
+Taking the arc centred on the mean direction proves the gap.
+
+By Parseval the integral of $|\phi|^m$ on this outer range is at most
+$(1-\gamma)^{m-2}/(\delta N)$. On the inner range put
+$u=t\sigma\sqrt m$. The powers tend to $\exp(-2\pi^2 u^2)$ uniformly
+on bounded sets, with a uniform integrable Gaussian bound.
+Fourier inversion therefore gives $\sigma\sqrt m\,p^{*m}(b)$ equal to
+the standard normal density at $(b-m\mu)/(\sigma\sqrt m)$ up to
+$o_{m\to\infty}(1)$ uniformly in $b,N,S$ for all sufficiently large $N$.
+This proves (3).
+
+\section{Finding a window}
+
+Fix a large integer $L$ (chosen below) and put $P=LN$. For any fixed
+$\varepsilon>0$ and any set $\mathcal F$ of at most $H$ nonzero
+frequencies on $\mathbb Z/P$, provided $K$ is sufficiently large in
+terms of $L,H,\delta,\varepsilon$, there exist $2\le k\le K$ and an
+integer $b$ such that
+\[
+  f(j)=1_{Y_k}(b+j),\quad 0\le j<P,\qquad
+  \alpha=\widehat f(0)\ge\delta/2,\qquad
+  |\widehat f(l)|\le\varepsilon \quad(l\in\mathcal F).
+\]
+Hats use probability normalization. The frequencies may depend on
+$N,X,Y$ but must stay fixed over the levels tested. Here and below $N$
+is sufficiently large in terms of all fixed parameters.
+
+Write $G$ for the indicator on $\mathbb R$ of the union of real cells
+$[y,y+1)$ for $y\in Y$. Average over real $w$ uniform in $[N,2N]$,
+using
+\[
+ T_{k,l}(w)=\int_0^1 G(w+2^{-k}Pt)\exp(-2\pi i lt)\,dt .
+\]
+For $l=0$ the expectation is at least $\delta-2^{-k}L$. For
+$0<|l|\le P/2$,
+\[
+            \sum_{k\ge2}\mathbb E|T_{k,l}|^2\ll 1 .               \tag{4}
+\]
+Indeed extend the integral over starting points to the whole line and
+apply Plancherel, with $\|G\|_2^2\le N$. For each real frequency $\xi$
+the sum of the squared multipliers is bounded absolutely,
+\[
+ \sum_{k\ge2}\left|\int_0^1
+         \exp(2\pi i(2^{-k}P\xi-l)t)\,dt\right|^2\ll1.
+\]
+Only a bounded number have $|2^{-k}P\xi|$ between $|l|/2$ and $2|l|$.
+Above that interval use the reciprocal distance bound. Below it use
+$|\sin(\pi z)|\le\pi|z|$ in the numerator with $z=2^{-k}P\xi$ and
+the integrality of $l$, giving $2|z|/|l|$ for the modulus.
+
+Round $2^kw$ down to $b$. The change in each integral is
+$O(2^{-k}+1/P)$ since the rescaled window of length $P$ meets at most
+$P/2^k+2$ potential discontinuities, each moving by at most one.
+After rounding, the integral is the discrete coefficient times the
+integral of $\exp(-2\pi i lt/P)$ on $[0,1]$, of modulus at least $2/\pi$.
+Choose a large lower bound for $k$ so rounding and the mean loss are
+small. Averaging over the remaining $k$, (4) and Markov's inequality
+make the probability of a failed nonzero frequency test less than
+$\delta/8$ for large $K$. The mean test passes with probability at
+least $\delta/4$ by boundedness and its expectation.
+
+We may include any fixed initial segment of the nonzero frequencies.
+Thus for any fixed $\eta>0$ we can also require the $f$-count of every
+subinterval to differ from $\alpha$ times its length by at most $\eta P$.
+Indeed it suffices to approximate from above and below the indicators
+of intervals with endpoints in a fixed fine mesh on the unit circle.
+Use continuous bounds differing in integral by less than $\eta/4$,
+then uniform approximation by trigonometric polynomials, choosing
+$\varepsilon$ sufficiently small for this finite list. Riemann sums
+converge as $P$ grows. Use inclusion for arbitrary endpoints.
+
+\section{From walks to triples}
+
+Take $m\ge\max(6,m_0)$ fixed. Choose $s$ so every subset of
+$\{1,\ldots,s\}$ of density at least $\delta/8$ contains a three-term
+progression of positive step, by Roth's theorem \cite{roth}.
+Fix $L=10(s+1)m$. On $\mathbb Z/P$ let $T$ average translations
+$g(j)\mapsto g(j+h)$ by $h$ of law $p$. Its multipliers $\lambda_l$
+satisfy $\sum_l|\lambda_l|^2=P/|S|\le L/\delta$. Fix a small $\tau>0$
+and include in $\mathcal F$ all nonzero differences of frequencies
+with $|\lambda_l|\ge\tau$, a set of bounded size. Write $M_f$ for
+multiplication by $f$.
+
+We can make $\|T M_f T-\alpha T^2\|_{2\to2}$ as small as desired.
+Dropping multipliers below $\tau$ in modulus in each copy of $T$ costs at
+most $2\tau$ in $T(M_f-\alpha)T$. On the remaining at most
+$L/(\delta\tau^2)$ frequencies the Fourier matrix of $M_f-\alpha$
+has diagonal zero and other entries at most $\varepsilon$ in modulus.
+Take $\tau$ sufficiently small and then $\varepsilon$ sufficiently small.
+For each $m\le d\le sm$ the operator $T M_f T\cdots M_f T$ with $d$
+copies of $T$ therefore differs from $\alpha^{d-1}T^d$ in operator norm by
+at most
+\[
+                (sm-1)\big(2\tau+L\varepsilon/(\delta\tau^2)\big).
+\]
+Replace the leftmost remaining $M_f$ successively, keeping the two
+adjacent copies of $T$ in the error. All other factors have norm at
+most one.
+
+Choose $c_0>0$ small enough that $2c_0N\le\sigma\sqrt m$ and $c_0<1/10$.
+For every integer $\Delta$ with $|\Delta-m\mu|\le c_0N/s$, take
+$s$ intervals in the window, in coordinates relative to $b$,
+\[
+          I_i=[i\Delta,i\Delta+w_0),\qquad
+          w_0=\lfloor c_0N\rfloor,\quad 1\le i\le s.
+\]
+These are disjoint. By the window estimate each contains at least
+$\delta w_0/3$ occupied points, taking $\eta<\delta c_0/(20L)$.
+For $i<j$, differences from $I_i$ to $I_j$ are within $2c_0N$ of
+$(j-i)m\mu$. Apply (3) with $d=(j-i)m$. For any subsets of occupied
+points, one from each interval and each of size at least
+$\delta w_0/20$, the normalized inner product of their indicators
+against $\alpha^{d-1}T^d$ (left subset in the first slot) is at least
+a fixed positive number. Indeed each of the pairs contributes
+$\gg_\delta(\delta/2)^{sm-1}/(PN\sqrt{sm})$.
+
+Choose the operator error smaller than half this lower bound. This
+fixes $\tau,\varepsilon$ and the frequency budget before choosing $K$.
+There is then a positive lower bound for the probability of a walk
+from the left subset to the right one with all vertices occupied, for
+uniform start and $d$ independent steps in $S$. No such walk wraps
+around, since the start is at most $s(m+1)N+w_0$ and total displacement
+at most $smN$. The probability lost to exceptions to (2) is at most
+$sm\cdot o(N^2)/(P|S|)=o(1)$ by uniformity at each step of the
+unrestricted walk on the group. A surviving walk puts the right
+endpoint before the left by transitivity.
+
+Discard the earliest and latest $\lceil\delta w_0/20\rceil$ occupied
+points in each interval in occurrence order. The remaining points in
+each right interval all precede those in each left interval. Indeed,
+an inverted pair would give a whole earlier left subset and later right
+subset from the discarded ends, contradicting the walk. The retained
+density across all intervals is at least $\delta/5$ for large $N$.
+Thus $\gg_\delta w_0$ common offsets from the left endpoints have at
+least $\delta s/8$ retained indices. For each offset take three such
+indices in arithmetic progression. In decreasing order they give a
+descending triple in one layer with step of magnitude at least
+$\Delta\ge N$. There are $\gg_{\delta,s,m}N$ choices of $\Delta$
+and each triple has multiplicity at most $s^2$, since its index step
+and initial index determine $\Delta$ and the offset. This contradicts
+the assumed $o(A^2)$ bound and proves Theorem~\ref{walk}.\hfill$\square$
+
+\section{An exact test with lower endpoint two}
+
+\begin{thm}\label{finite}
+In an order on $[2,M]$ require each of $2x,2x+1$ to precede $x$ whenever
+both labels being compared belong to the interval. The least $M\ge2$
+forcing a four is $50$.
+\end{thm}
+
+\begin{proof}[Computer-assisted proof]
+For $M=49$ the following order works. The verifier checks the comparisons
+and every possible ordered four directly.
+\begin{center}\small\ttfamily
+25 27 36 37 42 48 49 18 24 32 46 30 31 33 40 43\\
+45 12 16 15 21 26 29 41 39 38 13 19 28 44 22 35\\
+34 06 17 47 09 14 23 07 03 08 04 11 20 10 05 02
+\end{center}
+For $M=50$ the variable $v(a,b)$ means $a\prec b$ when $a<b$.
+Use indices starting at one on increasing pairs in lexicographic
+order, and put $v(b,a)=-v(a,b)$ for the opposite literal. Include
+the unit clauses for the required comparisons. For every $a<b<c$
+include both the disjunction of
+\[
+                    v(a,b),\ v(b,c),\ v(c,a)
+\]
+and the disjunction of their negations. This excludes the two directed
+triangles and makes the tournament transitive. For every increasing
+arithmetic four $a,b,c,d$ do the same with
+$v(a,b),v(b,c),v(c,d)$, excluding both monotone directions.
+The resulting 37,647 clauses are inconsistent.
+
+The file \texttt{two.rup} gives 165 steps, ending in the empty
+clause. The script \texttt{certify.py} reconstructs the clauses and
+checks each step by reverse unit propagation. That is, set every
+literal of the proposed clause to false and propagate forced literals
+until a contradiction. Each accepted clause follows from those already
+checked, so the final contradiction proves the assertion. No search
+software is needed for replay. Restricting the displayed witness
+covers all smaller endpoints.
+\end{proof}
+
+For example, no four-free listing can put all labels in $[2,26]$
+before both $0,1$ and both of these before all of $[-25,-2]$.
+Indeed apply (1) with $t=0$ for every child at most 50, including
+the single child 50 of 25. The order of the negative labels down
+to $-50$ would contradict Theorem~\ref{finite}. For any integer
+$R\ge1$ this also rules out placing $[2R,27R]$ before $[0,2R)$
+and the latter before $[-25R,-R]$. Apply the preceding test to
+the labels $iR$. This last assertion needs only the indicated
+comparisons and the presence of the other labels in the test.
+
+\section*{Scope and verification}
+The threshold in Theorem~\ref{finite} concerns only the stated
+comparisons on one interval. The witness need not extend to an avoiding
+listing. Theorem~\ref{walk} does not use this certificate. The finite
+tests of its ingredients are independent of its proof.
+
+Tony Montero Canete initiated and authorized this project. OpenAI
+Codex (GPT-6) developed and wrote the mathematics, code and manuscript
+and ran the checks. Separate Codex agents reviewed the arguments
+adversarially. No personal verification by the submitter, human peer
+review or formal verification of this paper is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{problem} \href{https://erdosproblemaday.com/problem/195}{Erd\H os Problem a Day, problem 195}.
+\bibitem{aden} S. Adenwalla, \href{https://arxiv.org/abs/2211.04451}{Avoiding monotone arithmetic progressions in permutations of integers}, \emph{Discrete Math.} 347 (2024), 114183.
+\bibitem{led} A. Ledesma M\'arquez, \href{https://github.com/AbrahamCete/erdos-195-lean/tree/a5c9023/Erdos195}{Erd\H os 195 Lean}, especially \texttt{CornerFrame}, \texttt{CornerSharp} and \texttt{CornerMass}, 2026.
+\bibitem{lopez} J. Lopez, \href{https://erdosproblemaday.com/submission/mjg9ve}{Opposing demands on a single ray in listings of the integers}, 2026.
+\bibitem{centre} T. Montero Canete, \href{https://github.com/mocca95/erdos-195-inversions/blob/ee68391795c063966c165ba618d3b8928da4c310/output/pdf/centre.pdf}{Long triples around a balanced centre}, 2026.
+\bibitem{roth} K. F. Roth, On certain sets of integers, \emph{J. London Math. Soc.} 28 (1953), 104--109.
+\end{thebibliography}
+\end{document}
