@@ -2,6 +2,8 @@
 
 Tony Montero Canete · 27 December 2026 · Erdős problem 195
 
+[Almost all the weight on one side of a cut](adjacent.md) strengthens this result to any fixed positive lower bound on both masses.
+
 ## The assertion
 
 Write $B_N=[-N,N]\cap\mathbb Z$, $e(t)=\exp(2\pi i t)$ and $\|h\|_{\rm F}=\sup_{\xi\in\mathbb R}|\,|B_N|^{-1}\sum_{n\in B_N}h(n)e(\xi n)|$. Suppose a listing of all integers of order type $\omega$ contains no arithmetic progression of four distinct terms in occurrence order, with either sign of the step. Write $C$ for the indicator of an arbitrary initial segment of the order restricted to $B_N$, including the two trivial cuts.
@@ -73,7 +75,7 @@ Choose $r_0\subset W$, $r_1=W'$ and $0\le b<4$ with $2b\equiv3r_0-r_1\bmod8$. Th
 $$
             (x-b)/N\le v<(x-b+8)/N,\qquad x\equiv r_{j\bmod2}\pmod8.
 $$
-Use arbitrary endpoint values on null sets. Write $M_j=\tfrac12\int_I F_j$. Overlap consistency across three steps gives $M_j=m_j(r_{j\bmod2})+o(1)$. The three children of each cell come from $3x-2b+8i$, $i=0,1,2$. By (2) and overlap consistency, the measure of $F_j=1,F_{j+1}=0$ is $o(1)$, even without any near-maximum assumption. In particular $M_{j+1}\ge M_j-o(1)$.
+Always keep the half-open cell convention at every interior grid point. A choice at the single right endpoint $v=1$ costs at most one sample. Write $M_j=\tfrac12\int_I F_j$. Overlap consistency across three steps gives $M_j=m_j(r_{j\bmod2})+o(1)$. The three children of each cell come from $3x-2b+8i$, $i=0,1,2$. By (2) and overlap consistency, the measure of $F_j=1,F_{j+1}=0$ is $o(1)$, even without any near-maximum assumption. In particular $M_{j+1}\ge M_j-o(1)$.
 
 We give precise local estimates for use below. If $j\ge j_0+2$ and $M_{j-2}\ge A-\lambda$, every mean from $j$ through $j+6$ is $A+O(\lambda)+o(1)$ by the arrows. The same holds for $j_0,j_0+1$ without the hypothesis by the choice of $j_0$. All $o(1)$ terms in these estimates tend to zero uniformly on this tail as $j_0\to\infty$. The bounds are for a fixed finite collection of anchors.
 

@@ -26,6 +26,8 @@ Run `make profiles` from the repository root with Python 3.10 or later. The [che
 
 [The five-sixths extension](box.md) gives a separate result for arbitrary cuts. At infinitely many common triadic radii each cut can be tested by a bounded number of frequencies. On taking the positive part of a real trigonometric polynomial with coefficient mass at most one, a positive fraction of the window remains by weight and one side carries at least $5/6-\epsilon$ of the total weight. The bounds depend on the listing and $\epsilon$, and the weight may vary with the cut. The [checks](box_checks.py) include all pairs of orders on six labels and run as part of the same target.
 
+[The adjacent splits argument](adjacent.md) removes the restriction $\delta>1/6$. For every fixed $\epsilon>0$ the guaranteed weight fraction can be taken to be **at least $1-\epsilon$**. The weight may depend on the cut, and its permitted complexity and lower bound on the mean may depend on $\epsilon$ and the listing. The key is to add two four-term counts which differ only in the choice at one site, then use independence on the other three sites. [Additional checks](adjacent_checks.py) test all pairs of orders under the new necessary conditions.
+
 ## Remaining question
 
 This condition leaves open the case of a listing with large coefficients at those radii. To decide between three and four one must still construct an avoiding listing or prove that none exists. The example explains why uniformly small counts through individual labels alone cannot settle the issue.

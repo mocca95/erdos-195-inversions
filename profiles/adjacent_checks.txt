@@ -1,0 +1,5 @@
+Pairs of strict orders = 518400
+Forbidden pairs of splits, consecutive and complementary = 24 227
+Order pairs surviving these necessary tests = 29880
+Among survivors, violations of the four triple exclusions = 0
+Bijective three-coordinate projections in finite examples = 144

@@ -12,6 +12,8 @@ A listing with uniformly sublinear counts through each label can have Fourier-un
 
 [A weighted density obstruction at five sixths](profiles/box.md) extends the method to comparison functions with values in $[\delta,1-\delta]$ for every $1/6<\delta<1/2$. It uses a lemma on six ordered labels. A direct [enumeration](profiles/box_checks.py) tests all 518,400 pairs of orders.
 
+[Almost all the weight on one side of a cut](profiles/adjacent.md) gives the result for every $0<\delta<1/2$. For any fixed $\epsilon>0$, at infinitely many common radii, each cut admits a weight of bounded complexity putting at least $1-\epsilon$ of its mass on one side. The weight can depend on the cut. This uses a strengthened six-label argument and the projection of the vertical progression law onto three coordinates.
+
 Run `make profiles` with Python 3.10 or later. These notes are in Markdown. The proofs use the rank and parity results below.
 
 ## Two possible ranks from linear phases
