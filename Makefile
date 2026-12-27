@@ -52,3 +52,16 @@ nested-paper:
 	SOURCE_DATE_EPOCH=1798297200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build nested.tex >build/nested1.log
 	SOURCE_DATE_EPOCH=1798297200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build nested.tex >build/nested2.log
 	cp build/nested.pdf output/pdf/nested.pdf
+
+.PHONY: reflection reflection-tests reflection-paper
+all: reflection
+reflection: reflection-tests reflection-paper
+reflection-tests:
+	mkdir -p build
+	$(PYTHON) -B reflection_tests.py >build/reflection_results.txt
+	diff -u reflection_checks.txt build/reflection_results.txt
+reflection-paper:
+	mkdir -p build output/pdf
+	SOURCE_DATE_EPOCH=1798306200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build reflection.tex >build/reflection1.log
+	SOURCE_DATE_EPOCH=1798306200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build reflection.tex >build/reflection2.log
+	cp build/reflection.pdf output/pdf/reflection.pdf

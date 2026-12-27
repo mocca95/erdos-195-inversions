@@ -1,0 +1,5 @@
+oriented windows 360 fours counted 390492 chain length checked 3749
+n=24, M=96, checked 6112 unoriented fours
+rank grids 61 pairs 89426 rational margins OK
+two-block orders 3 unoriented progressions checked 1035141
+nonzero lower bound 45/2 both signs, no counted fours

@@ -1,5 +1,23 @@
 # Erdős problem 195
 
+## Reflections and rank distributions
+
+**Tony Montero Canete · 26 December 2026 · Partial result**
+
+[Manuscript](output/pdf/reflection.pdf) · [LaTeX](reflection.tex) · [Checks](reflection_tests.py) · [Output](reflection_checks.txt) · [Finite order](strip24.txt) · [Research log in Spanish](RESEARCH.md)
+
+[Problem 195](https://erdosproblemaday.com/problem/195) asks for the length of the longest monotone arithmetic progression guaranteed as a subsequence in every one-sided list of all integers. The answer is either three or four. This paper gives necessary conditions for avoiding four. The question remains open.
+
+* **Every sufficiently distant window.** Suppose a listing avoids four. Fix $m\ge 10^{20}$ and consider intervals of radii $5m,m,5m$ around $n,2n,3n$, respectively. For every sufficiently large $n$, just before some visit to the middle interval, a more distant set must be ahead of a nearer one by at least $10^{-20}$ in fraction visited. Theorem 1 specifies the sets, including a parity choice in the first interval. The result also applies inside any fixed affine copy of the integers. No bound on time to cover a given interval is assumed.
+* **Every sufficiently late prefix.** Theorem 2 gives an aggregate lower bound approaching one sixth of the number of visits on either ray. The time of comparison can depend on the block. The finite examples in Section 3 explain the importance of this freedom.
+* **Near an interval cut.** Theorem 3 derives a binary order at each fixed depth, up to a subsequence and a vanishing fraction of errors, from spatial uniformity of internal ranks and a one-sided triple count. Corollary 4 rules out several forms of uniformity near a prefix that differs from $[-N,N]$ in $o(N)$ places.
+
+Section 7 explains the gap. A listing with infinitely many ordered fours can satisfy both fixed-width discrepancy conclusions and have no such interval cuts.
+
+Run `make reflection` with Python 3.10+ and pdfLaTeX. The proofs are independent of computation. `make reflection-tests` reproduces the controls, including all 6,112 progressions in both directions in the supplied order of $[-96,96]$. The first 49 entries form $[-24,24]$. This finite compatibility test gives no extension to an infinite order.
+
+The preceding manuscript on nested cuts received submission reference BEJGCE. It is a separate result.
+
 ## Two nested cuts and a change of scale
 
 **Tony Montero Canete · 26 December 2026 · Partial result**
@@ -79,7 +97,7 @@ The first command needs Python 3.10 or later and uses the standard library. The 
 - Python reports 105,187 axioms and 98,940 inferences. The independent replay uses 1 unit, 8,204 AP clauses and 96,982 cycle clauses. It performs 10,636,823 resolutions and ends at empty clause 2,117,226.
 - The certificate concerns only Lemma 2. The remaining arguments are in the paper.
 
-`make experiments` runs the [finite tests](experiments.py) and compares the output to [checks.txt](checks.txt). These include 126 schedules on the signed interval of radius 192, five invalid proof controls and exact rational checks. The schedules test the block rules with different activation times. They do not prove any asymptotic claim. `make paper` builds the PDF using pdfLaTeX. `make all` runs all three manuscripts’ checks and builds.
+`make experiments` runs the [finite tests](experiments.py) and compares the output to [checks.txt](checks.txt). These include 126 schedules on the signed interval of radius 192, five invalid proof controls and exact rational checks. The schedules test the block rules with different activation times. They do not prove any asymptotic claim. `make paper` builds the PDF using pdfLaTeX. `make all` runs all four manuscripts’ checks and builds.
 
 ## Optional rediscovery
 

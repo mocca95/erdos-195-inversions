@@ -1,0 +1,702 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183950}
+\definecolor{sea}{HTML}{006762}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Reflections and rank distributions},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 195 \quad $\cdot$ \quad Reflections and rank distributions}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ap}{\mathcal A}
+\newcommand{\inv}{\mathcal I}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\B}[1]{B_{#1}}
+\newcommand{\ord}{\prec}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea} ERD\H OS PROBLEM 195 \quad / \quad PARTIAL RESULT \hfill 26 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} Reflections and rank distributions\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+In any listing of the integers avoiding ordered four-term arithmetic
+progressions, consider three windows around $n,2n,3n$. At every
+sufficiently large fixed width, for all sufficiently large $n$, there
+must be a time when a more distant window has been visited more densely
+than a nearer one. We allow a subinterval in the third window or a parity part of a subinterval in the first.
+We prove a quantitative finite version by deriving addition modulo one
+from an order constraint. We also obtain a count over the whole prefix
+and a rigidity theorem at a nearly complete interval cut. In the latter
+theorem, if ranks on the final third are spatially uniform, then
+along a subsequence all but $o(N)$ labels there follow one binary
+order at each fixed depth. The general question remains open.
+
+\section{An obstruction in three windows}
+A listing is a bijection from the positive integers to $\Z$.
+Write $p(i)$ for the position of $i$, and $i\prec j$ for $p(i)<p(j)$.
+An ordered four consists of
+$a\prec b\prec c\prec d$ in nonconstant arithmetic progression, with
+either sign of the step. The largest length forced in all listings
+is three or four \cite{problem,degs,aden}. Indeed, following the first
+entry $a$, avoiding three would force $a+2^{j+1}\prec a+2^j$ for all
+$j\ge0$. Adenwalla constructed a listing avoiding five.
+
+A useful feature of a listing is that every fixed interval is eventually
+earlier than all sufficiently distant labels. There is no need to know
+how long it takes to reach this point. Write
+$B_h=[-h,h]\cap\Z$. Fix integers $m\ge 10^{20}$ and $n>20m$ and put
+\[
+ A=B_{11m},\quad U=n+B_{5m},\quad V=2n+B_m,\quad W=3n+B_{5m},
+ \qquad \eps=10^{-20}.
+\]
+In an arbitrary total order on their union, put
+$D_c(S)=\#\{i\in S:i\prec c\}/|S|$ for each nonempty $S$.
+A parity part of an interval means all its even or all its odd integers.
+
+\begin{thm}\label{local}
+Suppose $A$ precedes $U$. Either there are at least $\eps^2m^2$
+ordered fours in the union, or at some $c\in V$ at least one of the
+following inequalities holds.
+\begin{enumerate}
+\item $D_c(V)-D_c(I)\ge\eps$ for a parity part $I$ of an interval in $U$
+with $|I|\ge\eps m$,
+\item $D_c(J)-D_c(V)\ge\eps$ for an interval $J\subset W$
+with $|J|\ge\eps m$.
+\end{enumerate}
+\end{thm}
+
+Thus both tests apply as alternatives to any avoiding listing for every
+fixed $m$ as above and all sufficiently large $n$. The same holds in
+any integer coordinates $i\mapsto u+vi$, $v\ne0$, by restriction.
+One can even take $m\to\infty$ sufficiently slowly. The first density test gives at least $\eps^2m$ fewer visits to $I$ than the density in $V$ predicts. The second gives that many extra visits to $J$.
+
+\paragraph{Related work.}
+Binary orders occur in the positive-integer constructions
+\cite{ho} and in finite obstructions for the integers \cite{alex,led}.
+Lopez \cite{fans} forces requests in both directions across a dyadic split on the same ray.
+Martini \cite{martini} gives lower bounds on the last visit needed
+to cover $B_r$. The method here uses a common cut in time for each
+comparison, with no bound on that last visit. Earlier work
+\cite{lidia,cuts} counts tail triples and crossings, and
+\cite{nested} compares two approximate interval cuts or a ray with
+a restriction having a similar rank profile. None of their estimates
+is needed below.
+
+\section{From order to addition modulo one}
+
+For three pairwise independent uniform $[0,1]$ variables $X,Y,Z$
+with $\Pr(X<Y<Z)=0$, one has
+\[
+                          Y=X+Z\pmod1\quad\text{almost surely}.
+\]
+Indeed $\{X<Y\}$ and $\{Y<Z\}$ are disjoint up to null sets and
+both have probability $1/2$. Thus $\ind_{X>Y}=\ind_{Z>Y}$ almost
+surely. Now $S=Y-X+\ind_{X>Y}$ is uniform and
+\[
+ \E[ZS]=\E[Z(Y-X)]+\E[Z\ind_{Z>Y}]=1/3 .
+\]
+Hence $\E[(Z-S)^2]=0$. This identity alone is consistent, as one
+can start with independent $X,Z$ and take $Y$ to be their sum modulo
+one. We use its consequences on overlapping progressions.
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+Suppose all three conclusions fail. Put $M=2m+1$ and
+$r(i)=D_i(V)$, so that $r$ on $V$ runs through $0,1/M,\ldots,(M-1)/M$.
+For $c=2n+y$, $|y|\le m$, and $b=n+x$, put
+\[
+          a=2b-c,\qquad d=2c-b=3n+2y-x .
+\]
+Whenever $b\in U,d\in W$ we have $a\in A$. For each $y$ except
+at most $\eps m$ bad ones, there are at most $\eps m$ pairs
+$b\prec c\prec d$ of this form. Each would give a distinct four.
+
+Fix a good $y$, set $t=r(c)$ and let $I$ be an interval of $x$'s
+in $B_{5m}$ with $J=2y-I\subset B_{5m}$. Count the $b\prec c$
+in $n+I$ and $d\prec c$ in $3n+J$, calling the counts $P$ and $Q$.
+By failure of the two density tests and by reflection,
+\[
+       t|I|-12\eps m\le P\le Q+\eps m\le t|I|+13\eps m .
+\]
+Indeed each parity part of $I$ loses at most $\eps$ times its size
+or $\eps m$ for a short part, and the same rule applies to $J$ as
+a whole. Here $|I|\le10m+1$. The upper bound on $P$ and the
+lower bound on the other parity part also bound the error on each
+parity part separately by $26\eps m$.
+
+It follows that for each interval in $n+B_m$, also for either parity
+part of such an interval, and for each whole interval in $3n+B_{3m}$,
+we have
+\begin{equation}\label{uniform}
+ \left|\#\{i\in K:r(i)\le s\}-s|K|\right|\le 100\eps m
+                  \qquad(0\le s\le1)
+\end{equation}
+where $K$ denotes the tested set. In fact every reflected partner
+stays within the allowed boxes, and $i\prec c$ is equivalent to
+$r(i)\le t$ off $V$. The good thresholds, supplemented by the
+endpoints, have gaps at most $(\eps m+2)/M$. For bracketing at the
+bottom use zero as a lower count and at the top use $|K|$ as an upper
+count. This proves \eqref{uniform} also with a strict cutoff by
+one-sided limits (and directly at zero).
+
+Take $x,y$ independently uniform in $B_m$ and write
+\[
+       X=r(n+x),\quad Y=r(2n+y),\quad Z=r(3n+2y-x),\quad
+       S=Y-X+\ind_{c\prec b}.
+\]
+Here $S$ is the fractional part of $Y-X$. Conditional on $y$, each
+of $X,Z$ has distribution function within $50\eps$ of uniform by
+\eqref{uniform}. The same estimate holds for $S$ with $100\eps$
+since a circular interval has two boundaries, each costing at most $50\eps$ (including limits at the endpoints).
+Consequently
+\[
+ |\E S^2-1/3|\le100\eps,\quad |\E Z^2-1/3|\le50\eps,\quad
+ |\E ZY-1/4|\le 52\eps,\quad
+ |\E[Z\ind_{c\prec d}]-1/3|\le52\eps.
+\]
+For the last two estimates first use the conditional means or integrate
+$z\ind_{z>Y}$, then average the grid of $Y$. The latter integral
+for uniform $z$ is $(1-Y^2)/2$. Expectations of increasing functions
+taking values in $[0,1]$ change by at most the distribution function
+error, by integration over levels.
+
+For $z=2y-x$ fixed the possible $x$ constitute a parity part of an
+interval in $B_m$. Thus the sum of $X-1/2$ over these pairs has
+absolute value at most $100\eps m$ by \eqref{uniform}. Multiplying
+by $r(3n+z)$ and summing over $6m+1$ values gives
+$|\E XZ-1/4|\le 210\eps$, including the error in $\E Z/2$.
+Since $\ind_{c\prec b}\ge\ind_{c\prec d}$ except on fewer than
+$\eps^2m^2$ pairs, these estimates give
+\begin{equation}\label{square}
+ \E[(Z-S)^2]\le 1000\eps .
+\end{equation}
+
+Write $\|u\|$ for distance to the nearest integer. Call $(x,z)$ faulty
+if $x,(x+z)/2\in B_m$ are integers and
+\[
+ \|r(n+x)+r(3n+z)-r(2n+(x+z)/2)\|>1/100.
+\]
+By \eqref{square} there are at most $10^7\eps M^2$ faulty pairs.
+
+Choose even $x\in[-m/4,-m/8)$ and $x'\in[-m/8,0)$ satisfying
+\[
+      .10<r(n+x)<.12,\qquad .30<r(n+x')<.32,
+\]
+requiring $x'$ even too. Each choice has at least $m/2000$
+possibilities by \eqref{uniform}. Put $h=x'-x$ and $x_i=x+ih$.
+Take any even $z\in[-m/4,m/4]$, with at least $m/5$ choices.
+For $i=0,1,2$ compare the pairs
+\[
+                  (x_i,z),\qquad (x_{i+1},z-h).
+\]
+Their midpoints agree and all belong to the tested domain because
+$0<h\le m/4$, $-m/4\le x_i\le m/2$ for $0\le i\le3$,
+and $|z-h|\le m/2$. For each of the six tests, fixing the pair and
+$h$ determines $x,x',z$. Thus at most
+$6m\,10^7\eps M^2$ choices fail a test. At least
+$m^3/(2000^2\cdot5)$ choices were available, so more than
+$\eps^2m^3$ pass.
+
+For each passing choice all three successive rank increments on
+$n+x_i$ are within $.02$ modulo one of the same number
+$r(3n+z)-r(3n+z-h)$. The first increment lies in $(.18,.22)$.
+All increments therefore have representatives in $(.14,.26)$.
+Starting below $.12$ even three increments of $.26$ cannot wrap
+around. The four ranks increase strictly and so do the positions.
+Each resulting four has at most $m$ choices of $z$. This contradicts
+the assumed count.
+\end{proof}
+
+\paragraph{Why the parity part matters.}
+For each $m,n$ one can order the labels in any larger
+finite window as follows. Put $A$ first in binary order, comparing
+the least significant differing bit, zero first, using residues for
+negative labels. Put the rest in reverse binary order. Neither part
+admits an ordered triple, since the endpoints agree at the first
+bit where the middle term differs. In a two-plus-two split the
+two pairs use opposite rules at the same alternating bit, so cannot
+both be in order. Yet on any whole interval in $U,V,W$ (denote it by $I$) the density
+before $c\in V$ differs from a common number by at most
+$1/q+(q+1)/|I|$ for each fixed power of two $q$. Indeed the binary
+cut outside $A$ takes a number of full residue classes modulo $q$
+and at most one partial class. The common number is the full class
+count divided by $q$. Letting $m$ and then $q$ grow rules out a
+uniform positive gap using only whole intervals of length at least $\eps m$.
+
+\section{An estimate for every sufficiently late prefix}
+
+Here we count discrepancies across a whole prefix, allowing the time
+of comparison to vary by block. Fix a sign $\sigma=\pm1$ and put
+\[
+ P=\{x\ge1:p(\sigma x)\le t\},\quad M=|P|,\quad
+ A_u(I)=\#\{x\in I:p(\sigma x)\le u\},\quad
+ T(r)=\max_{|i|\le r}p(i).
+\]
+Interval variables $x$ here are integers. Take integers $m\ge1$ and
+$K\ge6$ with $6\mid K$, and put $R=(K+2)m$. Use all $Km$ integer
+shifts $-Km/2<h\le Km/2$. For integers $j\ge K/2$ use
+\[
+ I_j=[2mj,2m(j+1)),\qquad B_{j,h}=[mj+h,m(j+1)+h).
+\]
+For $c\in P\cap I_j$, let $f_c$ count ordered fours
+$\sigma(2b-c,b,c,2c-b)$ with $b$ in the union of the $B_{j,h}$
+over $h$. Set $n_j=|P\cap I_j|$, $F_j=\sum_{c\in P\cap I_j} f_c$.
+Write $[v]_+=\max(v,0)$.
+
+\begin{thm}\label{total}
+There are times $0\le u_j\le t$, independent of $h$, such that
+\begin{align*}
+ \frac1{Km}\sum_h\sum_{j\ge K/2}
+ \left[\frac12 A_{u_j}(I_j)-A_{u_j}(B_{j,h})\right]_+
+ &\ge\left(\frac16-\frac2K\right)M-T(R)-\frac{Km}2\\
+ &\quad-\sum_j\min\{n_j/2,F_j/K,\sqrt{F_j/K}\}.
+\end{align*}
+\end{thm}
+In particular, for a listing avoiding four, any fixed $m$ and any
+$\eta>0$, choose $K$ with $2/K<\eta$. Then at all sufficiently late
+cuts some single shift gives a sum at least $(1/6-\eta)M$ on the
+chosen ray, since $M\to\infty$. We can also let $m$ grow provided
+$T((K+2)m)=o(M)$. The estimate allows arbitrarily scattered prefixes.
+
+\begin{proof}
+In each block choose one $c_j$ at cost
+$q(c_j)/2+f_{c_j}/K$, where $q(c)$ counts later elements of
+$P\cap I_j$, or skip at cost $n_j/2$. Minimize the cost and use
+$u_j=p(\sigma c_j)$ or zero if skipped. The minimum $e_j$ is at
+most $F_j/K$ by taking the last term in a nonempty block, and
+\[
+ F_j/K\ge\sum_{q=0}^{n_j-1}[e_j-q/2]_+
+             \ge\int_0^{2e_j}(e_j-v/2)\,dv=e_j^2 .
+\]
+The missing terms of $\sum_j A_{u_j}(I_j)/2$ relative to $M/2$
+cost at most $Km/2$ at the beginning, plus the skip and $q/2$ costs.
+
+For fixed $h$ the intervals $B_{j,h}$ are disjoint, so $b$ visited
+by $T(R)$ cost at most $T(R)$ in the subtracted count. For any
+remaining $b$ counted, write $c_j=2mj+r$ and $b=mj+h+z$ with
+$0\le r<2m$, $0\le z<m$. Then
+\[
+ a=2b-c_j=2h+2z-r,\qquad d=2c_j-b=3mj+2r-z-h .
+\]
+We have $|a|\le R$ and $d>0$. Also $b\ne c_j$, since equality
+would give $a=b$. Thus $\sigma a\prec\sigma b\prec\sigma c_j$.
+Either $d\in P$ or we count a four in $f_{c_j}$. Each such four
+fixes $b$, which occurs in $B_{j,h}$ for at most $m$ shifts.
+This pays at most $f_{c_j}/K$ on average, already in the cost.
+
+For fixed $d\in P$ the multiple $3mj$ lies in an interval of
+length at most $(K+5)m$ by the formula for $d$. There are at most
+$K/3+2$ such indices, and each fixes $b=2c_j-d$ for at most $m$
+shifts. Thus the average charge per $d$ is at most $1/3+2/K$.
+Subtract and use the bounds for $e_j$.
+\end{proof}
+
+\paragraph{Why a single time can fail.}
+The assumptions involving only fours with third term in the prefix
+cannot give a positive constant times $M$ with one common time, even
+maximizing over shifts. Fix $m,K$ and use the positive ray.
+Take large positive integers $D,L$, an integer $W>R$ and integers
+$B>20\cdot 2^D,\ X>10\cdot 2^D W$. Visit $B_R$ first, then for
+$i=1,\ldots,L$ visit the intervals
+\[
+            C_{i,k}=[2^k XB^i,2^k(XB^i+W)),\quad
+            k=D,D-1,\ldots,0
+\]
+in that order. In each block use binary order, comparing at the
+least significant differing bit, zero first, using residues for
+negative labels. Let $t$ be the end of the last block and complete
+arbitrarily.
+
+There is no ordered triple in the prefix. Replacing the terms by
+their generating endpoints (zero for $B_R$) changes a second
+difference by less than $4\cdot2^D W<X$. The difference on the
+endpoints must therefore vanish as a multiple of $X$. After dividing
+by $X$ each coefficient of $B^i$ has modulus below $B$, hence is zero
+by successive reduction. Inside one block the alternating bit of
+the step precludes a triple. Otherwise the only possibility is
+zero and two consecutive powers at a common $i$, since three distinct
+powers of two cannot form a progression. The large power comes before
+the small one and zero comes first. This also precludes an ordered
+triple. In particular every $F_j$ vanishes.
+
+Set $S=(2^{D+1}-1)W$. For $u_j=u\le t$ the sum of positive parts
+for a fixed shift is at most
+\[
+                            R+S+L(W+DKm).
+\]
+Indeed the first block costs at most $R$ on this ray, a partially
+visited chain at most $S$, and each completed bottom interval at
+most $W$. Every higher interval $C$ of a completed chain has its
+exact half already present. Both endpoints are even, giving
+$|I_j\cap C|/2=|B_{j,0}\cap(C/2)|$. Against the shifted blocks
+the positive loss sums to at most $|h|$ by translating the half
+interval and using disjointness. Each half interval pays only once.
+Divide by $M\ge LS$ and take $D$ and then $L$ large. This also
+rules out taking the best among a fixed finite menu of times shared
+by all blocks, by summing their bounds. No avoidance claim is made
+about fours with third term beyond this prefix.
+
+\section{Rigidity at a boundary}
+
+We now impose a cut in value and study how the lack of ordered fours
+affects the order immediately inside it. In binary order one is free
+to choose which child comes first independently at each node, a node
+being a residue class modulo $2^j$ with its two refinements modulo
+$2^{j+1}$. These orders all avoid triples. Rigidity for orders
+avoiding triples in a whole interval goes back to Sharma
+\cite{sharma}. Here only one direction of triples in part of the
+interval is tested, with a distribution hypothesis.
+
+For positive integers $N$ and fixed $0\le a<1$, put $I_N=\{i\in\Z:aN<i<N\}$ and write $r(i)$ for the
+rank in $I_N$ divided by $|I_N|$. Call the ranks flat if for any
+subintervals $J\subset(a,1)$, $L\subset[0,1]$,
+\[
+  \frac1N\#\{i:i/N\in J,\ r(i)\in L\}\longrightarrow |J|\,|L|.
+\]
+Limits can be along any sequence $N\to\infty$.
+
+\begin{thm}\label{rigid}
+Suppose the ranks are flat and only $o(N^2)$ triples of integers in
+$I_N$ satisfy
+\[
+ i<j<k,\quad i+k=2j,\quad 2k-j>N,\qquad i\prec j\prec k.
+\]
+There is a subsequence and a binary order of the residue tree such
+that for each fixed $m$ all but $o(N)$ labels occupy their prescribed
+rank intervals at depth $m$. That is, for the $\ell$-th class modulo
+$2^m$ in tree order, the prescribed range is
+$((\ell-1)/2^m,\ell/2^m]$.
+\end{thm}
+
+\paragraph{The limiting reflection.}
+Use coordinates $x=i/N,\ y=j/N,\ z=k/N=2y-x$ and call the region
+\[
+             a<x<z<1,\qquad 3z-x>2
+\]
+admissible. Give each label finitely many marks in compact metric
+spaces, including its rank. Extract a subsequence on which the
+one-point empirical measures on position and marks converge weakly.
+Disintegrate the limit over position. The rank has conditional law
+uniform on $[0,1]$ for almost every position by flatness.
+
+Choose $(i,j)$ uniformly in the admissible region on the mesh $1/N$,
+passing to a further limit for the three marked points. Conditional
+on $(x,y)$, the marks at the first two points have the product of
+their individual laws. This follows by taking the product of the
+one-point measures and restricting to the region, whose boundary
+has measure zero. The same holds for the middle and last points,
+since $(i,j)\mapsto(j,2j-i)$ is an integer change of coordinates
+of determinant one. No such assertion is needed for the endpoints.
+
+Let $X,Y,Z$ be the limiting ranks. As in Section 2, the events
+$X<Y$ and $Y<Z$ each have conditional probability $1/2$, and their
+intersection is null by the hypothesis and openness of strict
+inequalities. Hence
+\begin{equation}\label{reflection}
+                      \ind_{X<Y}=\ind_{Z<Y}\quad\text{a.s.}
+\end{equation}
+All these arguments work on a fixed residue class with its own
+normalized ranks, provided these are flat, using the progression
+indices as the lattice coordinates. On a class $i=b+dn$, $d>0$, flatness
+uses $d/N$ per label and $d^2/N^2$ per pair. Characters and parity refer
+to the index $n$, and the spatial coordinate remains $i/N$.
+
+\section{Which frequencies can survive?}
+
+Write $\ee(v)=\exp(2\pi\mathrm i v)$. Use the mark $\ee(\xi_N i)$ for
+any sequence of frequencies, denoting the limiting marks by $U,V,W$.
+We have $UW=V^2$. Define, for almost every position,
+\[
+             C_x(t)=\E[U\ind_{X<t}\mid x],\qquad 0\le t\le1,
+\]
+using the one-point law. These functions are $1$-Lipschitz by
+flatness. Conditioning \eqref{reflection} on positions and on the
+middle marks $Y=t,V$ gives
+\begin{equation}\label{fourier}
+                    C_x(t)=V^2\overline{C_z(t)}.
+\end{equation}
+Indeed multiply \eqref{reflection} by $U$ and use the two product
+laws separately. The absolute values agree for almost every
+admissible pair and almost every $t$. Given two first positions,
+a terminal interval of $z$ is admissible for both. Fubini and
+continuity in $t$ therefore give $|C_x(t)|=M(t)$ for almost every
+$x$ simultaneously for all $t$, for a single Lipschitz function $M$.
+
+For almost every $t$ with $M(t)>0$, put $H(x)=C_x(t)/M(t)$.
+The product $H(x)H(z)$ depends only on the midpoint $y$ almost
+everywhere in the region. Indeed it is $V^2$ by \eqref{fourier}
+and the conditional law of $V$ given $y,t$ does not depend on $x$.
+We claim that
+\begin{equation}\label{phase}
+                   H(x)H(z)=H((x+z)/2)^2
+\end{equation}
+almost everywhere there.
+
+To prove this choose a compact interval $J\subset(a,1)$ and an
+interval of $w$ sufficiently close to 1. For some $\delta>0$ and
+$0<h<\delta$, $v,v+h\in J$, both pairs $(v+h,w)$ and $(v,w+h)$
+are admissible, choosing the $w$ interval bounded away from 1
+and then $\delta$ sufficiently small. The common midpoint gives
+$H(v+h)/H(v)=H(w+h)/H(w)$ for almost all such $v,w,h$.
+Take a fixed integer $K$ with $|J|/(2K)<\delta$. For almost all
+$x<z$ in $J$ take $h=(z-x)/(2K)$ and $v=x+jh$,
+$0\le j<2K$. Each map $(x,z)\mapsto(v,h)$ is nonsingular.
+All $2K$ ratios agree for almost every auxiliary $w$, which gives
+\eqref{phase}. Exhaust the interval by countably many $J$.
+
+For $(1+2a)/3<y<1$ there is positive length of admissible choices
+of $x$, since $(1-y)/2<y-x<\min(1-y,y-a)$ suffices. Thus for
+almost every such $y$ and almost every $t$ with $M(t)>0$,
+\begin{equation}\label{V}
+            V^2=(C_y(t)/M(t))^2\quad\text{conditionally on }y,t .
+\end{equation}
+Since $C'_y(t)=\E[V\mid y,t]$ almost everywhere, this derivative
+is a real multiple of $C_y(t)$ wherever $M>0$, up to null sets.
+Consequently $C_y/M$ is constant on each component of $\{M>0\}$,
+by absolute continuity on compact subintervals and differentiation
+of the quotient.
+
+\paragraph{Frequencies away from bounded denominators.}
+Suppose $N\|q\xi_N\|\to\infty$ for every fixed positive integer $q$.
+Geometric summation on each macroscopic interval gives vanishing
+nonzero Fourier coefficients for the conditional law of $V$ given
+$y$. This is uniform measure on the circle. If $M$ were positive
+on an interval, \eqref{V} would give an atom in the distribution of
+$V^2$ at almost every terminal $y$. Thus $M=0$. By subsequence
+extraction, for every fixed $t,J$ along the original sequence,
+\begin{equation}\label{escape}
+        \frac1N\sum_{i/N\in J}\ee(\xi_N i)\ind_{r(i)<t}
+              \longrightarrow0 .
+\end{equation}
+
+\paragraph{Odd denominators.}
+For a fixed character of odd order $q>1$, $V$ is uniform over all
+$q$-th roots of unity given $y$. Now $V^2$ determines $V$. On a
+component of $\{M>0\}$, \eqref{V} would make $C'_y$ a constant of
+modulus one. But $C_y$ vanishes at both ends, including endpoints
+0 or 1 since $C_y(0)=C_y(1)=0$. Hence again $M=0$.
+This proof works for characters of the progression index on any
+fixed residue class after recalculating the ranks there.
+
+\section{Separation of the two children}
+
+We finish the proof of Theorem~\ref{rigid}. Pass to a common
+subsequence for the rank distributions marked by each fixed residue
+modulus. For the parity character, $V^2=1$ and $C_x$ is real, so
+\eqref{fourier} gives $C_x(t)=C_z(t)$. As before the two parity
+distributions are spatially constant. Their cumulative functions
+$F_0,F_1$ are continuous and satisfy $(F_0(t)+F_1(t))/2=t$.
+
+Re-ranking within parity $e$ gives another flat order. Indeed the
+new ranks differ uniformly from $F_e(r(i))$ by $o(1)$ by monotone
+bracketing on a finite mesh, and the continuous distribution function
+sends its own law to the uniform law. The triple hypothesis is inherited.
+Repeating, the original ranks in each class $b$ modulo $2^m$ have
+a spatially constant conditional distribution $F_b^{(m)}$.
+To see the transfer back, the condition $r(i)\le t$ in a parent
+cuts off precisely an initial fraction $F_{\rm parent}(t)+o(1)$
+in its re-ranked order. The child distributions there are continuous.
+The odd-denominator calculation applied to the indices of each
+parent, with finite Fourier inversion, also shows that any odd
+refinement of a class leaves its distribution unchanged.
+
+Take $t\in(0,1)$ in the supports of both parity distributions.
+Mark by residues modulo $2^m$ for $m\ge1$. Conditional on residues $b,c,2c-b$
+the joint law of $X,Y$ is the product of the laws in $b,c$, and
+the joint law of $Y,Z$ is the product in $c,2c-b$. This follows
+because specifying $b,c$ is equivalent to specifying $c,2c-b$.
+By \eqref{reflection},
+\[
+         F_b^{(m)}(s)=F_{2c-b}^{(m)}(s)
+\]
+for almost every $s$ in the law of $c$, hence on its support by
+continuity. Some even $c$ and odd $c'$ both support $t$ since each
+parity law is a finite mixture. Composing the reflections gives
+invariance at $t$ under translation by twice an odd integer.
+Thus $F_b^{(m)}(t)=F_{b\bmod2}(t)$ for every $b$. This equality
+persists under odd refinements.
+
+Define $g(i)=\ind_{r(i)<t}-F_{i\bmod 2}(t)$ on $I_N$, zero outside.
+For every fixed subinterval $J\subset(a,1)$,
+\begin{equation}\label{small}
+          \sup_\xi\left|\frac1N\sum_{i/N\in J}
+                       g(i)\ee(\xi i)\right|\longrightarrow0 .
+\end{equation}
+Otherwise choose offending frequencies. Along a subsequence either
+the escape condition in \eqref{escape} holds, or the frequencies are
+$p/q+O(1/N)$ modulo one for fixed integers $p,q$, $q>0$.
+In the first case use \eqref{escape} and geometric summation for
+the two parity terms. In the second, pass further so that
+$N(\xi_N-p/q)$ converges using suitable representatives. The slow
+phase is a continuous weight of $i/N$ up to $o(1)$. The average of
+$g$ vanishes in the limit on each residue modulo $2q$ in every fixed
+interval, so step-function approximation gives the claim.
+
+Choose open nonempty intervals $J,K$ with closures inside the strip
+such that $x\in J,y\in K$ always give admissible endpoints $x,2y-x$.
+For $0<\delta<\min(t,1-t)$ consider
+\[
+      \frac1{N^2}\sum_{i/N\in J,\ j/N\in K}
+         \ind_{|r(j)-t|<\delta}\,g(i)g(2j-i).
+\]
+This tends to zero by \eqref{small}. Embed the labels in the cyclic
+group of size $4N+1$, so $i+k=2j$ has no wraparound on the supports.
+Fourier expansion gives products of normalized coefficients at
+$\ell,\ell,-2\ell$ up to a bounded overall factor. Bound the first
+coefficient by \eqref{small} and sum the other two by Cauchy--Schwarz
+and Parseval, since multiplication by two permutes the frequencies.
+
+Replacing $g(2j-i)$ by $g(i)$ instead gives limit
+\[
+    2\delta|J||K|\,
+       \frac{F_0(t)(1-F_0(t))+F_1(t)(1-F_1(t))}{2}
+\]
+by the first product law. In the limit this replacement costs at most
+$4\delta^2|J||K|$. The two endpoints have equal parity, and by
+\eqref{reflection} their indicators agree at threshold $Y$. For
+$|Y-t|<\delta$, a discrepancy requires $X$ or $Z$ between $Y$ and
+$t$, of conditional probability at most $2\delta$ by the two product
+laws. All cutoff boundaries are null. Letting $\delta$ decrease to
+zero gives $F_0(t),F_1(t)\in\{0,1\}$.
+
+The two supports cover $[0,1]$ and both meet $(0,1)$. By connectedness
+they have a common point $t\in(0,1)$. At each such point their cumulative
+functions sum to $2t$, so $t=1/2$ and the values are 0 and 1 in
+some order. This separates the parities at rank $1/2$ up to $o(N)$
+errors. Apply the argument recursively to the flat orders on each
+class. The halves within each class become consecutive subintervals
+of the original ranks by the parent separation and flatness.
+At every fixed depth only finitely many errors of size $o(N)$
+are combined. This proves Theorem~\ref{rigid}.\hfill$\square$
+
+\section{Consequences and a limit of the method}
+
+\begin{cor}\label{thirds}
+Suppose a listing avoids four and along a sequence $N\to\infty$
+some prefix has symmetric difference $o(N)$ with $B_N$. Work on
+either ray, using magnitudes. Write $U=(2N/3,N)$ and $L=(N/3,N/2)$.
+If ranks recalculated within $U$ are flat, then after deleting
+$o(N)$ labels all remaining $U$ precedes all remaining $L$.
+Moreover the ranks on $U$ normalized relative to $[1,N]$ cannot
+be uniform there in the rectangle sense. For any fixed
+$0\le a<1/2$ the ranks recalculated within $(aN,N)$ cannot be flat.
+\end{cor}
+\begin{proof}
+After reflection assume we work on the positive ray. In any strip
+from Theorem~\ref{rigid}, the increasing triples tested there are
+$o(N^2)$ in number. Their fourth term lies beyond $N$, so each
+requires a wrong membership at the third or fourth term. Each
+error affects $O(N)$ triples.
+
+First suppose $U$ is flat in its own ranks. Fix $D=2^m$. For
+$b\in L$ and $0\le q<D$ use
+\[
+                        q,\ b,\ 2b-q,\ 3b-2q.
+\]
+Apart from $O(D)$ boundary labels we have $2b-q\in U$ and $3b-2q>N$.
+The anchors $q$ precede all these $b$ for large $N$. With $o(N)$
+exceptions, simultaneously for these $q$, the third term precedes
+the fourth by the cut, so $2b-q\prec b$. Apply Theorem~\ref{rigid}.
+For all but $o(N)$ of these $b$ all $D$ third terms lie in their
+prescribed rank intervals by injectivity for each $q$. They visit
+all residues, including the last one. Thus deleting the final
+$|U|/D+O(1)$ ranks of $U$ and $o(N)$ labels in $L$ suffices along
+the extracted sequence. Start with a subsequence realizing the
+limsup of the minimum total deletions divided by $N$, extract,
+and send $D\to\infty$.
+
+Uniformity in $U$ for the ranks computed on $[1,N]$ would also give
+flatness after re-ranking by convergence of the distribution functions
+to the identity. But then all except $o(N)$ of $U$ have normalized
+rank at most $5/6+o(1)$ by the separation just proved. Finally,
+under flatness in $(aN,N)$ apply parity separation there. For
+$\max(a,1/3)N+2<b<N/2$, both $2b-1$ and $2b$ must precede $b$
+apart from $o(N)$ exceptions by the same anchor argument. A positive
+proportion of these $b$ belong to the early parity, and one of the
+two predecessors belongs to the late parity. Deleting the $o(N)$
+errors cannot account for this, by injectivity.
+\end{proof}
+
+\paragraph{What a fixed width misses.}
+The discrepancy conclusions of Theorems~\ref{local} and \ref{total}
+at all fixed widths are compatible with infinitely many ordered
+fours, even in a listing avoiding five. To see the precise limitation,
+take the listing of \cite[Theorem 6 and Proposition 7]{inv}, which
+has infinitely many fours but only finitely many for each fixed
+2-adic valuation of the step. We need only this property of that
+construction.
+
+Fix $m\ge10^{20}$ and use $U=n+B_{5m}$ as in Theorem~\ref{local}. Far enough out there are no fours internal to $U$, since
+the step is bounded. In the proof of Theorem~\ref{local} at most
+one $b$ can fail the implication $b\prec c\Rightarrow d\prec c$
+for each $c$, since for all the relevant fours the step $c-b$
+is divisible by a fixed power of two greater than $10m$.
+Here $a\prec b$ holds eventually and finitely many exceptional fours
+are outside these moving windows. Thus all $y$ are good, and the
+exceptional probability used in \eqref{square} is at most
+$1/M\le\eps$ instead of $\eps^2$. The numerical bound there still
+holds, since $150+2(52+210+52+1)<1000$. The contradiction from
+internal fours still applies. The same argument works after any
+fixed affine restriction, since the valuation of the step changes
+by a fixed amount.
+
+For Theorem~\ref{total}, with $m,K$ fixed use a power of two greater
+than $(K+2)m$. For each $c$ the possible $b$ form a subinterval
+of that length or less. Hence $\sum_j F_j\le M+O_{m,K}(1)$, by the
+same divisibility outside a finite set. The averaged bound is at least $(1/6-3/K)M-O_{m,K}(1)$ by the linear error estimate, so it still
+gives $(1/6-\eta)M$ for $3/K<\eta$ and then
+sufficiently late cuts. The example has $T(r)/r\to\infty$ and in
+fact only $o(r)$ visits in $B_r$ in any fixed linear time budget
+\cite[Proposition 7]{inv}. Thus it has no nearly exact cuts of the
+type needed by Corollary~\ref{thirds}.
+
+The obstruction is the order of the quantifiers. To pursue a
+contradiction one needs control as the width grows relative to the
+time and the positions of the anchors, or another constraint that
+applies simultaneously to different blocks. These results determine
+neither existence nor impossibility of an avoiding listing.
+
+\paragraph{Verification and provenance.}
+The proofs here require no computation. The repository contains
+finite controls for the rank identity, shifted counting and an order
+of $[-96,96]$ with a cut at radius 24, binary order on each of
+$[17,24]$ and $[-24,-17]$, and no ordered four. This example tests finite compatibility only.
+Tony Montero Canete initiated and authorized the project. OpenAI
+Codex (GPT-6) developed and wrote the mathematics, code and manuscript
+and ran the checks. Separate Codex agents reviewed the arguments
+adversarially. No personal verification by the submitter, human peer
+review or formal verification of this paper is claimed.
+
+\begin{thebibliography}{10}\small
+\bibitem{problem} \href{https://erdosproblemaday.com/problem/195}{Erd\H os Problem a Day, problem 195} and \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean}{Formal Conjectures, problem 195}.
+\bibitem{degs} J. A. Davis, R. C. Entringer, R. L. Graham and G. J. Simmons, \href{https://doi.org/10.4064/aa-34-1-81-90}{On permutations containing no long arithmetic progressions}, \emph{Acta Arith.} 34 (1977), 81--90.
+\bibitem{aden} S. Adenwalla, \href{https://arxiv.org/abs/2211.04451}{Avoiding monotone arithmetic progressions in permutations of integers}, \emph{Discrete Math.} 347 (2024), 114183.
+\bibitem{ho} B. S. Ho, \href{https://arxiv.org/abs/2609.12780}{A 4AP-free permutation of the positive integers}, 2026.
+\bibitem{alex} A. Lopez, \href{https://github.com/Alex-lop/erdos-195-197-paper}{Monotone arithmetic progressions in lists of the integers}, 2026.
+\bibitem{led} A. Ledesma M\'arquez, \href{https://github.com/AbrahamCete/erdos-195-lean/tree/a5c9023/Erdos195}{Erd\H os 195 Lean}, 2026.
+\bibitem{fans} J. Lopez, \href{https://erdosproblemaday.com/submission/mjg9ve}{Opposing demands on a single ray in listings of the integers}, 2026.
+\bibitem{martini} N. F. Martini, \href{https://github.com/rolottr/erdos-195-rank-growth/tree/v1.3.0}{Rank-growth lower bounds for monotone 4-AP-free permutations of $\Z$}, v1.3.0, 2026.
+\bibitem{lidia} L. L\'opez Sanz, \href{https://github.com/llopez-s/erdos-195-finite-cuts/blob/117e86e34bdf0d7450e4880d80aade58e8456172/note.md}{Packing progressions across a finite cut in Erd\H os problem 195}, 2026.
+\bibitem{cuts} T. Montero Canete, \href{https://github.com/mocca95/erdos-195-inversions/blob/584be975b3fdb1c481a0505e3e99013f882a44ba/output/pdf/cuts.pdf}{Long steps beyond a finite cut}, 2026.
+\bibitem{nested} T. Montero Canete, \href{https://github.com/mocca95/erdos-195-inversions/blob/afaf365ee671de95e60af1961bc3e4da0430daa0/output/pdf/nested.pdf}{Two nested cuts and a change of scale}, 2026.
+\bibitem{sharma} A. Sharma, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v16i1r63}{Enumerating permutations that avoid three term arithmetic progressions}, Electron. J. Combin. 16 (2009), R63.
+\bibitem{inv} T. Montero Canete, \href{https://github.com/mocca95/erdos-195-inversions/blob/b072b95ac5a17e66fc3ee6ec30034ab8a9c0b471/output/pdf/paper.pdf}{Large inversions in orderings of the integers}, 2026.
+\end{thebibliography}
+\end{document}
