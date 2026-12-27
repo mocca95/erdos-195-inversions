@@ -1,0 +1,3 @@
+sign=-1, n=16384, h=2, m=32, E=64/3, F=6827, node=1, fourth terms in Q=1048576, retained disjoint triples=2272
+sign=+1, n=16384, h=2, m=32, E=64/3, F=6827, node=1, fourth terms in Q=1048576, retained disjoint triples=2272
+random prefixes checked=16

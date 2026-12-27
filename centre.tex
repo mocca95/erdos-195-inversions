@@ -1,0 +1,652 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183950}
+\definecolor{sea}{HTML}{006762}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Long triples around a balanced centre},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 195 \quad $\cdot$ \quad Long triples around a balanced centre}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ap}{\mathcal A}
+\newcommand{\inv}{\mathcal I}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea} ERD\H OS PROBLEM 195 \quad / \quad PARTIAL RESULT \hfill 27 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} Long triples around a balanced centre\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+If a one-sided listing of all integers avoids ordered four-term arithmetic
+progressions, then at arbitrarily large radii $R$ there are $\gg R^2$
+ordered triples in $[-R,R]$ with step of magnitude $\gg R$ not divisible
+by four. The proof uses a single label with a balanced position among
+neighbours of the other parity. It requires no control of covering times.
+We also study how the two rays can contribute and count comparisons
+forced by a prefix on one ray. The question of existence of an avoiding
+listing remains open.
+
+\section{Choosing a scale}
+Write $B_s=[-s,s]\cap\Z$. Use $\prec$ for occurrence order. An ordered
+progression has distinct terms $a\prec a+d\prec\cdots\prec a+(k-1)d$,
+where $d$ can have either sign. We call the cases $k=3,4$ triples and
+fours. A listing is a bijection from the positive integers to $\Z$.
+Problem 195 asks for the largest $k$ forced in every listing \cite{problem}.
+Three is forced, since after the first label $a$ avoiding triples
+would put $a+2^{i+1}$ before $a+2^i$ for all $i\ge0$. Five can be
+avoided \cite{aden}. Ho \cite{ho} avoids four on the positive integers.
+
+\begin{thm}\label{centre}
+There are absolute constants $c>0$ and $N_0$ with the following
+property. Let $N\ge N_0$ be even. In an order of $B_{2N}$ suppose
+between $N/4$ and $3N/4$ of the $N$ odd labels in $B_N$ precede zero.
+At least one of the following holds.
+\begin{enumerate}
+\item There are at least $cN^2$ ordered triples in $B_{2N}$ of step
+$d$ with $|d|\ge cN$ and $4\nmid d$.
+\item There are at least $cN$ ordered fours in $B_{2N}$ with zero
+second or third, odd step of magnitude at least $cN$, and no label
+other than zero used twice in the family.
+\end{enumerate}
+\end{thm}
+
+\begin{cor}\label{listing}
+Let $T(r)$ be the least prefix length covering $B_r$. For each
+sufficiently large integer $r$ there is an $R$ with
+$5r\le R\le 5T(r)$ for which $B_R$ contains either $\gg R^2$ triples
+as above with $|d|\gg R$, or $\gg R$ fours as above with the last
+arrival in $B_r$ in place of zero and $|d|\gg R$.
+In particular, avoiding four forces the first alternative at arbitrarily
+large scales. All assertions apply in the coordinates of any affine
+restriction $i\mapsto u+vi$ with $u,v\in\Z$, $v\ne0$.
+\end{cor}
+
+\begin{proof}
+Let $b$ be the last arrival in $B_r$. In $b+B_{2r}$ at least $r$ of
+the $2r$ neighbours of parity opposite to $b$ precede it, by counting
+inside $B_r$. Start at $N=2r$, count such earlier neighbours in
+$b+B_N$ and subtract $N/2$. When $N$ increases by two the integer
+difference drops by at most one. By $N=2T(r)$ it is negative, since
+there are just $T(r)-1$ earlier labels in all. At some $N$ the
+difference is zero. Apply the theorem after translating by $b$ and
+take $R=5N/2$. Restriction to an affine copy gives another listing
+in its own coordinates.
+\end{proof}
+
+If $T(r)\le Cr$ for all large $r$, take $r=\lfloor X/(5C)\rfloor$.
+In an avoiding listing this gives $\gg_C X^2$ triples in $B_X$ of
+step not divisible by four and magnitude $\gg_C X$ for all large $X$.
+Without the covering-time bound, the same avoidance assumption still
+gives a positive limit superior for the normalized count. Removing any fixed finite set still leaves a
+quadratic count since each label belongs to $O(R)$ triples in $B_R$.
+
+\paragraph{Related work.}
+Ledesma M\'arquez \cite{led}, in \texttt{PeakTotal} and
+\texttt{MirrorMass}, counts triples by visit times, without requiring
+a spatial window for all three terms. The earlier finite-cut estimate
+\cite{cuts} requires a sufficiently early interval to obtain its
+quadratic bound in a linear window. Here one label suffices, and we
+choose the window as part of the proof. We reuse the sampling method
+of \cite[Section 3]{cuts} and the parity argument of Sharma \cite{sharma}.
+The additional step is to study translations of a cut among the odd
+labels. The argument below is self-contained.
+
+\paragraph{Proof setup for Theorem~\ref{centre}.}
+Suppose it fails. Take even $N\to\infty$ and counterexamples for
+constants tending to zero. For every fixed $\delta>0$ the number
+of triples of step $4\nmid d$, $|d|\ge\delta N$, is $o(N^2)$.
+The maximum size of a family as in the second alternative with step
+of magnitude at least $\delta N$ is $o(N)$. We work along this sequence.
+
+\section{Two sampling estimates}
+
+For \(5\le Y\le Q\) let \(\mathcal Q\) consist of the integers
+\(Q\le q<2Q\) with no prime factor below \(Y\). Both parameters are
+integers. For each fixed \(Y\), as soon as \(Q\) is sufficiently large
+in terms of \(Y\), every even integer \(0\le h\le Q/2\) satisfies
+\[
+ \#\{q:q,q+h\in\mathcal Q\}\gg QY^{-2/3}.                    \tag{1}
+\]
+The implied constant is absolute. For each prime \(p<Y\) the forbidden
+classes are \(0,-h\) modulo \(p\). Their number \(\nu_p\) is one for
+\(p=2\) and at most two otherwise. Inclusion-exclusion and the Chinese
+remainder theorem on \([Q,2Q-h)\) give the count
+\[
+ (Q-h)\prod_{p<Y}(1-\nu_p/p)+O(3^Y).
+\]
+The error is uniform in \(h\) since each simultaneous choice of forbidden
+residues contributes at most one unit of rounding. After the factors
+at two and three, a lower bound for the product is obtained by including
+every integer \(5\le n<Y\) coprime to six with factor \(1-2/n\). The log
+of this latter product is \(-\tfrac23\log Y+O(1)\), by summing
+\(-2/n+O(n^{-2})\) in the two residue classes modulo six. This proves
+(1), including the case \(h=0\).
+
+For any \(D\subset B_{2N}\) write \(D(q,v)\) for its count in the
+class \(v\bmod q\). Then
+\[
+ \sum_{q\in\mathcal Q}\sum_{v\bmod q}
+       (D(q,v)-|D|/q)^2\ll (Q+N/Y)|D|.                     \tag{2}
+\]
+Set \(G(t)=\sum_{n\in D}\exp(2\pi i nt)\). By orthogonality the sum equals \(\sum_{q\in\mathcal Q} q^{-1}
+\sum_{j=1}^{q-1}|G(j/q)|^2\). Each reduced denominator \(l\) is at
+least \(Y\). The weight at any reduced fraction is at most
+\(\sum_{Q\le q<2Q,\ l\mid q}1/q\le3/l\).
+For \(V\le l<2V\) the distinct fractions are separated by at least
+\(1/(4V^2)\) on the circle. On disjoint arcs of that length about them,
+each central value of \(|G|^2\) is at most its arc average plus the
+integral of \(|(|G|^2)'|\) over the arc. Hence their unweighted sum is
+at most
+\[
+ 4V^2\|G\|_2^2+2\|G\|_2\|G'\|_2\le (4V^2+8\pi N)|D|.
+\]
+Multiply by \(3/V\) and sum over \(V=2^jY\le2Q\), \(j\ge0\), to get (2).
+
+\section{Separating parities}
+
+Take two sets of labels of opposite parity, each of size at least
+\(N/5\) in \(B_{2N}\), one set even and the other odd. Assume that for each
+pair across the sets, one point reflected through the other is still
+in \(B_{2N}\), in at least one of the two directions.
+Delete a minimum number of labels so that one parity
+entirely precedes the other. We claim the number deleted is \(o(N)\).
+Otherwise on a subsequence at least \(\eta N\) deletions are necessary,
+for some fixed \(0<\eta<1/5\). Take the first and last
+\(u=\lceil\eta N/4\rceil\) of each parity there. Each first group must
+precede the entire last group of the other parity. Indeed, if the
+\(u\)-th of one parity follows the first member of the other parity's
+last group, a cut just before that \(u\)-th label misclassifies at most
+\(2u-2<\eta N\) labels in the other-first order.
+
+Fix a large integer \(Y\) depending on \(\eta\) and set
+\(Q=\lfloor N/Y\rfloor\). There are \(\gg Q^2Y^{-2/3}\) pairs \((q,v)\)
+with \(q\in\mathcal Q\) and \(v\bmod q\), by (1). For each of the four
+groups \(D\), missing a class costs at least \((|D|/(2Q))^2\) in (2).
+The four groups together miss \(O_\eta(Q^2/Y)\) pairs. Choose \(Y\) so
+large that this is less than half the supply.
+
+Discard any pair whose line \((v+q\mathbb Z)\cap B_{2N}\) contains an
+ordered triple of step \(q\) times an odd integer or of step \(\pm2q\).
+Such steps have magnitude at least \(Q\) and are not multiples of four.
+There are \(o_Y(N^2)\) such triples, each spoiling \(O_Y(1)\) pairs,
+since \(1\le |d|/q\le 2N/Q\) and \(q\) fixes the residue of the triple.
+Some pair survives.
+
+In the consecutive indices of its line the unit comparisons alternate,
+hence one index parity always comes first in adjacent comparisons.
+For an index \(z\) and odd \(D>0\) with both \(z\pm D\) in the line,
+both endpoints are on the same side of \(z\) in the order by the
+absence of an ordered triple of that step. They follow the same parity
+rule as for distance one. Otherwise take a smallest failing \(D\ge3\).
+All inner points of the endpoints' parity between them lie on the
+opposite side of \(z\) from the endpoints. Thus the first and last
+comparisons in the \(D\) edges of step two from \(z-D\) to \(z+D\)
+have opposite signs. They must agree because these comparisons
+alternate and \(D\) is odd.
+
+For labels on the selected line from the two sets, the index distance
+is odd since \(q\) is odd. At least one reflected point remains on the
+line in the window, so every such comparison follows one parity rule. The line meets all four groups, contradicting their
+two opposite strict precedences. This proves the claim.
+
+Apply this claim three times. Take the positive odd labels up to \(N\)
+and the positive even labels up to \(2N\), then the corresponding two
+sets on the negative side. In each case reflect the even label through
+the odd one. For the third test take both parities in \(B_{N/2}\).
+The third test overlaps each other test in \(\gg N\) labels of each
+parity, so the orientations agree after pooling the exceptional sets.
+In particular, for all but \(o(N)\) odd \(x\in B_N\), the comparison of
+\(x\) with \(2x\) follows a common parity rule.
+
+\section{A nearly symmetric cut}
+
+Call the undeleted labels regular. Define, with zero extension,
+\[
+ f_N(n)=1_{\{2n+1\in B_N,\ 2n+1\prec0\}},\qquad n\in\mathbb Z .
+\]
+Then
+\[
+ \sum_n|f_N(n)-f_N(-1-n)|=o(N).                              \tag{3}
+\]
+Indeed the sum is twice the number of odd \(x\in B_N\) with
+\(x\prec0\prec-x\). Discard those with \(|x|<\delta N\) and those
+for which any of \(x,-x,2x,-2x\) is irregular. The loss is at most
+\(2\delta N+1+o(N)\). If the common rule favours odds, the
+remaining labels give \(x,0,-x,-2x\). In the opposite case they give
+\(2x,x,0,-x\). These progressions are disjoint off zero because no
+opposite pair of \(x\)'s is used and the same case holds throughout.
+There are \(o(N)\) of them for each fixed \(\delta>0\). Letting
+\(\delta\) decrease to zero proves (3). Zero need not be regular.
+
+Put \(D_i=\{n:f_N(n)=1,\ n\equiv i\bmod 2\}\) for \(i=0,1\).
+Since reflection in (3) exchanges these parities,
+\(\Delta=\big||D_0|-|D_1|\big|=o(N)\).
+
+\section{Uniform translation bound}
+
+Write \(A_h=\sum_{n\in\mathbb Z}|f_N(n+h)-f_N(n)|\). We have
+\(A_{-h}=A_h\) and \(A_{h+k}\le A_h+A_k\).
+Fix \(0<\varepsilon<1/10\) and take
+\(Q=\lfloor\varepsilon N\rfloor\), \(Y=\lceil1/\varepsilon\rceil\).
+All limits in this section first let \(N\) grow with \(\varepsilon\)
+fixed. The constants in the main bounds are absolute.
+
+For \(q\in\mathcal Q\), consider the lines \(n\equiv v\bmod q\)
+restricted to \(2n+1\in B_N\). Call a line bad if there is an ordered
+triple in these labels of step \(\pm2q\). If \(b_q\) counts bad lines,
+\(\sum_q b_q=o_\varepsilon(N^2)\), since each triple determines \(q\)
+and \(v\), and \(q\) is odd.
+
+On a good line the comparisons of adjacent labels alternate, so
+one parity of \(n\) precedes the other in every adjacent pair. The
+absolute difference of two adjacent values of \(f_N\) is their
+difference taken with the preferred parity first. Summing along the
+line gives at most \(2|D_0(q,v)-D_1(q,v)|+2\), since interior vertices
+are counted twice and the two ends only once. Zero extension adds at
+most two more transitions. A bad line costs \(O(N/Q)\) transitions.
+Consequently
+\[
+ A_q\le 2\sum_{v\bmod q}|D_0(q,v)-D_1(q,v)|+4q+C(N/Q)b_q.
+\]
+Subtract the two means \(|D_i|/q\) in the sum, at a total cost of
+\(\Delta\) inside it. Cauchy-Schwarz over \(v\), followed by (2), gives
+\[
+ \begin{aligned}
+ \sum_{q\in\mathcal Q}A_q^2
+ &\ll Q(Q+N/Y)N+Q\Delta^2+Q^3+(N/Q)^2\sum_q b_q^2\\
+ &\ll \varepsilon QN^2+o_\varepsilon(QN^2).
+ \end{aligned}                                               \tag{4}
+\]
+For the last term use \(b_q\le2Q\) and the bound on \(\sum_q b_q\).
+
+For \emph{every} even \(0\le h\le Q/2\), (1) gives at least
+\(\gg QY^{-2/3}\) choices with \(q,q+h\in\mathcal Q\). Sum
+\(A_h^2\le 2A_q^2+2A_{q+h}^2\) over these choices. Neither sum on the
+right exceeds twice (4), independently of \(h\). Thus
+\[
+ \max_{\substack{0\le h\le Q/2\\2\mid h}} A_h/N
+ \ll \varepsilon^{1/6}+o_\varepsilon(1).
+\]
+The same bound holds for some \(A_q/N\), \(q\in\mathcal Q\), by (1)
+at zero and (4). Since \(q\) is odd, \(q-1\) is a sum of at most five
+nonnegative even integers at most \(Q/2\) once \(Q\ge 20\).
+Subadditivity bounds \(A_1\) by \(A_q+A_{q-1}\), hence
+\[
+ \limsup_N \max_{|h|\le Q/2} A_h/N\ll\varepsilon^{1/6}.        \tag{5}
+\]
+This step rules out residual oscillation between the two parities.
+
+\section{Passing to an indicator function}
+
+Put \(F_N=f_N(n)\) on each cell \([2n/N,(2n+2)/N)\). These functions
+vanish outside \([-1,1]\) since \(N\) is even. For \(tN/2=k+\theta\)
+with \(k\) integral and \(0\le\theta<1\), the \(L^1(\mathbb R)\)
+distance between \(F_N(\cdot+t)\) and \(F_N\) is
+\(2((1-\theta)A_k+\theta A_{k+1})/N\), by the overlap lengths of
+the cells. Thus (5) gives
+\[
+ \limsup_N\sup_{|t|\le\varepsilon/2}
+       \|F_N(\cdot+t)-F_N\|_1\ll\varepsilon^{1/6}.
+\]
+For completeness, average each \(F_N\) on a partition of \([-1,1]\)
+into equal intervals of length \(\ell=2/k\), putting zero outside.
+The \(L^1\) error of the averaging is at most
+\[
+ \ell^{-1}\int_{-\ell}^{\ell}\|F_N(\cdot+t)-F_N\|_1\,dt,
+\]
+by integrating pairwise differences within each interval. For each
+fixed \(k\) the averages lie in a bounded finite dimensional cube.
+Take a diagonal subsequence on which the averages converge for each
+\(k\). The error bound as \(k\to\infty\) makes that subsequence Cauchy
+in \(L^1\). Write \(F\) for the limit. It is binary almost everywhere
+since its distance to \(\{0,1\}\) has integral zero. By (3) it is even
+almost everywhere. The balance hypothesis gives
+\[
+               1/2\le\int_{-1}^{1}F\le3/2.                 \tag{6}
+\]
+
+\section{Odd dilations}
+
+For each positive odd integer \(m\),
+\[
+          F(mx)=F(x)\quad\text{for a.e. }0<x<1/m.            \tag{7}
+\]
+Otherwise let \(m\ge3\) be the smallest odd integer for which this
+fails on a set of positive measure. By minimality, evenness and the
+Lebesgue density theorem, there is an \(x\in(0,1/m)\) such that the
+points
+\[
+             -mx,\ -(m-2)x,\ \ldots,\ (m-2)x,\ mx
+\]
+are density points of their respective colours, with both endpoints
+of one colour and all \(m-1\) interior points of the other. Here only
+finitely many inverse images of null sets under nonzero dilations have
+to be discarded.
+
+This pattern forces quadratically many long triples. Choose a small
+\(\delta>0\) with \((m+1)\delta<\min(x,1-mx)\). Try every odd integer
+\(a\) and \(d\equiv2\bmod4\) with
+\[
+             |a/N+mx|<\delta,\qquad |d/N-2x|<\delta.
+\]
+For fixed \(\delta\) and large \(N\) there are
+\(\gg\delta^2N^2\) choices. Every term \(a+jd\) is odd and lies in
+\(B_N\), with scaled position within \((m+1)\delta\) of its prescribed
+point. For each \(j\), the number of odd labels in this neighbourhood
+of the wrong colour is at most
+\[
+                o_{\delta\downarrow0}(\delta)N+o_\delta(N).
+\]
+Indeed, each such label contributes a cell of length \(2/N\) centred
+on its scaled position. The cells lie in the neighbourhood enlarged
+by \(1/N\), where the integral of the wrong colour is bounded by the
+density point estimate plus \(\|F_N-F\|_1+2/N\). Each wrong label
+spoils \(O(\delta N)\) pairs, since \(d\) then fixes \(a\).
+Choose \(\delta\) small first and then \(N\) large. A positive constant
+times \(N^2\) pairs survive.
+
+In every surviving progression the first and last comparisons are
+opposite, as the colours record precedence relative to zero. If no
+three consecutive terms were ordered in either direction, the \(m\)
+comparison signs would alternate, so the first and last would agree
+since \(m\) is odd. Each surviving pair thus yields an ordered triple
+of step \(\pm d\) with \(d>xN\) and \(4\nmid d\). Each triple occurs
+in at most \(m-1\) such progressions, by its offset and the positive
+choice of \(d\). This contradicts our assumption on triples and proves (7).
+
+For odd \(1\le a\le b\), applying (7) at \(x/b\) with multipliers
+\(a,b\) gives \(F(ax/b)=F(x)\) for almost every \(0<x<1\).
+Consequently \(H(t)=\int_0^tF(x)\,dx\) satisfies
+\(H(a/b)=(a/b)H(1)\). Such fractions are dense in \([0,1]\), so by
+continuity \(H(t)=tH(1)\) throughout. Thus \(F\) is constant almost
+everywhere on \((0,1)\), and by evenness on \((-1,1)\). This contradicts
+its binary values and (6), proving Theorem~\ref{centre}.\hfill$\square$
+
+\section{Why two kinds of step occur}
+
+In Theorem~\ref{centre} one cannot insist just on odd steps, even in
+an order avoiding four. Take the following four blocks in succession,
+using the least significant differing bit, zero first, within each.
+Use ordinary residues for negative integers.
+\[
+ \text{even, }3\nmid x\quad|\quad
+ \text{odd, }3\mid x\quad|\quad
+ \text{even, }3\mid x\quad|\quad
+ \text{odd, }3\nmid x .
+\]
+There are $N/3+O(1)$ odd labels of $B_N$ before zero.
+For an odd step not divisible by three, every even term precedes
+its odd neighbour because they cannot both be multiples of three.
+For an odd step divisible by three, divisibility by three is constant
+along the progression, so again one parity always precedes the other.
+There is no ordered triple of odd step. Within a block no triple
+occurs, as at the lowest nonzero bit of the step the endpoints
+agree and the middle term differs. An even-step four visits at most
+two blocks, hence would require two consecutive terms in each.
+Two consecutive multiples of three force all four to be multiples
+of three, a contradiction.
+
+Nor can one insist just on steps $2\bmod 4$. List successively
+$1\bmod4$, the evens, and $3\bmod4$, using the same bit rule within
+each block. Half the odd labels of $B_N$ precede zero. The order
+restricted to each parity is binary, so no triple has even step.
+An odd-step four would need four alternating blocks.
+
+\section{When triples are sparse on the two rays}
+
+A binary order chooses at each node, a class modulo $2^j$, which of
+its two children modulo $2^{j+1}$ comes first. Compare labels at
+their first split. We use the original signed residues on both rays.
+
+\begin{thm}\label{rays}
+Suppose a listing has $o(N^2)$ ordered triples within each of $[1,N]$
+and $[-N,-1]$ as $N$ tends to infinity through all integers.
+On each ray there is a fixed binary order such that at every fixed
+depth, after deleting $o(N)$ labels up to magnitude $N$, the classes
+follow that order. If at some node of depth $j$ the two rays prefer
+the same child, then at arbitrarily large radii $R$ there are
+$\gg_j R$ ordered fours in $B_R$ with step of magnitude $\gg_j R$
+and $2$-adic valuation $j$, sharing a middle label and disjoint
+elsewhere. The common label may vary with $R$.
+\end{thm}
+
+\begin{proof}
+The separation argument of Section 3 applies on $[1,N]$ using the
+triples in $[1,2N]$ only. On a sampled line reflect the smaller label
+through the larger. This is the one direction needed to compare them.
+The other ray follows by reflection. Apply the same reasoning inside
+each fixed residue class in progression coordinates. There are still
+$o(N^2)$ triples and the new length is proportional to $N$. The choice
+of earlier child stabilizes because two successive windows are nested
+and both children remain nonempty on the overlap after both deletions.
+At any fixed depth take the union of the finitely many exceptional sets.
+
+Restrict to a node of agreement, using coordinates $x\mapsto u+2^j x$
+with $0\le u<2^{j+1}$ chosen so that the preferred child has odd
+coordinate. This changes ray membership at only finitely many points.
+Thus on both rays the odds come first up to $o(N)$ exceptions.
+Write $u_+,u_-$ for the respective first odd classes modulo eight.
+Choose $\rho\in\{0,2\}$ with
+\[
+                        2\rho-u_+\not\equiv u_-\pmod8 .
+\]
+For each large integer $J$ take $L_J$ with $L_J/J\to\infty$ so slowly
+that there are $o(J)$ exceptions to the depth-three order in $[1,L_J]$.
+For example, with $E(n)$ the number of exceptions at radius $n$ on
+that ray, take
+\[
+ e_J=\max\{1/J,\sup_{n\ge J} E(n)/n\},\qquad
+ L_J=\lfloor J/\sqrt{e_J}\rfloor .
+\]
+Pick $1\le b\le J$ congruent to $\rho$ modulo four outside these
+exceptions. The number of odd positives in $[1,L_J]$ preceding $b$
+is at least $L_J/2-o(J)-1$. Take the first $N\ge L_J$ at which
+the number in $[1,N]$ preceding $b$ is at most $N/8$. Such $N$
+exists by finiteness of the predecessors of $b$. The count equals
+$N/8+O(1)$ and $b=o(N)$.
+
+The odd positives in $[1,N]$ preceding $b$ therefore agree with the
+class $u_+$ up to $o(N)$ labels. On $[-N,-1]$ the odd labels preceding
+$b$ form an initial segment of the odd classes, allowing one partial
+class and $o(N)$ errors. Reflection $y\mapsto2b-y$ sends the positive
+interval onto the negative one up to $o(N)$ boundary points. It sends
+$u_+$ to a class different from $u_-$. Hence at least $N/8-o(N)$
+reflected pairs have one point before $b$ and the other after. Indeed
+either only $o(N)$ labels of the image class precede $b$, or all
+regular points of $u_-$ precede it, according as no regular point of
+the image class precedes $b$ or some such point does.
+
+Write these pairs as $b+x\prec b\prec b-x$. Discard $|x|\le N/32$
+and the $o(N)$ pairs for which $b-x$ or $b-2x$ is exceptional at
+radius $3N$ on its ray. At least $N/32$ pairs remain for large $N$.
+As $b=o(N)$, the latter two terms have the same sign. The first is
+odd and the second even. Thus
+\[
+                    b+x\prec b\prec b-x\prec b-2x .
+\]
+The steps are odd and the fours are disjoint off $b$. Undoing the
+change of coordinates gives the assertion, for instance with
+$R=4\cdot 2^j N$.
+\end{proof}
+
+\begin{cor}\label{opposite}
+Under the sparsity assumption of Theorem~\ref{rays}, if there are
+only finitely many fours for each fixed valuation of the step, then
+the two orders are opposite at every node. In particular at every
+sufficiently large radius $N$ there are $\gg N^2$ triples crossing
+zero with odd step of magnitude $\gg N$.
+\end{cor}
+\begin{proof}
+The first claim follows immediately. For the second, take
+$N/8<b<N/4$ of the later positive parity and
+$-N/4<c<-N/8$ of the later negative parity. These are opposite
+parities. Then $a=2b-c$ and $d=2c-b$ belong to the earlier parities
+on their respective rays. All four are inside $B_N$. Discard the
+$o(N^2)$ pairs touching any exceptional label, by fixing one variable
+and using injectivity for each nonconstant expression in the other.
+For every remaining pair $a\prec b$ and $d\prec c$. Depending on the
+order of $b,c$ we obtain $a,b,c$ or $d,c,b$. Each triple determines
+the pair by the signs of its terms.
+\end{proof}
+
+\paragraph{Limit of this test.}
+The listing in \cite[Theorem 6 and Proposition 7]{inv} has infinitely
+many fours but only finitely many at each fixed valuation. It satisfies
+the sparsity assumption too. Here are details using the notation
+of that construction. On one ray let $t$ be the first visit whose
+largest cutoff $M_t$ is at least $N$. Earlier visits on this ray together
+contribute at most $2M_{t-2}/m_{t-2}+m_{t-2}+O(1)=o(N)$ labels by
+the geometric cutoffs and $M_{t-2}<N$. At visit $t$ the residue classes
+modulo $m_t$ with cutoff at least $N$ form an initial segment.
+The others contribute at most $2N/m_t+m_t=o(N)$ labels then,
+again by the geometric series. Here $m_t\to\infty$, $m_t\le2^t$
+and $M_{t-2}\ge8^{t-2}$ for late visits. Visit $t+2$ covers the
+remainder. At any fixed depth $k$ both visits agree on all $k$
+low bits once $t$ is large. After the indicated deletions all classes
+at that depth therefore follow the binary order. A triple whose
+step is not divisible by $2^k$ must touch an exceptional label.
+The rest number $O(N^2/2^k)$ with an absolute constant. Letting
+$k$ grow after $N$ proves sparsity on each ray.
+
+\section{Comparisons forced on a single ray}
+
+We return to arbitrary prefixes, without the sparsity assumption.
+For $a\prec b$ in a prefix $P$, call the pair exposed if
+$c=2b-a$ and $d=3b-2a$ are both outside $P$. An avoiding continuation
+must put $d$ before $c$. Lopez \cite{fans} finds opposing families
+at arbitrarily late cuts on some ray. Ledesma M\'arquez \cite{led}
+studies incompatible binary prescriptions, notably in
+\texttt{Cascade}, and concentration on a ray in \texttt{Fan} and
+\texttt{Concentration}. We ask how many comparisons a given cut forces
+on a chosen ray at a bounded depth. The hypothesis below controls
+how concentrated the prefix can be on that ray.
+
+\begin{thm}\label{fans}
+Choose integers $h,k\ge1$, $0<\delta<1$ and an integer $K\ge k$
+such that $4(3/4)^{2^{K-k}}\le\delta/2$. Put $m=2^K$.
+Choose a sign $\sigma=\pm1$ and a finite word $P$ of distinct integers.
+Assume it contains $h$ anchors in each class modulo $6m$, all with
+$0<\sigma a\le M$, preceding all $n>0$ labels of $P$ with
+$\sigma b>M$. Suppose no class modulo $2^k$ contains more than
+$(1-\delta)n$ of those $n$ labels.
+
+Some binary node at depth less than $K$ has the following property
+for \emph{each} of its two children. There are $h$ distinct anchors
+$a$ in the child, each with at least
+\[
+                            E=\delta n/(12m)
+\]
+exposed pairs $(a,b)$ with $\sigma b>M$ in the other child.
+For each anchor the pairs of missing labels $\{c,d\}$ are disjoint.
+One may keep $\lfloor E/(6h)\rfloor$ choices per anchor making all
+triples $\{b,c,d\}$ disjoint simultaneously.
+\end{thm}
+The missing labels are on the chosen ray, with $\sigma d>\sigma c>M$.
+The label $c$ is in the child of $a$ and $d$ in that of $b$. The
+two families thus force comparisons in opposite directions between
+the children. This need not be a cycle of comparisons.
+
+\begin{proof}
+At every node above depth $K$, score each anchor in one child by the
+number of exposed pairs with $b$ as in the theorem in the other child.
+Take the $h$-th highest score in each child, including zeros. Put
+the child with smaller such score first, breaking ties arbitrarily.
+Let $F$ be the maximum, over the nodes, of the smaller score.
+In the first child at most $h-1$ anchors score above $F$ at that
+node. Thus in any specified class modulo $6m$ there we can select
+an anchor scoring at most $F$.
+
+Number the leaves modulo $m$ in tree order starting at one. Write
+$N_i(t)$ for the number of points of $P$ in leaf $i$ with
+$\sigma x>M+t$. For $i<j$ and $t\ge0$ we claim
+\[
+                N_i(2t)\ \ge\ \tfrac43 N_j(t)-2F.           \tag{8}
+\]
+At the first split of $i,j$, let $A,B$ be the earlier and later
+children. Choose a leaf $X$ in $B$ maximizing its count $s$ at
+threshold $M+t$, so $s\ge N_j(t)$. For one of the two halves $Y$
+of leaf $i$ modulo $2m$ prescribe
+\[
+                    a\equiv 2x_0-y_0\pmod{2m}
+\]
+where $x_0,y_0$ represent $X,Y$. Then $a$ lies in $A$, and for each
+of these $s$ labels $b$ we have $c\in Y$ and $d$ in a fixed leaf
+$D$ of $B$. The latter choice does not depend on $a\bmod3$.
+
+There are at most $s$ points counted in $D$ at threshold $M+t$.
+Prescribe for $a$ their least frequent residue modulo three.
+The two prescriptions specify a residue modulo $6m$. Select an
+anchor in it of score at most $F$. Now $\sigma c>M+2t$,
+$\sigma d>M+3t$ and $d\equiv a\bmod3$. At most $s/3$ values of $b$
+have $d$ in $P$ by injectivity. At most $F$ have both continuations
+missing. We get at least $2s/3-F$ distinct labels $c$ in $Y$.
+Doing this for each half proves (8).
+
+At $t=0$ iteration gives $N_j(0)\le(3/4)^{j-1}n+6F$. The first
+$m/2^k$ leaves comprise a single class modulo $2^k$. Summing over
+the others gives
+\[
+       \delta n\le4(3/4)^{m/2^k}n+6mF\le\delta n/2+6mF .
+\]
+Thus $F\ge E$. At a maximizing node we obtain all $2h$ anchors.
+For each anchor the triples $\{b,c,d\}$ are disjoint because each
+map is injective, $b$ belongs to $P$ and $c,d$ lie in opposite
+children outside $P$. Choose the stipulated quota greedily.
+Each triple already used excludes at most three choices per anchor,
+and fewer than $E/3$ triples have been used before any selection.
+\end{proof}
+
+If at most $T$ of the $n$ labels can precede some anchor, count only
+pairs with $b$ after all anchors. Discard those $T$ possibilities
+in the proof of (8), using $F+T$ in place of $F$. The conclusion
+then holds with $\max(0,E-T)$. For instance, if a listing covers
+$B_R$ in at most $CR$ visits for all large $R$, take the cut at
+$T(R)$, $k=1$ and $\delta=1/(4C)$ on either ray. Take $h=\lfloor
+\lambda R\rfloor$ and $M=6mh$ for a sufficiently small fixed
+$\lambda>0$. Each parity contributes at least $R/4$ beyond $M$
+and $R/2\le n\le CR$. The number of early exceptions is at most
+$CM$, so one can ensure $E-CM\gg_C R$. There are then
+$\gg_C R^2$ exposed pairs in each direction since $(c,d)$ determines
+$(a,b)$. This calculation concerns the cut alone.
+
+\section*{Scope and verification}
+We do not know how to turn the many triples into a four. An ordered
+triple forces its next term to precede its last term in an avoiding
+listing, but the preceding estimates do not show that these obligations
+conflict. In particular the example after Corollary~\ref{opposite}
+also satisfies the long-triple conclusion of Corollary~\ref{listing}
+at every sufficiently large radius, while admitting fours of growing
+step valuation.
+
+The arguments are independent of computation. The repository checks
+the finite examples, the choice of radius and the comparison counts.
+Tony Montero Canete initiated and authorized the project. OpenAI
+Codex (GPT-6) developed and wrote the mathematics, code and manuscript
+and ran the controls. Separate Codex agents reviewed the arguments
+adversarially. No personal verification by the submitter, human peer
+review or formal verification of this paper is claimed.
+
+\begin{thebibliography}{10}\small
+\bibitem{problem} \href{https://erdosproblemaday.com/problem/195}{Erd\H os Problem a Day, problem 195} and \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean}{Formal Conjectures, problem 195}.
+\bibitem{aden} S. Adenwalla, \href{https://arxiv.org/abs/2211.04451}{Avoiding monotone arithmetic progressions in permutations of integers}, \emph{Discrete Math.} 347 (2024), 114183.
+\bibitem{ho} B. S. Ho, \href{https://arxiv.org/abs/2609.12780}{A 4AP-free permutation of the positive integers}, 2026.
+\bibitem{led} A. Ledesma M\'arquez, \href{https://github.com/AbrahamCete/erdos-195-lean/tree/a5c9023/Erdos195}{Erd\H os 195 Lean}, 2026.
+\bibitem{fans} J. Lopez, \href{https://erdosproblemaday.com/submission/mjg9ve}{Opposing demands on a single ray in listings of the integers}, 2026.
+\bibitem{cuts} T. Montero Canete, \href{https://github.com/mocca95/erdos-195-inversions/blob/584be975b3fdb1c481a0505e3e99013f882a44ba/output/pdf/cuts.pdf}{Long steps beyond a finite cut}, 2026.
+\bibitem{sharma} A. Sharma, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v16i1r63}{Enumerating permutations that avoid three term arithmetic progressions}, Electron. J. Combin. 16 (2009), R63.
+\bibitem{inv} T. Montero Canete, \href{https://github.com/mocca95/erdos-195-inversions/blob/b072b95ac5a17e66fc3ee6ec30034ab8a9c0b471/output/pdf/paper.pdf}{Large inversions in orderings of the integers}, 2026.
+\end{thebibliography}
+\end{document}

@@ -65,3 +65,17 @@ reflection-paper:
 	SOURCE_DATE_EPOCH=1798306200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build reflection.tex >build/reflection1.log
 	SOURCE_DATE_EPOCH=1798306200 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build reflection.tex >build/reflection2.log
 	cp build/reflection.pdf output/pdf/reflection.pdf
+
+.PHONY: centre centre-tests centre-paper
+centre: centre-tests centre-paper
+centre-tests:
+	mkdir -p build
+	$(PYTHON) -B centre_tests.py >build/centre_results.txt
+	diff -u centre_checks.txt build/centre_results.txt
+	$(PYTHON) -B opposing_tests.py >build/opposing_results.txt
+	diff -u opposing_checks.txt build/opposing_results.txt
+centre-paper:
+	mkdir -p build output/pdf
+	SOURCE_DATE_EPOCH=1798331700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build centre.tex >build/centre1.log
+	SOURCE_DATE_EPOCH=1798331700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build centre.tex >build/centre2.log
+	cp build/centre.pdf output/pdf/centre.pdf

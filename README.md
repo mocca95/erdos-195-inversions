@@ -1,5 +1,22 @@
 # Erdős problem 195
 
+## Long triples around a balanced centre
+
+**Tony Montero Canete · 27 December 2026 · Partial result**
+
+[Manuscript](output/pdf/centre.pdf) · [LaTeX](centre.tex) · [Finite tests](centre_tests.py) · [Output](centre_checks.txt) · [Prefix tests](opposing_tests.py) · [Output](opposing_checks.txt) · [Research log in Spanish](RESEARCH.md)
+
+The full [problem](https://erdosproblemaday.com/problem/195) remains open. Suppose a one-sided listing of the integers avoids ordered four-term arithmetic progressions. Let $T(r)$ be the time to cover $[-r,r]$.
+
+* For every sufficiently large integer $r$ some $5r\le R\le 5T(r)$ has at least $cR^2$ ordered triples inside $[-R,R]$ with step $d$ satisfying $|d|\ge cR$ and $4\nmid d$, for an absolute $c>0$. No growth bound on $T$ is needed. The finite theorem starts from one label with a balanced position among neighbours of the other parity.
+* If each ray separately has $o(N^2)$ triples up to magnitude $N$, each follows a fixed binary order at every fixed depth after deleting $o(N)$ exceptions. Under avoidance the two orders must prefer opposite children at every node. In this case there are quadratically many long triples crossing zero at every sufficiently large radius.
+* Independently, Theorem 5 counts the pairs that force comparisons in opposite directions between two residue classes on one ray, under a nonconcentration hypothesis. These comparisons need not form a cycle.
+
+Run `make centre` with Python 3.10+, NumPy and pdfLaTeX. The two test files reproduce finite checks only. The proofs do not depend on them. This target is separate from `make all` so that the previous four papers still build without NumPy.
+
+The preceding manuscript on reflections received submission reference NNCM7G.
+
+
 ## Reflections and rank distributions
 
 **Tony Montero Canete · 26 December 2026 · Partial result**
@@ -97,7 +114,7 @@ The first command needs Python 3.10 or later and uses the standard library. The 
 - Python reports 105,187 axioms and 98,940 inferences. The independent replay uses 1 unit, 8,204 AP clauses and 96,982 cycle clauses. It performs 10,636,823 resolutions and ends at empty clause 2,117,226.
 - The certificate concerns only Lemma 2. The remaining arguments are in the paper.
 
-`make experiments` runs the [finite tests](experiments.py) and compares the output to [checks.txt](checks.txt). These include 126 schedules on the signed interval of radius 192, five invalid proof controls and exact rational checks. The schedules test the block rules with different activation times. They do not prove any asymptotic claim. `make paper` builds the PDF using pdfLaTeX. `make all` runs all four manuscripts’ checks and builds.
+`make experiments` runs the [finite tests](experiments.py) and compares the output to [checks.txt](checks.txt). These include 126 schedules on the signed interval of radius 192, five invalid proof controls and exact rational checks. The schedules test the block rules with different activation times. They do not prove any asymptotic claim. `make paper` builds the PDF using pdfLaTeX. `make all` runs the checks and builds for the first four manuscripts.
 
 ## Optional rediscovery
 

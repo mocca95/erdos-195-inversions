@@ -1,0 +1,6 @@
+odd step exclusion, triples tested 105110 all fours tested 139126
+even step exclusion, triples tested 104090 all fours tested 139126
+balanced radii checked 15840
+alternating cuts checked 2581
+odd dilation endpoint patterns 2984
+opposite-ray triples checked 64400
