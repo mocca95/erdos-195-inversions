@@ -9,7 +9,7 @@ It uses his two groups in a negative visit, even though we omit no integers.
 We allow leaves at different depths and reserve entire sets of possible
 witnesses before choosing the next partition.
 
-Prizmic obtains a four-free listing after deleting a density-zero set of negatives. A. Ledesma Márquez already gives finite disjoint sets containing the fours, exclusion of five and quantitative spacing results for the endpoints and steps in [gauge_exceptions](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023/Erdos195/Universal.lean), see also [the sets measured](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023/Erdos195/Colours.lean). His [half_line_dense](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023/Erdos195/HalfLine.lean) gives a sign restriction with sparsity along a subsequence of radii. We study the two **last** terms together on a single ray, with uniform control on translated intervals, and the cost of hitting the fours.
+Prizmic obtains a four-free listing after deleting a density-zero set of negatives. A. Ledesma Márquez already gives finite disjoint sets containing the fours, exclusion of five and quantitative spacing results for the endpoints and steps in [gauge_exceptions](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023399edfbafa54a6162ae64ccf6c2a9e1b6/Erdos195/Universal.lean), see also [the sets measured](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023399edfbafa54a6162ae64ccf6c2a9e1b6/Erdos195/Colours.lean). His [half_line_dense](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023399edfbafa54a6162ae64ccf6c2a9e1b6/Erdos195/HalfLine.lean) gives a sign restriction with sparsity along a subsequence of radii. We study the two **last** terms together on a single ray, with uniform control on translated intervals, and the cost of hitting the fours.
 
 **Theorem.** Suppose $e(n)>0$ decreases weakly to zero, $n e(n)$ is
 nondecreasing, and $\sum_{n\ge1}e(n)/n=\infty$. There are a listing of
@@ -368,6 +368,8 @@ listing. It places no requirement on deletions for other listings.
 [A finite obstruction to rearranging the exceptional sets](repair.md) enlarges the reserve, leaving the sets $W_j$ unchanged for a given leaf and cutoff. In this variant, even after simultaneously permuting the labels in each $W_j$ among their own positions in any way, there are quadratically many fours in the local window of each positive fresh leaf in terms of $K_j/2^{m_j}$. The divergence conclusion after these rearrangements counts both signs and concerns dyadic classes.
 
 [Arbitrary reinsertion of the deleted negatives](relocation.md) keeps the order outside $D$ and allows every possible placement of the deleted labels, even among labels of different components. With either reserve, eighteen four-term progressions in 43 sites preclude any such completion. The same obstruction applies to the orders in Prizmic's proof with his explicit powers of 100. In every residue class the sum of reciprocal magnitudes of any set meeting all the resulting fours is infinite, counting both signs. The proof uses the table directly.
+
+[A single missing label](single.md) can already force a four in Prizmic's explicit orders. Within each positive stage class, all but logarithmically many of the missing labels with magnitude between $K$ and $2K$ have that property. This proof uses only two progressions and does not apply to the shorter initial negative group of the construction on this page.
 
 ## Finite tests
 

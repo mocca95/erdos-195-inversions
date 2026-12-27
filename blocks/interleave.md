@@ -35,7 +35,7 @@ $N$. There is no assumption of a binary order on the remaining labels.
 The setting is related to
 [the three-block argument of A. Ledesma Márquez](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023399edfbafa54a6162ae64ccf6c2a9e1b6/Erdos195/CornerFrame.lean)
 and [its quantitative form](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023399edfbafa54a6162ae64ccf6c2a9e1b6/Erdos195/CornerMass.lean).
-See also [ArmFrame](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023/Erdos195/ArmFrame.lean) and [ArmMass](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023/Erdos195/ArmMass.lean) for the case of an unconstrained outer negative interval, and [Forks](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023/Erdos195/Forks.lean) for persistent conflicts at the root or a child across cuts of a listing.
+See also [ArmFrame](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023399edfbafa54a6162ae64ccf6c2a9e1b6/Erdos195/ArmFrame.lean) and [ArmMass](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023399edfbafa54a6162ae64ccf6c2a9e1b6/Erdos195/ArmMass.lean) for the case of an unconstrained outer negative interval, and [Forks](https://github.com/AbrahamCete/erdos-195-lean/blob/a5c9023399edfbafa54a6162ae64ccf6c2a9e1b6/Erdos195/Forks.lean) for persistent conflicts at the root or a child across cuts of a listing.
 Here one can leave all the gaps between the indicated short intervals
 unconstrained. The conclusion counts both directions of demands while
 keeping the first target near $K$ and the second in three short bands.

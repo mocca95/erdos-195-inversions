@@ -1,0 +1,2 @@
+Two-progression witnesses, bands intersecting search intervals: 5336 5204
+Boundary counts, peak upper count: 3320 4097

@@ -116,6 +116,8 @@ In Table 2 of that paper the first child in this positive visit within a class o
 
 The local sets are disjoint by residues inside a stage and by magnitude across stages. For each fixed $\ell$ and every sufficiently late positive stage the classes inside a prescribed dyadic class modulo $2^\ell$ have total weight $2^{-\ell}$. Sections 1–3 now prove the theorem and corollary for this order as well.
 
+In this application there is also a [two-progression obstruction](single.md) which forces a four even when just one of many possible labels is restored.
+
 A general listing need not contain the four prescribed groups of labels with these comparisons.
 
 [The check](relocation_checks.py) verifies the table by transitivity and exclusion of fours and checks the split list and the choice of parameters on all 128 sequences of answers to the seven adaptive tests. See [the output](relocation_checks.txt). The proof itself requires only the displayed comparisons and arithmetic.
