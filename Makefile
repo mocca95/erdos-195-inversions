@@ -129,3 +129,19 @@ profiles:
 	diff -u profiles/box_checks.txt build/box_results.txt
 	$(PYTHON) -B profiles/adjacent_checks.py >build/adjacent_results.txt
 	diff -u profiles/adjacent_checks.txt build/adjacent_results.txt
+	$(PYTHON) -B profiles/separated_checks.py >build/separated_results.txt
+	diff -u profiles/separated_checks.txt build/separated_results.txt
+	$(PYTHON) -B profiles/patterns_checks.py >build/patterns_results.txt
+	diff -u profiles/patterns_checks.txt build/patterns_results.txt
+
+.PHONY: blocks-tests
+blocks-tests:
+	mkdir -p build
+	$(PYTHON) -B blocks/checks.py >build/blocks_results.txt
+	diff -u blocks/checks.txt build/blocks_results.txt
+	$(PYTHON) -B blocks/interleave_checks.py >build/interleave_results.txt
+	diff -u blocks/interleave_checks.txt build/interleave_results.txt
+	$(PYTHON) -B blocks/repair_checks.py >build/repair_results.txt
+	diff -u blocks/repair_checks.txt build/repair_results.txt
+	$(PYTHON) -B blocks/relocation_checks.py >build/relocation_results.txt
+	diff -u blocks/relocation_checks.txt build/relocation_results.txt

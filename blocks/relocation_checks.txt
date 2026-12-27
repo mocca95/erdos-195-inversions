@@ -1,0 +1,3 @@
+Rows, distinct labels, prescribed labels, contradiction at -84 and -140: 18 43 35
+Adaptive answer sequences, checked comparisons after substitution: 128 20608
+Parameter rectangle: all four vertices checked exactly

@@ -1,0 +1,2 @@
+Leaf sizes, admissible comparisons, maximum regular difference: 9286 1188 5
+Vertical deficits, probability margins: 23400 1176

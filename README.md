@@ -1,5 +1,17 @@
 # Erdős problem 195
 
+## A listing with a thin set of final pairs
+
+**Tony Montero Canete · 27 December 2026 · Partial result**
+
+[Construction and proof](blocks/README.md) · [Local obstruction](blocks/interleave.md) · [Tests](blocks/checks.py) · [Output](blocks/checks.txt)
+
+For any positive decreasing $e(n)\to0$ with $ne(n)$ nondecreasing and $\sum e(n)/n=\infty$, we give a one-sided listing of **all** integers where every ordered four has negative step and its last two terms belong to one set $D$ of negatives. Uniformly over intervals of $n$ consecutive integers, the maximum number of members of $D$ in the interval is $o(ne(n))$. In particular the listing becomes four-free on deleting $D$.
+
+There is no ordered five. The fours stay in disjoint finite sets and their first differing binary digit can be prescribed in the sense of the theorem. Nevertheless, for this listing any deletion meeting all fours must have divergent reciprocal sum on the negative part of every residue class. [No reinsertion of the deleted negatives](blocks/relocation.md) into the resulting four-free order can avoid four. This allows arbitrary new positions for the deleted labels. The same obstruction applies to the explicit density-one orders of [Prizmic, Section 5](https://www.alphaxiv.org/abs/2612.erdos-195-density-one.pdf) with the cutoffs in his proof of Theorem 1. The proof uses [eighteen progressions on 43 labels](blocks/relocation.md#1-a-finite-obstruction). A separate [local rearrangement obstruction](blocks/repair.md) handles changes of the order inside each finite component. The proof adapts work of Prizmic and draws on the setting of Ledesma Márquez. It does not settle whether a different listing can avoid four.
+
+Run `make blocks-tests` with Python 3.10 or later. These notes are in Markdown. The finite checks are separate from the proofs.
+
 ## A Fourier obstruction at every interior cut
 
 **Tony Montero Canete · 27 December 2026 · Partial result**
@@ -13,6 +25,8 @@ A listing with uniformly sublinear counts through each label can have Fourier-un
 [A weighted density obstruction at five sixths](profiles/box.md) extends the method to comparison functions with values in $[\delta,1-\delta]$ for every $1/6<\delta<1/2$. It uses a lemma on six ordered labels. A direct [enumeration](profiles/box_checks.py) tests all 518,400 pairs of orders.
 
 [Almost all the weight on one side of a cut](profiles/adjacent.md) gives the result for every $0<\delta<1/2$. For any fixed $\epsilon>0$, at infinitely many common radii, each cut admits a weight of bounded complexity putting at least $1-\epsilon$ of its mass on one side. The weight can depend on the cut. This uses a strengthened six-label argument and the projection of the vertical progression law onto three coordinates.
+
+[Two separated intervals of ranks](profiles/separated.md) gives one sequence of triadic radii and two weights of mean bounded away from zero independently of accuracy. One concentrates on early ranks and the other on late ranks with a fixed positive gap. [Sixteen patterns forced by a cut](profiles/patterns.md) gives a finite alternative. Unless the initial segment is approximated in mean by a single trigonometric polynomial, all sixteen noncyclically monotone patterns occur frequently for each of the three ways to split their ranks at the cut.
 
 Run `make profiles` with Python 3.10 or later. These notes are in Markdown. The proofs use the rank and parity results below.
 

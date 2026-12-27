@@ -28,6 +28,12 @@ Run `make profiles` from the repository root with Python 3.10 or later. The [che
 
 [The adjacent splits argument](adjacent.md) removes the restriction $\delta>1/6$. For every fixed $\epsilon>0$ the guaranteed weight fraction can be taken to be **at least $1-\epsilon$**. The weight may depend on the cut, and its permitted complexity and lower bound on the mean may depend on $\epsilon$ and the listing. The key is to add two four-term counts which differ only in the choice at one site, then use independence on the other three sites. [Additional checks](adjacent_checks.py) test all pairs of orders under the new necessary conditions.
 
+## Two separated intervals of ranks
+
+[The fixed mass theorem](separated.md) gives a single subsequence of radii and $0<a<b<1$ on which two trigonometric polynomials with values in $[0,1]$ concentrate on ranks at most $a$ and at least $b$, respectively. Both means stay bounded below independently of the accuracy. The number of terms and the bound on coefficient mass may depend on the accuracy. [Finite checks](separated_checks.py) cover the comparison of cuts and the probability bounds.
+
+[The pattern theorem](patterns.md) concerns individual cuts of finite orders with few ordered fours. If a single bounded-complexity trigonometric polynomial cannot approximate the cut to a given accuracy, then all sixteen permutations apart from rotations of $1234$ and $4321$ occur on a positive proportion of progressions across it, for each split into one, two or three early terms. [Finite checks](patterns_checks.py) test the four windows and the ternary example.
+
 ## Remaining question
 
 This condition leaves open the case of a listing with large coefficients at those radii. To decide between three and four one must still construct an avoiding listing or prove that none exists. The example explains why uniformly small counts through individual labels alone cannot settle the issue.

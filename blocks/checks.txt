@@ -1,0 +1,5 @@
+Budget tests. Subtrees, leaves, varying depth, maximum leaves: 306 6758 119 159
+Restrictions, oriented progressions, fours, fours with c in inner group: 160 4408320 13862 6114
+Sign patterns of fours: [('++--', 2194), ('+---', 7846), ('----', 3822)]
+Pairs forcing a four with either preference: 4464
+Matching trials and disjoint fours within trials: 4536 38954

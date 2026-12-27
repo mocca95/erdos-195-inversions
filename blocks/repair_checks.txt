@@ -1,0 +1,2 @@
+Trees, external third terms, inner third terms, upper markers: 12 103080 4908 9732
+Odd moduli tested for the disjointness bound: 3060
