@@ -125,3 +125,5 @@ profiles:
 	mkdir -p build
 	$(PYTHON) -B profiles/profile_checks.py >build/profile_results.txt
 	diff -u profiles/profile_checks.txt build/profile_results.txt
+	$(PYTHON) -B profiles/box_checks.py >build/box_results.txt
+	diff -u profiles/box_checks.txt build/box_results.txt

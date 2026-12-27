@@ -1,0 +1,8 @@
+Pairs of orders = 518400
+Pairs admitting marks = 27904
+Compatible marked pairs = 1210050
+L then H counts for 234,432,345,543 = [0, 910, 910, 0, 910, 0, 0, 910]
+Residue arrows with anchors mod 8 = 80
+Three-cell covers = 2800
+Ordered class pairs reachable in two steps = 64
+Rational quadruples in the open mass range = 169463

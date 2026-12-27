@@ -22,6 +22,10 @@ The radii work simultaneously for all the cuts. The frequency may depend on the 
 
 Run `make profiles` from the repository root with Python 3.10 or later. The [checks](profile_checks.py) use the standard library. The [expected output](profile_checks.txt) concerns the discrete identities behind the argument. The proof of the asymptotic statements is analytic.
 
+## Allowing nonconstant comparison functions
+
+[The five-sixths extension](box.md) gives a separate result for arbitrary cuts. At infinitely many common triadic radii each cut can be tested by a bounded number of frequencies. On taking the positive part of a real trigonometric polynomial with coefficient mass at most one, a positive fraction of the window remains by weight and one side carries at least $5/6-\epsilon$ of the total weight. The bounds depend on the listing and $\epsilon$, and the weight may vary with the cut. The [checks](box_checks.py) include all pairs of orders on six labels and run as part of the same target.
+
 ## Remaining question
 
 This condition leaves open the case of a listing with large coefficients at those radii. To decide between three and four one must still construct an avoiding listing or prove that none exists. The example explains why uniformly small counts through individual labels alone cannot settle the issue.

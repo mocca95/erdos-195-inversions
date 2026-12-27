@@ -10,6 +10,8 @@ In any hypothetical avoiding listing, at infinitely many radii $N=3^j$ **every**
 
 A listing with uniformly sublinear counts through each label can have Fourier-uniform middle cuts at all large radii. Its ideal two-block order avoids four exactly, but some labels then have infinitely many predecessors. The problem remains open.
 
+[A weighted density obstruction at five sixths](profiles/box.md) extends the method to comparison functions with values in $[\delta,1-\delta]$ for every $1/6<\delta<1/2$. It uses a lemma on six ordered labels. A direct [enumeration](profiles/box_checks.py) tests all 518,400 pairs of orders.
+
 Run `make profiles` with Python 3.10 or later. These notes are in Markdown. The proofs use the rank and parity results below.
 
 ## Two possible ranks from linear phases
