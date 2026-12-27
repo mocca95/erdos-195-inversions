@@ -1,0 +1,4 @@
+144 special leaves, ordered pairs checked 1195133
+Exterior ordered pairs checked 12830
+Disjoint supports 160
+Mixed-sign exclusions 233928

@@ -1,0 +1,2 @@
+3266 axioms checked by enumeration
+71 RUP steps to contradiction

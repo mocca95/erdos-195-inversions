@@ -1,5 +1,13 @@
 # Erdős problem 195
 
+## An order with no possible single insertion
+
+**Tony Montero Canete · 27 December 2026 · Partial result**
+
+[Proof of maximality](blocks/maximal.md) · [The ray construction](blocks/ray.md) · [Tests](blocks/ray_checks.py)
+
+There is a four-free listing of a subset of the integers of density one containing all nonnegatives, with infinitely many negative integers missing. **Every single missing label** creates an ordered four wherever it is inserted, even after deleting all the other negatives. We can make the missing set as sparse in all translated intervals as in the result below. Six positive sites provide infinitely many disjoint witnesses for each missing label, even in each prescribed residue class containing it. We can also construct a four-free permutation of the naturals in which precisely a given finite set of negatives is addable. These results concern particular orders. The full problem remains open.
+
 ## A listing with a thin set of final pairs
 
 **Tony Montero Canete · 27 December 2026 · Partial result**
@@ -10,7 +18,7 @@ For any positive decreasing $e(n)\to0$ with $ne(n)$ nondecreasing and $\sum e(n)
 
 There is no ordered five. The fours stay in disjoint finite sets and their first differing binary digit can be prescribed in the sense of the theorem. Nevertheless, for this listing any deletion meeting all fours must have divergent reciprocal sum on the negative part of every residue class. [No reinsertion of the deleted negatives](blocks/relocation.md) into the resulting four-free order can avoid four. This allows arbitrary new positions for the deleted labels. The same obstruction applies to the explicit density-one orders of [Prizmic, Section 5](https://www.alphaxiv.org/abs/2612.erdos-195-density-one.pdf) with the cutoffs in his proof of Theorem 1. The proof uses [eighteen progressions on 43 labels](blocks/relocation.md#1-a-finite-obstruction). [Two progressions suffice](blocks/single.md) to exclude even a single insertion for all but logarithmically many missing labels in the range $K<|y|\le 2K$ of each positive stage class in that construction. A separate [local rearrangement obstruction](blocks/repair.md) handles changes of the order inside each finite component. The proof adapts work of Prizmic and draws on the setting of Ledesma Márquez. It does not settle whether a different listing can avoid four.
 
-Run `make blocks-tests` with Python 3.10 or later. These notes are in Markdown. The finite checks are separate from the proofs.
+Run `make blocks-tests` with Python 3.10 or later. These notes are in Markdown. The finite checks are separate from the proofs except for the [certificate for three intervals with fixed preferences](blocks/short.md), which has a standalone checker.
 
 ## A Fourier obstruction at every interior cut
 

@@ -371,6 +371,8 @@ listing. It places no requirement on deletions for other listings.
 
 [A single missing label](single.md) can already force a four in Prizmic's explicit orders. Within each positive stage class, all but logarithmically many of the missing labels with magnitude between $K$ and $2K$ have that property. This proof uses only two progressions and does not apply to the shorter initial negative group of the construction on this page.
 
+[Maximality under insertion](maximal.md) modifies the construction so that **every** missing label is blocked by six strictly positive sites. The [ray construction](ray.md) can prescribe exactly a finite set of addable negatives. A separate [computer-assisted result](short.md) drops a group of comparisons in the reinsertion argument when the child preferences are fixed.
+
 ## Finite tests
 
 Run `make blocks-tests` from the repository root with Python 3.10 or

@@ -147,3 +147,7 @@ blocks-tests:
 	diff -u blocks/relocation_checks.txt build/relocation_results.txt
 	$(PYTHON) -B blocks/single_checks.py >build/single_results.txt
 	diff -u blocks/single_checks.txt build/single_results.txt
+	$(PYTHON) -B blocks/ray_checks.py >build/ray_results.txt
+	diff -u blocks/ray_checks.txt build/ray_results.txt
+	$(PYTHON) -B blocks/check_short.py >build/short_results.txt
+	diff -u blocks/short_checks.txt build/short_results.txt
