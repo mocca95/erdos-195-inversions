@@ -381,3 +381,11 @@ partition budget, sample order restrictions, the forced pairs and the
 disjoint families in residue classes. [Expected output](checks.txt).
 The small orders test the order rules separately from the cutoff
 bounds. The asymptotic claims follow from the proof.
+
+## Further results
+
+* [Long intact intervals](windows.md) gives a density-one maximal construction retaining long runs of negatives in every sufficiently large multiplicative window of ratio greater than $5/4$.
+* [Simultaneous finite insertions](finite.md) constructs one listing of the nonnegative integers that accepts any finite set of negatives in a late block.
+* [A tree of forced comparisons](tree.md) shows that the finite extension property need not pass to a listing of all integers, even when the addable sets are comeagre. It gives exact criteria on several infinite sets.
+
+Run `make blocks-tests` in the repository root with Python 3.10+ and assertions enabled.

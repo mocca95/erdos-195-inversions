@@ -1,5 +1,25 @@
 # Erdős problem 195
 
+## One order admits every finite addition but fails for the entire negative ray
+
+**Tony Montero Canete · 27 December 2026 · Partial results**
+
+[Main result](blocks/tree.md) · [Paired construction](blocks/finite.md) · [Finite tests](blocks/tree_checks.py) · [Research log in Spanish](RESEARCH.md)
+
+There is a four-free listing of the nonnegative integers to which **any finite set of negatives** can be added as one block at any sufficiently late cut. Even the orders within those blocks can be chosen consistently. Yet **no** four-free listing of the integers can preserve that order on the nonnegative integers. Two progressions force a comparison at each edge of a tree, producing an infinite descent in the positions. The full problem for arbitrary listings remains open.
+
+For this same order a comeagre family of subsets can be added, while an independent random subset of any fixed positive selection probability almost surely cannot. On the tree vertices the addable sets form a $G_\delta$ that is not $F_\sigma$. A finite-witness criterion gives a continuous choice of a listing there. A separate construction prescribes exactly which negatives are individually addable, with all finite subsets of them jointly addable.
+
+[How long can the intact intervals be?](blocks/windows.md) strengthens the density-one maximal construction below. For every prescribed positive $h(n)=o(n)$ one can keep runs of consecutive negative magnitudes of length $\omega(h(\lfloor u\rfloor))$ inside **every** large $(u,\lambda u]$ for every fixed $\lambda>5/4$. The same listing also keeps the uniform sparsity of the omissions. The endpoint $5/4$ comes from a necessary gap in one residue class for this construction.
+
+## Outward triples and fixed initial segments
+
+[Window theorem and cut lemma](outward/README.md) · [Bounded anchors](outward/anchors.md) · [Finite tests](outward/outward_checks.py)
+
+For every large prescribed length $M$, in any four-free listing of the positive integers, one of three specified dyadic windows at the first time a window is half filled has $\gg M^2$ outward triples of step $\gg M$ in its own coordinates. For a fixed listing, along scales with $o(N^2)$ inward triples on $[1,N]$, the outward triples there are sparse as well. The distinction between fixed rays and changing windows is essential.
+
+Run `make blocks-tests outward-tests` with Python 3.10+ and assertions enabled. The latter target verifies the finite proof used in the cut lemma. All the above arguments are in the linked Markdown notes.
+
 ## An order with no possible single insertion
 
 **Tony Montero Canete · 27 December 2026 · Partial result**

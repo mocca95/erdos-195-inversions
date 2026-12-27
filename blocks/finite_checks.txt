@@ -1,0 +1,3 @@
+176 special orders checked, 147104 mixed comparisons
+50 two-visit projections, 3250 finite insertion cuts
+11220 separated pairs

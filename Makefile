@@ -151,3 +151,15 @@ blocks-tests:
 	diff -u blocks/ray_checks.txt build/ray_results.txt
 	$(PYTHON) -B blocks/check_short.py >build/short_results.txt
 	diff -u blocks/short_checks.txt build/short_results.txt
+	$(PYTHON) -B blocks/finite_checks.py >build/finite_results.txt
+	diff -u blocks/finite_checks.txt build/finite_results.txt
+	$(PYTHON) -B blocks/tree_checks.py >build/tree_results.txt
+	diff -u blocks/tree_checks.txt build/tree_results.txt
+	$(PYTHON) -B blocks/windows_checks.py >build/windows_results.txt
+	diff -u blocks/windows_checks.txt build/windows_results.txt
+
+.PHONY: outward-tests
+outward-tests: walk-cert
+	mkdir -p build
+	$(PYTHON) -B outward/outward_checks.py >build/outward_results.txt
+	diff -u outward/outward_checks.txt build/outward_results.txt

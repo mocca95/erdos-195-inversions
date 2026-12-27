@@ -1,0 +1,13 @@
+Two word orientations, 94 child comparisons, 1504 signed fours
+Five-site counting tests on orders and cuts 161280
+Gap triples separated by an arithmetic progression 3654
+Binary leaf tests at cuts 5438
+First half-filled windows, stopping times checked 504
+Dyadic anchor maps verified through modulus 256
+Two halves, N and outward count 8 4
+Two halves, N and outward count 24 39
+Two halves, N and outward count 64 256
+Two halves, N and outward count 128 1024
+Two halves, N and outward count 256 4096
+Two halves, N and outward count 512 16384
+Two halves, N and outward count 768 36991

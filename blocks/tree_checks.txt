@@ -1,0 +1,4 @@
+Choices of local comparison order 32
+Interleavings, four-free interleavings 56 18
+Vertices, request edges in finite projection 153 152
+Abstract systems of witness obligations 4096
