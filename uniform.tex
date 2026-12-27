@@ -1,0 +1,600 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183950}
+\definecolor{sea}{HTML}{006762}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A uniform obstruction to two dilations},pdfauthor={Tony Montero Canete}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 195 \quad $\cdot$ \quad A uniform obstruction to two dilations}
+\fancyhead[R]{\small\color{ink}Tony Montero Canete}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ap}{\mathcal A}
+\newcommand{\inv}{\mathcal I}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\usepackage{booktabs}\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea} ERD\H OS PROBLEM 195 \quad / \quad PARTIAL RESULT \hfill 27 December 2026}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} A uniform obstruction to two dilations\par}
+\medskip
+\noindent Tony Montero Canete
+\par\bigskip
+\noindent\textbf{Abstract.}
+There is an absolute integer $C$ such that for every positive integer $A$, an order on $[A,CA)$ placing both $2x$ and $2x+1$ before $x$ whenever present contains a monotone four-term arithmetic progression. The assertion tolerates a linear number of missed comparisons and gives a quadratic number of progressions. A contradiction confined to a fixed number of labels cannot work for arbitrarily large $A$. We use a comparison at ratio $3/2$, a transport rule with mean logarithmic displacement $\log(8/9)$, and Fourier estimates on two scales. This excludes a configuration in a possible counterexample to Erd\H os problem 195. We do not know how to force that configuration in an arbitrary listing.
+
+\section{The theorem and its application}
+
+Write $x\prec y$ if $x$ occurs earlier than $y$. Intervals of labels contain integers. A \emph{four} is a pair $(a,d)$ with $d\ne0$ and $a\prec a+d\prec a+2d\prec a+3d$. A child of $u$ means either $2u$ or $2u+1$.
+
+\begin{thm}\label{main}
+There are absolute constants $C=2^D$ with $D$ a positive integer and $c>0$ such that, for every integer $A\ge1$, every order on $[A,CA)$ has at least $cA^2$ fours or at least $cA$ pairs $(u,i)$ with $i\in\{0,1\}$, $u,2u+i$ in the interval and $u\prec 2u+i$.
+\end{thm}
+
+In particular any order without fours, even on a single ray, has linearly many such pairs on every interval of this form. One child alone is insufficient. Comparing labels by the first differing bit starting at the least significant, zero first, puts $2u$ before $u$ and avoids all triples. At the first nonzero bit of a step the outer terms of a triple agree and its middle term differs. Comparing the bits of $u+1$ instead handles the single rule $2u+1\prec u$.
+
+The full question \cite{problem} asks for the maximum length forced in every one-sided listing of $\mathbb Z$. Three is forced, since after the first label $a$ the absence of a triple would give the infinite descent $a+2^{j+1}\prec a+2^j$. Five can be avoided \cite{aden}. Our application uses two consecutive anchors as in \cite{walk}. For $w\in[A,CA/2)$ and $i\in\{0,1\}$ consider the requirements
+\[
+           w+2i \prec i\prec -w .
+\]
+If both hold for the pair $(w,i)$, the comparison $-w\prec -(2w+i)$ gives a four. These fours for distinct pairs are distinct by the two middle labels. Applying Theorem~\ref{main} on the negative side in coordinates $w\mapsto -w$ shows that in a listing without fours at least $cA$ of the pairs fail their requirements. This also applies in coordinates $x\mapsto b+hx$ for any integers $b,h$ with $h\ne0$. In particular the spatial scale $A$ can be arbitrarily large compared with the distance between the anchors in these coordinates.
+
+Related work includes the alternating blocks of Ledesma M\'arquez \cite{led}, opposing demands of Lopez \cite{lopez}, and the exact threshold at $A=2$ in \cite{walk}. The last paper proves a triple count with a layer constraint. The present result uses both child comparisons on almost the whole interval and gives fours. No effective value for $C$ is sought.
+
+\subsection*{Proof plan}
+Suppose Theorem~\ref{main} fails. For $D\to\infty$ choose counterexamples with $o(A)$ missed comparisons and $o(A^2)$ fours. At scale $N=2^{\lfloor D/2\rfloor}A$ all fixed compact subintervals of $(0,\infty)$ in coordinates divided by $N$ are eventually available. We have $o(N)$ missed comparisons and $o(N^2)$ fours, and the same bounds hold at every fixed multiple of this scale.
+
+In Section~\ref{bridge} we prove for each temporal initial segment, of indicator $f$, the additional inequality $f(\lceil 3z/2\rceil)\le f(z)$ up to negligible exceptions. A graph of forced comparisons would otherwise have nearly equal incoming and outgoing weights. Section~\ref{path} explains why this gives many fours. Section~\ref{multi} supplies the analytic estimate for building the graph. In Section~\ref{transport} the three inequalities become equalities. Section~\ref{dilation} then forces many fours by uniformity of order three. Section~\ref{end} concludes the proof.
+
+We use the usual counting consequence of Szemer\'edi's theorem \cite{sz}. At fixed positive density a subset of an interval of length $n$ contains $\gg n^2$ progressions of any fixed length, for $n$ large, with constants allowed to depend on the density and length. Indeed take a fixed length $m$ sufficient in the density theorem at half the given density. For each positive step up to a sufficiently small fixed multiple of $n/m$, average the density over length-$m$ progressions with this step. Every point away from the boundary has all $m$ positions available. A fixed positive fraction of starts succeed, and each resulting subprogression has at most $m^2$ preimages by its starting index and index step. We also use the Balog--Szemer\'edi--Gowers theorem and the Pl\"unnecke--Ruzsa inequalities \cite{zhao}. We write $e(t)=\exp(2\pi i t)$ in Fourier formulas.
+
+
+\section{A nearly balanced graph forces an ordered four}\label{path}
+
+A total order $\prec$ on an integer interval of $N$ labels is arbitrary. Let $s\ge1$ be real. Put weights $0\le a_{xy}\le1$ on ordered pairs of labels, supported on
+\[
+ s\le y-x\le2s,\qquad y\prec x .
+\]
+Write $d_x=\sum_y a_{xy}$, $b_y=\sum_x a_{xy}$ and $M=\sum_x d_x$.
+
+\textbf{Lemma.} For every fixed $c>0$ there is $\varepsilon(c)>0$ with the following property. If
+\[
+ M\ge c Ns,\qquad \sum_x |d_x-b_x|\le\varepsilon(c)M,
+\]
+the order contains $\gg_c s^2$ fours of negative step of magnitude at least $3s$.
+
+\textbf{Proof.} We can assume $c\le1$ by reducing it. Put $\alpha=c/100$ and $\beta=\alpha^2/100$. Choose an integer $L\ge12$ sufficiently large in terms of $\beta$ for the final counting step. In particular every subset of an integer interval of length at least $\lfloor L/2\rfloor$ with density at least $\beta/20$ contains a nonconstant four-term arithmetic progression, by Szemerédi's theorem. Set $\varepsilon=1/(100L)$.
+
+Start a Markov chain $X_0,\ldots,X_L$ with distribution $\pi(x)=d_x/M$. At a state $x$ with $d_x>0$ take transition probabilities $P(x,y)=a_{xy}/d_x$. At a state with $d_x=0$ stay put. Since $(\pi P)(x)=b_x/M$, we have
+\[
+ \|\pi P^j-\pi\|_1\le j\varepsilon
+\]
+by telescoping and contraction of the $\ell^1$ norm. For every $j\le L$ the probability of $d_{X_j}<\alpha s$ is at most $\alpha/c+L\varepsilon\le1/50$.
+
+To keep actual paths strictly increasing in label, distinguish an absorbing step. The probability of ever reaching a zero-outdegree state by time $L$ is at most $L\varepsilon$, since the set of such states is absorbing and has initial mass zero.
+
+For two states $x,z$ put
+\[
+ B(x,z)=\{y:a_{xy}a_{yz}>0\}.
+\]
+Fix $1\le j<L$. Conditional on $X_{j-1}=x$ with $d_x\ge\alpha s$, the probability of $X_j=y$ and $X_{j+1}=z$ is at most $(\alpha s)^{-2}$ if $d_y\ge\alpha s$. Such a pair with positive probability satisfies $2s\le z-x\le4s$, so there are at most $3s$ possible $z$. Therefore
+\[
+ \Pr\bigl(|B(X_{j-1},X_{j+1})|<\beta s\bigr)
+ \le 2/50+3s\cdot\beta s/(\alpha s)^2
+ = 7/100.
+\]
+By the expectation bound and Markov's inequality, with positive probability the path avoids all absorbing states and at least half the indices $1\le j<L$ have $|B(X_{j-1},X_{j+1})|\ge\beta s$. Fix such a path.
+
+Among these good indices take a largest class modulo three, of size at least $(L-1)/6$. Write $B_j=B(X_{j-1},X_{j+1})$. For every $y\in B_j$ we have
+\[
+ X_{j-1}<y<X_{j+1},\qquad X_{j+1}\prec y\prec X_{j-1}.
+\]
+Consequently these families are disjoint, strictly increasing in label as $j$ increases and strictly decreasing in occurrence order. Each family has diameter at most $s$, since $X_{j-1}+s\le y\le X_{j-1}+2s$. Their union lies in the integer interval
+\[
+ [X_0,X_0+\lfloor2Ls\rfloor]
+\]
+and has density at least $\beta (L-1)s/(6(2Ls+1))\ge\beta/20$ there. It does not matter if the upper endpoint of the comparison interval is beyond the original label set.
+
+By the counting version of Szemerédi's theorem the union contains $\gg_\beta (Ls)^2$ increasing arithmetic progressions of four terms for $L$ sufficiently large. At most $(2Ls+1)3s$ of them have step below $3s$. Taking $L$ sufficiently large in terms of $\beta$ leaves $\gg_\beta (Ls)^2$ progressions. They meet four different families since each family has diameter at most $s$. Read backwards they give the required fours.\hfill$\square$
+
+\section{Four forms across dyadic scales}\label{multi}
+
+Write $e(t)=\exp(2\pi it)$. Let $A,F,G,H$ be measurable complex functions of modulus at most one with $A$ supported on $[-4,4]$ and $F,G,H$ supported on $[-M,M]$, for a fixed positive integer $M$. Suppose $\int A=0$. Define
+\[
+ I_t=\int_{\mathbb R^2} A(h)F(x)G(x+th)H(3x-th)\,dx\,dh.
+\]
+\textbf{Claim.} Uniformly in these functions and in the integer starting index $j_0\ge0$,
+\[
+  K^{-1}\sum_{j=j_0+1}^{j_0+K}|I_{2^{-j}}|\to0\quad(K\to\infty).
+\]
+All constants below can depend on $M$. Replacing $H(3x-th)$ by $H_1(x-th/3)$ is the same assertion by rescaling $H$. There is no continuity requirement.
+
+\subsection*{Part I. Anchors with small linear Fourier coefficients}
+
+We first show that for every $\epsilon>0$ the displayed average is at most $\epsilon$ if $K$ is sufficiently large and $\|\widehat A\|_{\infty}$ is sufficiently small, with thresholds depending only on $\epsilon,M$. The transform here is on the line. In this part we do not need mean zero.
+
+Assume the contrary on a sequence where $K\to\infty$ and $\|\widehat A\|_\infty\to0$. There is a fixed $c>0$ such that a proportion $\ge c$ of the scales are good, meaning $|I_t|\ge c$. Fix a large integer $B$ to be chosen solely in terms of $c,M$. For large $K$, some $B$ consecutive scales contain at least $cB/2$ good ones by partitioning into disjoint blocks. Write $r$ for the smallest scale of this block. In particular $1\le t/r\le 2^B$ on it. The notation $\gg 1$ below is independent of $B$ unless marked by a subscript.
+
+\subsubsection*{Step 1. Common spectrum of the anchors}
+
+Write $\Delta_b A(h)=A(h+b)\overline{A(h)}$ and $D_A(b,\xi)=\widehat{\Delta_b A}(\xi)$. Use a fixed integer period $P>100(M+10)$ for $G,H$, extending by periodicity from the support interval in the centred fundamental interval. Cauchy--Schwarz removing $F$, and then expanding in $h,h+b$, gives
+\[
+  1\ll\left|\int_{-8}^8\int \Delta_b A(h)
+  \int_{\mathbb R/P\mathbb Z}\Delta_{tb}G(x+th)\Delta_{-tb} H(3x-th)\,dx\,dh\,db\right| .
+\]
+Indeed when $F(x)\ne0$ the periodic extensions agree with the original functions at all the needed arguments. The right integral arose from an integral of a squared absolute value. With Fourier coefficients normalized by the period, integrating in $x$ pairs the frequency $-3m$ of the first factor with $m$ of the second, so
+\[
+ 1\ll\int_{-8}^8\sum_{m\in\mathbb Z}
+ |\widehat{\Delta_{tb}G}(-3m)|\,|\widehat{\Delta_{-tb}H}(m)|\,|D_A(b,4tm/P)|\,db.\tag{2}
+\]
+Cauchy--Schwarz over $m$ bounds the sum of products of the first two factors by one. Thus for $b$ in a set of measure $\gg1$, the sum of $|\widehat{\Delta_{tb}G}(-3m)|^2$ over $m$ satisfying $|D_A(b,4tm/P)|\ge c_1$ is $\gg1$ for some $c_1>0$.
+
+Round $4tm/P$ to the nearest $\ell/Q$ for a fixed large integer $Q$ so $|D_A(b,\ell/Q)|\ge c_1/2$. This uses the fixed support and Lipschitz bound in frequency. There are $O(1)$ such $\ell$ for each $b$ by Parseval at period $Q$. For many $b$ one such $\ell$ therefore captures $\gg1$ squared mass of the Fourier coefficients of $\Delta_{tb}G$ in the band
+\[
+  |k/P-\lambda\ell/t|\le 1/t,\qquad \lambda=-3/(4Q).\tag{3}
+\]
+Here and below $k$ denotes an integer frequency index on the period $P$.
+
+Take a mesh $1/N$ as fine as needed separately for the functions in each instance with $N\to\infty$. We can require all translates by at most $10/N$ of $A$ on the line and $G$ on its circle to differ from themselves by $o(1)$ in $L^2$, by continuity of translation. Thus we can round $b$ down to $j/N$ at negligible cost in $D_A$ and in the Fourier mass of any band of $\Delta_{tb}G$. Take
+\[
+ \mathcal S=\{(j,\ell): |j|\le 8N+1,\ |D_A(j/N,\ell/Q)|\ge c_1/3\}.
+\]
+Each horizontal coordinate has $O(1)$ choices for the vertical one. For each good $t$ we have $\gg N$ distinct $j$ with a witness $(j,\ell)\in\mathcal S$ to (3) at $b=j/N$ with mass $\gg1$.
+
+\subsubsection*{Step 2. Small doubling}
+
+For any fixed small $\rho>0$, all but at most $\rho N$ points of $\mathcal S$ are covered by $O_\rho(1)$ subsets $\Gamma$ that are graphs over their horizontal coordinates and satisfy $|\Gamma|\gg_\rho N$, $|u\Gamma-v\Gamma|\ll_{u,v,\rho}N$ for all fixed positive integers $u,v$, where this notation means iterated sumsets.
+
+Indeed, as long as $\rho N$ points remain, select $\gg_\rho N$ distinct horizontal coordinates $j$ with one available value $\ell_j$ each. Multiply $D_A(j/N,\ell_j/Q)$ by unit phases to make them positive and sum. Removing $\overline{A(h)}$ by Cauchy--Schwarz, expanding and translating $h$ in each pair gives
+\[
+ \sum_{j,j'} |D_A((j-j')/N,(\ell_j-\ell_{j'})/Q)|\gg_\rho N^2 .
+\]
+By Parseval $\gg_\rho N^2$ differences counted with multiplicity lie in a set of size $O_\rho(N)$. This gives additive energy $\gg_\rho N^3$ by Cauchy--Schwarz. Apply Balog--Szemerédi--Gowers and Plünnecke--Ruzsa, and remove the resulting graph before repeating. See \cite{zhao}.
+
+Take $\rho$ small enough to leave $\gg N$ witnesses per good scale after removing the uncovered part. Some one graph $\Gamma$ serves $\gg B$ of the good scales, each with $\gg N$ witnesses $(j,\ell_j)\in\Gamma$ to (3). All implicit constants hereafter may depend on this fixed $\rho$, which is independent of $B$.
+
+\subsubsection*{Step 3. Transporting spectral mass to the common scale}
+
+Fix one of these scales $t$. For each of its witnesses put $a_j=tj/N$ and choose $k_j$ to be the nearest integer to $P\lambda\ell_j/t$. There exist functions $p_j$ of uniformly bounded modulus on the circle, of Fourier support $|k/P|\le C/t$, such that the following integral is positive real and $\gg1$.
+\[
+ \int G(x+a_j)\overline{G(x)}e(-k_jx/P)p_j(x)\,dx .
+\]
+For example convolve the demodulated derivative with a Fejér kernel of order $\lceil 10P/t\rceil$ and take the complex conjugate. Its Fourier weights are nonnegative, bounded below on the demodulated band, and the kernel has integral one.
+
+Partition the witnesses according to $j/N$ in intervals of length $r/t$. There are $O(t/r)$ intervals. Apply Cauchy--Schwarz in the interval index and $x$, removing $\overline{G(x)}$. We obtain
+\[
+ \sum_{I}\int\left|\sum_{j/N\in I}G(x+a_j)e(-k_jx/P)p_j(x)\right|^2dx\gg N^2 r/t .
+\]
+There are $O(N^2r/t)$ ordered pairs in the same interval since we take $N\gg2^B$. Thus $\gg N^2r/t$ pairs have cross integral of modulus $\gg1$. Translating by $a_{j'}$ and using Parseval and the Fourier support of $p_j\overline{p_{j'}}$, each such pair gives squared mass $\gg1$ for
+\[
+ \Delta_{tm/N}G\quad\text{in}\quad |k/P-\lambda l/t|\le C'/t,
+ \qquad m=j-j',\quad l=\ell_j-\ell_{j'} .\tag{4}
+\]
+The possible $m$ have $|m|\le Nr/t$, with at most $O(N)$ pairs per $m$. Consequently for $\gg Nr/t$ distinct $m$ there are $\gg N$ pairs giving (4). For each such $m$, only $O(1)$ different integer $l$ are possible. Indeed each Fourier index belongs to $O(1)$ of these bands and the total squared mass is bounded. Fix an $l$ occurring $\gg N$ times for each selected $m$.
+
+For each selected $m$ take the interval $[tm/(rN),t(m+1)/(rN))$ of values $z$. Their union $Z_t\subset[-2,2]$ has measure $\gg1$. For all $z$ in the corresponding interval, (4) still holds with derivative $\Delta_{rz}G$ and a slightly reduced lower bound by the choice of mesh. In particular the band can be enlarged to width $C'/r$ on either side while keeping mass $\gg1$.
+
+\subsubsection*{Step 4. Incompatible rational scalings}
+
+For each $z$, among all the bands of width $2C'/r$ just obtained for scales $t$ with $z\in Z_t$, any disjoint subfamily has $O(1)$ members by Parseval. Thus the number of ordered distinct intersecting pairs is at least $c_2 d(z)^2-d(z)$, where $d(z)$ counts the scales with $z\in Z_t$. Indeed, greedily group equal-width intervals by the least right endpoint of the remaining family. Intervals in a group all contain the chosen endpoint. The intervals defining the groups are disjoint. Since $\int d\gg B$, for sufficiently large fixed $B$ two distinct scales $t,s$ have intersecting bands on a set of $z$ of measure $\gg1$.
+
+Set $t/s=a/b\ne1$, in positive integers bounded in terms of $B$. Each of these $z$ gives $p=(m,l),q=(m',l')\in\Gamma-\Gamma$ as in (4), with
+\[
+ m'=(a/b)m+O_B(1),\qquad l'=(b/a)l+O_B(1).
+\]
+The first statement uses the common $z$ and the second uses $|\lambda l/t-\lambda l'/s|\le 2C'/r$. Thus $bq-ap$ lies in $(a+b)\Gamma-(a+b)\Gamma$, with bounded first coordinate and second coordinate $(b^2/a-a)l+O_B(1)$. Each vertical fibre has size $O_B(1)$ by translating it by $\Gamma$ to obtain $|\Gamma|$ disjoint copies in a sumset of size $O_B(N)$. Only $O_B(1)$ integer values $l$ can occur for the indicated $z$.
+
+These $z$ still use $\gg_B N$ distinct $m$, each with $\gg N$ underlying pairs of witnesses. Thus $\gg_B N^2$ pairs in $\Gamma$ have their frequency differences in a set of bounded size. Some fixed frequency index $\ell$, allowed to depend on the functions, occurs $\gg_B N$ times in $\Gamma$. The mesh condition and the definition of $\mathcal S$ imply
+\[
+ \int |D_A(h,\ell/Q)|^2\,dh\gg_B 1 .
+\]
+Plancherel in $h$ bounds this integral by $\|\widehat A\|_\infty^2\|A\|_2^2=o(1)$, a contradiction. This proves Part I.
+
+\subsection*{Part II. A single exponential anchor of nonzero frequency}
+
+Suppose $A(h)=1_{[-4,4]}(h)e(kh/8)$ with $k$ a nonzero integer, possibly varying. We give a uniform bound tending to zero. This argument uses only elementary Fourier estimates.
+
+\subsubsection*{Local approximation and energy}
+
+For an interval $I$ and $U=F,G,H$ define
+\[
+ E_L(U,I)=\inf_{\phi}\ |I|^{-1}\int_I |U-\phi|^2.
+\]
+The infimum is over finite sums $\phi(x)=\sum_j a_j e(\xi_j x)$ with real frequencies, $\sum_j|a_j|\le L$ and $\|\phi\|_{L^\infty(\mathbb R)}\le2$. Thus $0\le E_L\le1$. The sum $E_L(t)=\sum_{U,I}|I| E_L(U,I)$ over a partition into dyadic intervals of length $t$ of a fixed integer box $[-R,R]$, $R=10M+20$, does not increase when $L$ increases or $t$ decreases. The assertion about refinement follows by restricting each approximant to the children.
+
+For any $\eta>0$ there is $L'=L'(L,\eta)>L$ with the following property. If some admissible $\phi$ for $L$ satisfies
+\[
+ |I|^{-1}\sup_\xi\left|\int_I (U-\phi)(x)e(-\xi x)dx\right|>\eta,
+\]
+then
+\[
+ E_{L'}(U,I)\le |I|^{-1}\int_I |U-\phi|^2-\eta^2/2.\tag{5}
+\]
+Indeed, adding the corresponding normalized Fourier coefficient times $e(\xi x)$ decreases mean squared error by more than $\eta^2$. The new function has modulus at most 5 and coefficient mass at most $L+3$. Projecting its values onto the closed unit disc cannot increase the error to $U$. On the disc of radius 5 approximate this projection uniformly by a polynomial in $z,\overline z$ to tolerance $\min(1/2,\eta^2/20)$ by Stone--Weierstrass. The result has modulus at most two and coefficient mass bounded in terms of $L,\eta$ alone, proving (5).
+
+Fix $\eta,\theta>0$ small. Suppose there are arbitrarily long blocks of scales with $|I_t|\ge c$ on a proportion at least $c>0$ of the block. Iterating $L\mapsto L'(L,\eta)$ a bounded number of times starting at one, we can fix $L$ in a finite list such that the average of $E_L(t)-E_{L'}(t)$ over the block is below $c\theta/100$. This uses the telescoping sum bounded by $6R$. In particular most good scales have gap at most $\theta$. Partition the block into consecutive subblocks of a large fixed length $B_1$ to be chosen after $L$. Discard the incomplete final subblock. At most $6R/\theta$ subblocks have $E_{L'}(T)-E_{L'}(r)>\theta$ for their largest scale $T$ and smallest scale $r$. Hence, for a sufficiently long original block, some remaining subblock has $\gg_c B_1$ good scales of gap at most $\theta$. By dropping all scales before the first such scale in that subblock, relabel $T$ so
+\[
+ E_L(T)-E_{L'}(r)\le2\theta .
+\]
+Choose approximants $\phi_U$ in each parent interval of length $T$ with total squared error at most $E_L(T)+\theta$, and set them to zero outside the box. At every scale $r\le t\le T$ the residuals $U-\phi_U$ then have the normalized local Fourier supremum in (5) at most $\eta$ except on intervals of total length at most $6\theta/\eta^2$. This uses (5) and $E_{L'}(t)\ge E_{L'}(r)$, noting that the excess over the infimum is nonnegative on every interval.
+
+\subsubsection*{Replacing the three functions}
+
+At each such scale replacing $F,G,H$ by these piecewise approximants changes $I_t$ by an arbitrarily small amount depending only on $M,\eta,\theta$, by first choosing $\eta$ sufficiently small and then $\theta$. Here are details, including uniformity in $k$.
+
+Telescope the three replacements, using one residual at a time. Set $y=x+th$ and $z=4x-y=3x-th$. Split $x,y,z$ into intervals of length $t$ in the dyadic grid. The integrand vanishes outside $O_M(1/t)$ triples of intervals because $|y-x|\le4t$ and each single interval participates in $O(1)$ triples for each of the three positions. Allow intervals outside the box, on which the functions vanish. Each triple contributes at most $O(t)$ since $dx\,dh=dx\,dy/t$. The exceptional intervals for the residual cost $O(\theta/\eta^2)$.
+
+On one remaining triple write $x=t(i+u)$, $y=t(j+v)$ with $0\le u,v<1$, so $h=j-i+v-u$. The exponential $e(kh/8)$ separates into factors in $u$ and $v$. Approximate $1_{|j-i+v-u|\le4}$ on the unit square in $L^1$ to tolerance $\tau$ by a trigonometric polynomial, independently of $k$ and $t$. Only boundedly many $j-i$ arise. This costs $O(t\tau)$ since all factors are bounded. For each resulting term the remaining integral after removing the factor $t$ is of the form
+\[
+ \int f(u)g(v)q(4u-v+d)\,du\,dv
+\]
+where $d$ is an integer, the three functions are supported on the unit interval with bounded $L^2$ norms and one has real-line Fourier supremum at most $\eta$. This is precisely the assumed normalized bound on the residual interval, unchanged by modulation. Fourier inversion and Cauchy--Schwarz bound the integral by $O(\eta)$ using the product of Fourier transforms at $-4\xi,\xi,\xi$ up to phases. The formula also follows by $L^2$ approximation. Thus the total error is $O_M(\theta/\eta^2+\tau+C_\tau\eta)$. Choose $\tau$, then $\eta$, then $\theta$ to make it less than $c/4$, before choosing $L$ or $B_1$.
+
+\subsubsection*{Summing the main terms}
+
+Up to a further error $O_M(t/T)$, one may evaluate $\phi_G(x+th)$ and $\phi_H(3x-th)$ by the parent formulas containing $x$ and $3x$, respectively. Indeed only $x$ within distance $4t$ of a parent boundary, or with $3x$ within that distance, can change the formula. The approximants are bounded by two even outside their defining interval. Split $x$ at the parent boundaries for $x,3x$. Each resulting interval $J$ has a fixed triple of formulas. A term with frequencies $\alpha,\beta,\gamma$ contributes, apart from its three coefficients,
+\[
+ \int_J e((\alpha+\beta+3\gamma)x)\,dx \cdot \widehat A(t(\gamma-\beta)).
+\]
+Uniformly in $\omega$ and $k$,
+\[
+ \sum_{t\ \mathrm{dyadic}} |\widehat A(t\omega)|^2\ll1 .
+\]
+For $|t\omega|<1$ this follows by mean zero and the fixed support. For larger arguments the frequencies are separated by at least one, and one may use the explicit bound $|\widehat A(\xi)|\ll(1+|\xi-k/8|)^{-1}$. Cauchy--Schwarz and the bounded coefficient masses therefore bound the sum over the subblock of the absolute main terms by $O_M(L^3\sqrt{B_1})$. The sum of the boundary errors is $O_M(1)$. This contradicts the $\gg_c B_1$ good scales for sufficiently large $B_1$, proving Part II.
+
+\subsection*{Part III. Decomposition of the anchor function}
+
+Identify $[-4,4)$ with the circle of length 8. For any $\epsilon>0$ we can write $A=A_0+A_1$ on this interval, extending both by zero outside, with
+\begin{itemize}
+\item $|A_1|\le1$, $|A_0|\le2$ and both means zero,
+\item $A_1$ a sum of at most $C_\epsilon$ nonconstant circle exponentials with coefficients of modulus at most one,
+\item $\sup_{\xi\in\mathbb R}|\widehat A_0(\xi)|\le\epsilon$ on the line.
+\end{itemize}
+
+For completeness first fix a tolerance $\delta$ on normalized circle coefficients. At most $4/\delta^2$ coefficients of $A$ have modulus at least $\delta/2$, by Parseval. Let $S$ be their index set. Convolve $A$ on the circle with a nonnegative trigonometric polynomial $K$ of mean one whose Fourier coefficients at every $k\in S$ are within $\delta/2$ of one. Its number of terms may be bounded in terms of $\delta$ alone. One construction uses
+\[
+ K(x)=c\prod_{k\in S}\left(\frac{1+\cos(2\pi k x/8)}2\right)^L
+\]
+with $c$ normalizing the mean. Where some $|1-e(kx/8)|>\delta/4$, the unnormalized product decays exponentially in $L$. Its mean is at least $(2L+1)^{-|S|}$ because each factor has nonnegative Fourier coefficients summing to one and has maximal coefficient at zero (its value is the average of a nonnegative function). Thus a sufficiently large $L$ depending only on $\delta$ works. Take $A_1=A*K$. This gives the first two claims and bounds the circle coefficients of $A_0$ by $\delta$.
+
+To pass to line frequencies, write $\xi=m/8+u$ with $|u|\le1/16$. The functions $e(-ux)$ on $[-4,4)$ form a compact family in $L^1$ and can be approximated there to any given tolerance by a finite list of trigonometric polynomials on the circle. Using $|A_0|\le2$ and then taking $\delta$ sufficiently small proves the third claim.
+
+Apply Part I to $A_0/2$, choosing $\epsilon$ sufficiently small, and then Part II to the finitely many terms of $A_1$. This proves the claim uniformly. The decomposition and both arguments concern only continuous integrations. Passing between these and ordered integer labels requires a separate control of rounding.
+
+\subsection*{A freely varying label function}
+
+Either $F$ or $G$ can be chosen independently at each scale. In Part I if $F$ varies, the first Cauchy--Schwarz removes it. In Part II approximate only $G,H$. The remaining bounded $F_t$ is still allowed in the local Fourier bound, since the small Fourier coefficient comes from a residual of $G$ or $H$. In the final sum the integral over a parent piece acquires $F_t(x)$, and its modulus remains at most the length of the piece.
+
+For varying $G$ change variables to $y=x+th$. The fixed factors become $F(y-th)$ and $H(3y-4th)$. In Part I the derivative shifts become $-tb$ and $-4tb$, respectively. The Fourier pair is still $-3m,m$, but the frequency in the anchor derivative is $tm/P$, since $3-4=-1$. Thus (3) has $\lambda=-3/Q$ and the derivative is $\Delta_{-tb}F$. Inside each group in Step 3 take $a_j=-tj/N$ and use $\Delta_{-rz}F$ at the common scale. No other change occurs in the intersection calculation. In Part II localize the original $x,x+th,3x-th$ exactly as before. In the main-term sum use $y$, taking parent formulas at $y,3y$ for $F,H$ with frequency factor $\widehat A(t(\alpha+4\gamma))$, and integrate the remaining modulation against $G_t(y)$. The boundary estimate is unchanged up to an absolute constant.
+
+
+
+\section{Forcing a comparison at ratio three halves}\label{bridge}
+
+We use Section~\ref{multi}, including the versions with free first or second factor, and Section~\ref{path}. All limits refer to a proposed sequence of counterexamples. A four means four distinct integers forming an arithmetic progression in occurrence order, with either sign of the common difference.
+
+\textbf{Statement.} Suppose $N\to\infty$ and a total order is defined on a range containing all fixed compact subintervals of $(0,\infty)$ in coordinates divided by $N$, eventually. Assume there are $o(N^2)$ fours and $o(N)$ failed child comparisons in total. Write $Tz=\lceil 3z/2\rceil$. For the indicator $f$ of \textbf{any} initial segment of the order, on each such compact interval
+\[
+                  f(Tz)\le f(z)
+\]
+apart from $o(N)$ integers. For the application of Section~2 write $c>0$ for a fixed mass bound.
+
+In the graph lemma take the vertex interval $[N,2N)$ and $s=R/2$, where $2^{-J}N\le R\le N$ with $J$ bounded independently of $N$. A graph with total mass at least $cNR$ and degree discrepancy at most a sufficiently small fixed multiple of $NR$ depending only on $c$ would give $\gg_{c,J}N^2$ fours.
+
+\subsection*{Reduction to late labels}
+
+If the assertion fails, take a fixed $e\in\{0,1\}$ and a fixed dyadic interval $[N',2N')$ with $N'=2^b N$ rounded down, where $b$ is a fixed integer, containing $\gg N$ values $u$ with
+\[
+          3u+2e\prec 2u+e \prec u.
+\]
+This follows by writing $z=2u+e$ in the set of failures, discarding the $o(N)$ failed child comparisons and partitioning, since $Tz=3u+2e$. We may take $N'$ to be a power of two by first changing $N$ by a factor in $[1/2,1]$ to a power of two, harmless for the assumptions. Relabel $N'$ as $N$. All the labels $3u+2e$ are in the initial segment, all the $2u+e$ outside it.
+
+Take the first half of these $u$ in occurrence order as $Q\subset[N,2N)$, writing $Q$ also for its indicator. Say $|Q|\ge\delta N$ for fixed $\delta>0$. Call a label late if strictly after all members of $Q$. At least $\delta N$ labels of $[N,2N)$ are late. The proportion $p_j$ of late labels in $[2^{-j}N,2^{1-j}N)$ is nondecreasing up to $o(1)$ errors for $j\ge0$ over any fixed finite range. This holds because apart from $o(N)$ errors every late child has a late parent. Hence $p_j\ge\delta/2$ for large $N$.
+
+Fix an integer $K$ and a small $\beta>0$. Among $j=1,\ldots,J$ there is a consecutive block $j=a,\ldots,a+K-1$ with $p_{a+K-1+P}-p_a\le\beta$, where $P$ is a fixed large integer and $J$ need only depend on $K,P,\beta$. Indeed one can try disjoint blocks of length $K+P$. Put $B=N/2^{a+K-1+P}$, and write $X\subset[B,2B)$ for the late labels in that interval. For $t=2^{-j}$ in the block put $R=tN$, so $R/B\ge2^P$. The real function
+\[
+ A_*(h)=1_X(\lfloor 2Bh\rfloor),\qquad
+ A(h)= A_*(h)-(p_{a+K-1+P}/4)\,1_{[-1,1]}(h)
+\]
+gives $A$ supported on $[-1,1]$ with $|A|\le1$ and zero integral (the integral of $A_*$ is $p_{a+K-1+P}/2$). For all but $O(\beta R+B)$ integers $d$,
+\[
+        A_*(3d/R)=1\quad\Longrightarrow\quad
+        d>0,\quad 6d-e \text{ late}.
+\]
+Indeed $6d$ is in the descendants of $X$ on this level. At most $\beta R+o(N)$ descendants are missing from the late set there, since all but $o(N)$ late labels have late ancestors along any fixed number of generations. Here and below $J$ is fixed, so $o(N)$ is absorbed in $O(\beta R)$. The correction by $e$ can additionally cost at most one label per ancestor.
+
+For $u,v=u+3d,w=u-d$ in $Q$ and $6d-e$ late, with $d>0$, we have
+\[
+         3w+2e\prec 2u+e,\qquad v\prec 6d-e .
+\]
+These are the outer comparisons in the arithmetic progression
+\[
+            3w+2e,\quad 2u+e,\quad v,\quad 6d-e .
+\]
+For the steps selected by $A_*$ they are distinct since $3d<R\le N/2$ and $u\ge N$. Thus $v\prec 2u+e\prec u$ except for $o(N^2)$ pairs. Each exception gives a four and its middle two labels recover $u,d$ for fixed $e$.
+
+\subsection*{The discrete multiscale estimate}
+
+For arbitrary bounded-by-one fixed factors $F,G,H$ on integers supported in $[0,4N]$, allowing either $F$ or $G$ to vary freely with $t$, one has
+\[
+ \frac1K\sum_t\left|
+ \frac1{NR}\sum_{u,d\in\mathbb Z} A(3d/R) F(u)G(u+3d)H(u-d)
+ \right|\le o_{K\to\infty}(1)+O(2^{-P}+1/\min_t R).                 \tag{2}
+\]
+This follows by lifting each label to an interval of radius $\epsilon/N$ about its normalized position, with fixed $\epsilon=1/20$, on which the corresponding factor is constant, and setting the function zero elsewhere. Use the continuous integral with arguments $x,x+th,3x-th$ with the last lifted function evaluated at $(3x-th)/3$. If the three lifted factors are at labels $u,v,w$, then $4u-v-3w=0$ since its magnitude is at most $8\epsilon<1$. Hence $v=u+3d,w=u-d$. For each pair the allowed cell has area $c_\epsilon/(NR)$ with $c_\epsilon>0$ absolute, by using coordinates $Nx-u$ and $Rh-3d$. In fact it is the region $|z|,|z+y|,|z-y/3|\le\epsilon$ in those coordinates. Replacing $A(h)$ there by $A(3d/R)$ affects at most $O(B+1)$ values of $d$ by the number of discontinuities. The continuous lemma after dividing by $c_\epsilon$ gives (2). For $G$ free it is the free-second-factor version. Taking supremum signs independently at the free endpoint gives the corresponding bound in the sum of absolute values over that endpoint.
+
+\subsection*{Approximating one reflected label}
+
+Let $0<\alpha<1$ be small, chosen later only in terms of $\delta$. For any positive prescribed function $\eta(L)$ of an integer $L$, there is an $L$ in a finite list depending only on $\alpha,\eta$ and a function $\phi$ on $[N,2N)$ with values in $[0,1]$ of the form
+\[
+                \phi(x)=\sum_j c_j e(\xi_j x),\qquad \sum |c_j|\le L,
+\]
+for real frequencies (the same formula has values in $[0,1]$ for all real $x$), such that
+\[
+ \sum_{u\in Q}\phi(u)\ge \delta^2 N/3,\quad
+ Q-\phi=b+g,\quad
+ \sum |b|\le\alpha N,\quad
+ \sup_{\xi\in\mathbb R}\Big|\sum g(u)e(\xi u)\Big|\le\eta(L)N.      \tag{3}
+\]
+All functions in the decomposition are extended by zero off $[N,2N)$, including $\phi$. We use the raw exponential formula only where explicitly indicated.
+
+Here are details. Minimize normalized squared error to $Q$ in the class of real exponential polynomials with global range $[0,1]$ and coefficient mass at most $L$, writing $E_L$ for the infimum. The constant $|Q|/N$ is allowed. A contender within $\delta^2/4$ of the infimum has the first inequality of (3) by expanding its error and discarding the nonnegative square. Choose such a contender $\phi$ with arbitrarily small additional tolerance. Starting there, while a Fourier coefficient of the residual exceeds $\eta(L)$ in normalized modulus, add the real part of the corresponding normalized Fourier coefficient times the compensating exponential. The new mean squared error decreases by at least $\eta(L)^2$ by expansion. Clip the result to $[0,1]$ and approximate this clipping on $[-2,2]$ by a real polynomial with range in $[0,1]$ there and arbitrarily small uniform error, for example by Bernstein approximation. The new function is of the same form with a controlled increase of coefficient mass, and error drops by at least $\eta(L)^2/2$. This takes at most $2/\eta(L)^2+1$ steps and gives $\psi$ of coefficient mass at most $L'$ depending only on $L,\eta(L)$. One can require $L'\ge L+1$. From a bounded list obtained by iterating this enlargement starting at one, choose $L$ with $E_L-E_{L'}\le\alpha^2/16$. Since $(\psi+\phi)/2$ is admissible at budget $L'$, the parallelogram identity gives $\sum|\phi-\psi|^2\le\alpha^2 N$ with sufficiently small initial tolerance. Take $g=Q-\psi,\ b=\psi-\phi$.
+
+To keep the zero extension when separating variables, replace the cutoff $1_{[N,2N)}(w')$ in $\phi(w')$ by a trigonometric polynomial in $w'/N$ with period 16, values in $[0,1]$, and $L^1([-8,8])$ error at most $\gamma$. This uses a Fejér mean of the indicator of $[1,2)$ on that circle. On the integer mesh the normalized sum of errors is at most $2\gamma$ for large $N$. The product with the raw formula has coefficient mass at most $C_\gamma L$. For $w'=u+4d$ with $u\in Q$, $|3d|\le R$ it only changes any weighted sum of absolute errors by $O(\gamma NR)$, since each $w'$ occurs for $O(R)$ pairs. The same holds for $w=u-d$. All absolute constants below are uniform in $L,K,J$ unless indicated.
+
+\subsection*{Comparing the two degrees}
+
+Use weights
+\[
+ W_t(u,v)= A_*(3d/R) Q(u)Q(u+3d)Q(u-d)\phi(u+4d),\qquad v=u+3d
+\]
+and zero on other pairs. Delete the exceptional $d$ for which $6d-e$ is not late. This costs $O((\beta+2^{-P})NR)$ in total mass. Delete also the $o(N^2)$ exceptional pairs that form fours. At cost $o(NR)$ the retained edges now force $v\prec u$.
+
+In the two degree functions, in the sum of absolute values over the vertex, we may first replace $A_*$ by $(p_{a+K-1+P}/4)1_{[-1,1]}$. The error averaged over the scales after normalizing by $NR$ is at most
+\[
+ O(\beta+2^{-P}+\gamma)+
+ O(C_\gamma L)\big(o_{K\to\infty}(1)+O(2^{-P}+1/\min_t R)\big)
+\]
+by (2), after approximating the cutoff of $\phi$ as above. Indeed each exponential in $u+4d=(4v-u)/3$ separates into factors at $u$ and $v$, and we test with arbitrary signs at one endpoint.
+
+After that replacement we may replace $Q(u-d)$ by $\phi(u-d)$ in each degree function with normalized error
+\[
+                O(\alpha+\gamma)+ O(C_\gamma C_{\gamma,J} L\,2^J\eta(L)).
+\]
+The $b$ term costs $O(\alpha)$ by multiplicity without expanding the other factor. For the $g$ term expand the cutoff approximation to $\phi(u+4d)$. The restriction $|v-u|\le R$ can itself be approximated by a trigonometric polynomial in $(v-u)/N$ on the same circle with mesh error at most $\gamma 2^{-J}$ in normalized sum, and coefficient mass bounded by some $C_{\gamma,J}$. First approximate the cutoff in $\phi(u+4d)$ under the exact restriction, then approximate the restriction, before expanding either factor. Its error costs $O(\gamma)$ before expanding either factor, since all other factors are bounded by one. For each separated term, the identity $4u-v=3w$ gives
+\[
+        \left|\sum_{4u-v=3w} F(u)G(v)g(w)\right|\le \eta(L)N^2
+\]
+by Fourier orthogonality and Cauchy--Schwarz on the unit circle, using $\|F\|_2,\|G\|_2\le\sqrt N$ on the integer interval, with the free test sign included. Division by $NR$ costs at most $2^J$ relative to $N^2$.
+
+The resulting graph has weights
+\[
+ \tfrac14 p_{a+K-1+P}\,1_{|3d|\le R} Q(u)Q(v)\phi(u-d)\phi(u+4d).
+\]
+It is exactly symmetric, since swapping $u,v$ exchanges the two reflected labels. Its mass is at least $c_\delta NR$ for some positive constant. Indeed (3) gives $\gg_\delta N$ labels in $Q$ where $\phi\ge\delta^2/6$. Count six-term arithmetic progressions in that set, taking positions $0,1,4,5$ as $w,u,v,w'$. Partition $[N,2N)$ into intervals of length $\lfloor R/4\rfloor$ (and at most one shorter piece, which can instead be merged with its predecessor). A fixed fraction of the full size intervals, allowing the merged one, have density bounded below. On each use the quantitative counting consequence of Szemerédi's theorem for fixed density, giving $\gg_\delta R^2$ progressions. They have $3d\le R$. Each pair $u,v$ determines the progression.
+
+Choose the tolerances for the graph fact first using $c_\delta/2$, then $\alpha,\gamma,\beta$ small. Given $L$ choose $K,P$ large for the first error bound, then $J$ for the late labels, then $\eta(L)$ small enough for the second bound. This specifies the whole function needed in (3). The finite list there is independent of $N$, so the three estimates apply for all sufficiently large $N$. Some scale has both normalized degree errors sufficiently small. The original directed graph with the deletions violates the graph fact. This proves the claimed comparison.\hfill$\square$
+
+
+
+\section{Three dilation inequalities imply equality}\label{transport}
+
+Let $N=N_n\to\infty$ be a sequence of positive integers. Let $f=f_n$ be indicators on the positive integers. Here a relation holds locally almost everywhere if for every fixed $0<a<b<\infty$ at most $o(N)$ integers $z\in[aN,bN)$ are exceptions. Suppose
+\[
+ f(2z)\ge f(z),\qquad f(2z+1)\ge f(z),\qquad f(Tz)\le f(z),\qquad Tz=\lceil 3z/2\rceil
+ \tag{1}
+\]
+locally almost everywhere. Then \textbf{all three relations are equalities locally almost everywhere}. Also $f(z+1)=f(z)$ and $f(3z)=f(z)$ in the same sense.
+
+We use a finite rule that preserves logarithmic counting measure up to boundary effects. It resolves the loss of the residue 1 modulo 3 in the range of T.
+
+\subsection*{Rule}
+
+For input $x=9q+r$ use the rows of Table~1 with first entry $r$. A row $(r,l,y,w,p)$ means that with probability $w/12$ we move to $m q+y$ with $m=2^{2+l}$. The word $p$ contains exactly $l$ child steps labelled 0 or 1 and two letters T, each of which denotes applying the \textbf{inverse} of T, namely $x\mapsto\lfloor(2x+1)/3\rfloor$ when $x\not\equiv1\bmod3$. It works for all $q$, since the current coefficient of $q$ is divisible by 3 before each inverse (it is $9\cdot2^k$ or $6\cdot2^k$) and the final coefficient is $m$. The word proves that the indicator cannot decrease, apart from $o(N)$ failures per fixed compact interval in rescaled coordinates. All intermediate maps here have bounded multiplicity and all intermediate labels are in a fixed compact interval in those coordinates.
+
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrl@{\hspace{12mm}}rrrrl}\toprule
+$r$&$l$&$y$&$w$&$p$&$r$&$l$&$y$&$w$&$p$\\\midrule
+0 & 0 & 0 & 7 & \texttt{TT} & 4 & 2 & 7 & 5 & \texttt{01TT}\\
+0 & 2 & 0 & 5 & \texttt{00TT} & 5 & 0 & 2 & 7 & \texttt{TT}\\
+1 & 1 & 1 & 12 & \texttt{1TT} & 5 & 2 & 8 & 5 & \texttt{T00T}\\
+2 & 1 & 2 & 10 & \texttt{1TT} & 6 & 1 & 5 & 12 & \texttt{0TT}\\
+2 & 2 & 4 & 2 & \texttt{1T0T} & 7 & 1 & 6 & 10 & \texttt{0TT}\\
+3 & 0 & 1 & 3 & \texttt{TT} & 7 & 2 & 12 & 2 & \texttt{0T0T}\\
+3 & 1 & 3 & 9 & \texttt{T1T} & 8 & 0 & 3 & 7 & \texttt{TT}\\
+4 & 1 & 3 & 1 & \texttt{0TT} & 8 & 2 & 15 & 5 & \texttt{11TT}\\
+4 & 1 & 4 & 6 & \texttt{1TT} &  &  &  &  & \texttt{}\\
+\bottomrule\end{tabular}
+\caption{Read each word from left to right. The two halves list separate rules.}
+\end{table}
+
+A direct sum gives
+\[
+ \sum_{l,y} w_{r,l,y}=12,\qquad
+ \sum_{r,l,y:\ z\equiv y\bmod m}m\,w_{r,l,y}=108
+ \quad (z=0,\ldots,15),\qquad
+ \sum_{r,l,y}l\,w_{r,l,y}=108.
+\]
+The second sum is periodic modulo 16. The total weight is 108. In particular the weighted mean of $\log(m/9)$ is $\log(8/9)<0$.
+
+\subsection*{Logarithmic mass}
+
+For any integer $j$ put
+\[
+ B_j(f)=\sum_{2^jN\le z<2^{j+1}N} f(z)/z.
+\]
+Pass to a diagonal subsequence on which each mass has a limit $B_j$ and all analogous sums on subintervals with rational rescaled endpoints, with or without a fixed residue restriction, have limits. Every sequence admits such a subsequence. By the first two inequalities in (1),
+\[
+ B_{j+1}(f)-B_j(f)=
+ \sum_{2^jN\le z<2^{j+1}N}
+ \frac{f(2z)+f(2z+1)-2f(z)}{2z}+o(1).
+\]
+The endpoints rounded to integers cost $O_j(1/N)$. Hence $B_j$ is nondecreasing. Write $B_\pm$ for its limits at $\pm\infty$. At each end the discrepancies in the child comparisons, weighted by $1/z$, tend to zero in the iterated limit (first $n$, then $j\to\pm\infty$). The same holds for any fixed number of child generations by a finite telescoping argument. It follows that for each fixed modulus $d$, on any subinterval of the $j$th annulus the weighted sum on one residue is $1/d$ times the unrestricted sum up to an error tending to zero at either end. Indeed for any fixed $k$, replacing the labels by the value on their ancestor $k$ generations back costs a vanishing amount at either end. On each constant block of length $2^k$ the count differs from the proportion by at most one. Replacing the reciprocal weights by a common weight per block costs $o_n(1)$ for fixed $j,k$, including the two incomplete blocks. Now let $k\to\infty$.
+
+For $c>0$ rational, let $L_j(c)$ denote the limiting logarithmic mass from $2^jN$ to $c2^jN$ with orientation, so a shorter endpoint gives a negative sign. Define $L_{j,y,m}(c)$ likewise on the class $y\bmod m$. For fixed integers $a<b$ sum the nondecrease along the rule with weights $1/x$ on $[2^aN,2^bN)$. In a row $x'=mq+y$ we have $1/x=(m/9)/x'+O_a(1/N^2)$ and the target interval is scaled by $m/9$ up to bounded endpoint errors. Subtract the starting sum using the second identity of the rule on the unscaled target interval. Taking limits gives
+\[
+ 0\le \sum_{r,l,y} \frac{mw}{108}
+ \big[L_{b,y,m}(m/9)-L_{a,y,m}(m/9)\big].             \tag{2}
+\]
+
+At either end
+\[
+ L_{j,y,m}(c)=L_j(c)/m+o_{j\to\pm\infty}(1).
+\]
+To avoid assuming spatial constancy inside each annulus we average (2) over \textbf{continuous} logarithmic boundary phases. More precisely, we may multiply both endpoints by $2^s$ for $0\le s\le1$. All limiting masses exist for these real endpoints by the bound on mass of intervals by log length plus $o_n(1)$, using rational approximation. The proof of (2) is unchanged. The residue approximation is uniform in $s$ by the block estimate, and for each row uses only a bounded number of neighbouring annuli. The unrestricted oriented mass with phase $s$ is the mass in log base two coordinates from $j+s$ to $j+s+\log_2 c$. Its integral over $s$ tends to $B_\pm\log_2 c$. To see this, integrate first the mass of one full annulus shifted by $u$, and then integrate $u$ from 0 to $\log_2 c$ with orientation. Equivalently, if $F$ is the primitive of the limit log mass, the identity is
+\[
+ \int_0^1[F(j+s+d)-F(j+s)]ds
+ =\int_0^d[F(j+u+1)-F(j+u)]du,\qquad d=\log_2 c .
+\]
+Each shifted full annulus on the right has mass tending uniformly to $B_\pm$. Indeed $F(t+1)-F(t)$ is nondecreasing on the real line. Its increment from $t$ to $t'>t$ is the limiting difference of the masses of $[2^t N,2^{t'} N)$ and its double, larger scale minus smaller, nonnegative by the child inequalities. Now squeeze between integer translates.
+
+Thus taking $a\to-\infty,\ b\to+\infty$ in the phase average yields
+\[
+ 0\le (B_+-B_-)\log_2(8/9).
+\]
+Consequently $B_j$ is constant. By the nonnegativity in the child identities this gives equality locally almost everywhere for both children. In particular $f(z+1)=f(z)$ locally almost everywhere, by the same block argument as above.
+
+For the third equality consider the limiting log-coordinate mass measure, now periodic of period one by the child equalities on every subinterval. By the bounded shift estimate, or residue uniformity on all subintervals at modulus 3, the sum of $f(Tz)/z$ over an annulus has the same limit as the sum of $f(w)/w$ over the annulus scaled by $3/2$. Indeed the image is two residues out of three and the weights gain a factor $3/2$. Periodicity makes the difference zero. By (1) this proves the third equality. Since $T(2z)=3z$, the last claim follows. The argument on diagonal subsequences implies the conclusion on the original sequence.
+
+
+
+\section{Dilation invariance forces uniformity of order three}\label{dilation}
+
+\subsection*{Setting}
+
+Write $e(t)=\exp(2\pi i t)$ and $G=\{2^a3^b:a,b\in\mathbb Z\}$. This is dense in the positive reals since $\log 2/\log 3$ is irrational. Suppose $F_n$ are measurable complex functions of modulus at most one on $[1,2]$, with $\int_1^2 F_n=o(1)$ and, for every fixed $r\in G$,
+\[
+ \int_{[1,2]\cap r^{-1}[1,2]}|F_n(rx)-F_n(x)|\,dx=o(1).\tag{1}
+\]
+Extend $F_n$ by zero to the line or to the circle $\mathbb R/8\mathbb Z$, as specified below. All limits are as $n\to\infty$.
+
+\textbf{Lemma.} On the circle with normalized Haar measure, $\|F_n\|_{U^3}=o(1)$.
+
+\subsubsection*{Linear Fourier coefficients}
+
+All weak limits on $[1,2]$ are zero. Indeed any subsequential weak limit $F$ in $L^2$ satisfies $F(rx)=F(x)$ a.e. on each overlap by (1). In logarithmic coordinates it is invariant on overlaps under a dense group of translations, hence all translations by continuity of translation in $L^1$ after extension by zero. Integration in the translation parameter gives a.e. constancy. The mean is zero, proving the claim by weak compactness.
+
+The unnormalized real-line transform $\widehat F_n(\xi)=\int F_n(t)e(-\xi t)dt$ satisfies
+\[
+ \sup_{\xi\in\mathbb R}|\widehat F_n(\xi)|=o(1).\tag{2}
+\]
+Otherwise take frequencies $\xi_n$ with modulus of the coefficient at least $c>0$ along a subsequence. They escape every bounded interval by weak convergence and uniform Lipschitz continuity. For $r\in G\cap[1,1+\eta]$, (1) gives $\|F_n(r\cdot)-F_n\|_1\le 4\eta+o(1)$ on the line. Thus after scaling and choosing $\eta$ small in terms of $c$, the coefficients at $\xi_n/r$ have modulus at least $c/2$ for every fixed finite list of such $r$, for large $n$. The corresponding unit exponentials on $[1,2]$ are asymptotically orthogonal for each fixed list of distinct $r$. Their Gram matrix tends to the identity, so the sum of the squared coefficients is at most $1+o(1)$. The list can be arbitrarily long, proving (2).
+
+\subsubsection*{Spectra of derivatives}
+
+Abbreviate $F=F_n$ and use the real-line integral
+\[
+ D(h,\xi)=\int F(t+h)\overline{F(t)}e(-\xi t)\,dt.
+\]
+For each $h$, $\sum_{\ell\in\mathbb Z}|D(h,\ell/8)|^2\le 8$ by Parseval. Suppose along a subsequence that $\|F\|_{U^3}$ stays bounded below. By the identity $\|F\|_{U^3}^8=\int \|F(\cdot+h)\overline F\|_{U^2}^4\,dh$ on the circle, and $U^2$ being the Fourier $\ell^4$ norm, we have
+\[
+ \int_{-1}^1\sum_{\ell\in\mathbb Z}|D(h,\ell/8)|^4\,dh\gg1.
+\]
+Here the constants absorb normalization by 8. The derivatives vanish for $1<|h|\le4$ and do not wrap for $|h|\le1$. Consequently there is $c>0$ such that a set of $h\in[-1,1]$ of measure $\gg1$ has some coefficient of modulus $\ge 2c$. Choose a mesh $1/N$, $N=N_n\to\infty$ as fine as needed that $\|F(\cdot+z)-F\|_1\le1/n$ for $|z|\le 2/N$. This is allowed separately for each $F$ by continuity of translation. It follows that for $\gg N$ distinct integers $j\in[-N,N]$ we can choose an integer $\ell_j$ with
+\[
+ |D(j/N,\ell_j/8)|\ge c.
+\]
+
+Put $\Gamma_0=\{(j,\ell_j)\}\subset\mathbb Z^2$. Choose phases $b_j$ to make $b_j D(j/N,\ell_j/8)$ positive real. Applying Cauchy--Schwarz in $t$ to
+\[
+ \int\overline{F(t)}\sum_j b_j F(t+j/N)e(-\ell_j t/8)\,dt\gg N
+\]
+and expanding the square gives, after translating $t$ by $j'/N$ in each pair,
+\[
+ \sum_{j,j'}|D((j-j')/N,(\ell_j-\ell_{j'})/8)|\gg N^2.
+\]
+Therefore $\gg N^2$ differences, counted with multiplicity, lie in a set of size $O(N)$ by the preceding Parseval bound. Cauchy--Schwarz gives additive energy $E(\Gamma_0)\gg N^3$. By Balog--Szemerédi--Gowers and the Plünnecke--Ruzsa inequalities there is $\Gamma\subseteq\Gamma_0$ with $|\Gamma|\gg N$ and
+\[
+ |u\Gamma-v\Gamma|\ll_{u,v}N
+\]
+for every fixed pair of positive integers $u,v$, where this notation denotes iterated sumsets. All constants are independent of $n$. See \cite{zhao}.
+
+\subsubsection*{Incompatible scalings}
+
+For every fixed $r\in G\cap[1,1+\eta]$ and $(j,\ell)\in\Gamma$,
+\[
+ |D(rj/N,\ell/(8r))|\ge c/2
+\]
+for small enough $\eta$ and large $n$. In fact substituting $t=rs$ in this integral and replacing both copies of $F(r\cdot)$ by $F$ costs at most $2r(4\eta+o(1))$, uniformly in both $j$ and $\ell$.
+
+Take a fixed integer $L$ so large in terms of $c$ that rounding frequencies to a mesh $1/(8L)$ costs at most $c/8$, by $|t|\le2$ on the support. Write
+\[
+ \Gamma_r=\{(\lfloor rj\rfloor,\lfloor L\ell/r\rfloor):(j,\ell)\in\Gamma\}.
+\]
+Each has exactly $|\Gamma|$ elements because $r\ge1$ and the first coordinates in $\Gamma$ are distinct. All $\Gamma_r$ for any fixed finite list of $r$ lie for large $n$ in
+\[
+ \{(k,l): |k|\le2N+1,\ |D(k/N,l/(8L))|\ge c/4\}.
+\]
+The cost for the shift rounding is $\le1/n$. This common set has size $O_{c,L}(N)$ by Parseval at period $8L$, with a constant independent of the list. Taking sufficiently many distinct fixed $r$ and using Cauchy--Schwarz on the multiplicity function gives two distinct values $r,s$ with $|\Gamma_r\cap\Gamma_s|\gg N$. We can pass to a subsequence fixing this pair.
+
+Write $r/s=a/b\ne1$ for positive integers $a,b$. Each coincidence of the two images comes from $p=(j,\ell),q=(j',\ell')\in\Gamma$ with
+\[
+ j'=(a/b)j+O(1),\qquad \ell'=(b/a)\ell+O(1).
+\]
+Hence $bq-ap\in b\Gamma-a\Gamma$ has bounded first coordinate and second coordinate $(b^2/a-a)\ell+O_{a,b}(1)$. In each vertical line this sumset has $O_{a,b}(1)$ points. Indeed translating any one vertical fibre by every member of $\Gamma$ gives disjoint translates contained in $(b+1)\Gamma-a\Gamma$, of size $O_{a,b}(N)$. As $b^2/a-a\ne0$, only a bounded number of integer values $\ell$ occur among these $\gg N$ coincidences. Some $\ell=\ell(n)$ therefore occurs for $\gg N$ distinct $j$. Our mesh condition implies
+\[
+ \int_{\mathbb R}|D(h,\ell/8)|^2\,dh\gg 1.
+\]
+But Plancherel in $h$ bounds this integral by $\sup|\widehat F|^2\,\|F\|_2^2=o(1)$ by (2), a contradiction proving the lemma.
+
+\subsection*{Consequence for orders}
+
+Take four disjoint sets of labels $S_{1,n},\ldots,S_{4,n}\subset[N_n,2N_n)$ with $N_n\to\infty$, such that each set precedes the next in a total order. Suppose each has density tending to $\delta_i>0$ and the functions $f_{i,n}(x)=1_{S_{i,n}}(\lfloor N_n x\rfloor)$ on $[1,2)$ satisfy (1). Subtracting $\delta_i$ on that interval gives functions to which the lemma applies. By the generalized von Neumann inequality for four-term progressions on the circle, we obtain
+\[
+ \int_{\mathbb R^2}\prod_{i=1}^4 f_{i,n}(x+(i-1)d)\,dx\,dd
+ = (\delta_1\delta_2\delta_3\delta_4)/3+o(1),
+\]
+extending by zero. Indeed four terms in $[1,2]$ modulo 8 have step in $[-1,1]$ modulo 8 and cannot wrap. The area of the set of starts and steps in the real interval is $1/3$. For the inequality, reparametrize to put the term to be estimated at $x$. To eliminate a different term at $x+jd$ for a nonzero integer $j$, average over $(x,d)\mapsto(x-jt,d+t)$, then apply Cauchy--Schwarz to remove that term. Repeat for the other two nonzero coefficients, keeping all the new shift variables independent. The resulting cube for the target function has independent Haar steps because multiplication by each of the nonzero integers preserves Haar measure, proving the bound by $U^3$.
+
+If in addition each $S_{i,n}$ has $o(N_n)$ changes between adjacent integers, rounding $x$ and $d$ down on the mesh $1/N_n$ changes the integrand only on a set of area $o(1)$. Indeed each term shifts by fewer than four mesh cells and the integral is supported in a bounded box. The integral is then the number of ordered progressions with one term per set divided by $N_n^2$, up to $o(1)$. This forces quadratically many ordered fours.
+
+The two requirements (1) and few adjacent changes hold if the bounded indicators $g_n$ are defined on all fixed positive multiples of the scale $N_n$ and agree at $u,2u,2u+1,3u$ for all but $o(N_n)$ integers $u$ in every fixed compact subinterval of $(0,\infty)$ in rescaled coordinates. For the changes, iterate the relations at $2u,2u+1$ to see that almost all blocks $[2^ku,2^k(u+1))$ are constant for each fixed $k$. The remaining boundaries have relative size $O(2^{-k})$. This also controls the rounding needed for the $3u$ relation. The rescaled equations for 2 and 3 hold in $L^1$ on compact intervals, so by finitely many substitutions they hold for every fixed $r\in G$.
+
+
+
+
+\section{Conclusion of the proof}\label{end}
+
+Use the counterexamples in Section~1 with $A,D$ positive integers. For each of the three quartile boundaries of $[N,2N)$ in occurrence order, take the initial segment of the entire order ending at the corresponding label. Extend indicators by zero off the given domain when necessary. Section~\ref{bridge} applies at all fixed multiples of $N$. The child inequalities in Section~\ref{transport} hold up to $o(N)$ exceptions directly by the hypothesis on failed comparisons. Hence the indicators agree locally almost everywhere at $u,2u,2u+1,3u$. Their successive differences, including the complement of the third inside the domain, give four ordered sets on $[N,2N)$ of limiting density $1/4$. Section~\ref{dilation} gives $(1/(3\cdot4^4)+o(1))N^2$ fours with one label in each part, a contradiction. This proves Theorem~\ref{main}.\hfill$\square$
+
+\section{Why no fixed finite collection of affine tests suffices}\label{gadgets}
+
+Let $X$ be any finite set of positive integers, $m=|X|$. If $\min X>2^m$, there is an order of $X$ that avoids every arithmetic triple while placing $2x,2x+1$ before $x$ for every such comparison present in $X$. Consequently any impossibility certificate using only a subset of the labels in $[A,B]$ must involve at least $\log_2 A$ labels. No upper bound on $B$ enters this obstruction.
+
+Index the labels by $x_i$. Form a matrix $M$ with one row $2e_i-e_j-e_k$ for every equation $2x_i=x_j+x_k$ in $X$ with distinct terms, and one row $2e_i-e_j$ for every $x_j=2x_i+e$, $e\in\{0,1\}$. Then $Mx=b$ with entries $0$ for the triple rows and $-e$ for the child rows. Every square minor of size $r$ in the augmented matrix $[M\mid b]$ has absolute value at most $2^r$. Each row in the augmented matrix is a sum of two directed incidence rows of the form $e_i-e_j$ or $e_i$, so multilinearity reduces this to the bound one for directed incidence minors. For that bound, expand along any row with at most one nonzero entry, or note that the columns sum to zero if every row still has both entries.
+
+Select an invertible submatrix of size $r=\mathrm{rank}(M)$ and solve $Mq=b$ with all coordinates outside its chosen columns zero. Consistency follows from the solution $x$. Cramer's rule gives $|q_i|\le2^r$. Thus $x-q$ is a strictly positive rational vector in the kernel. Clearing denominators gives a strictly positive integer vector $y$ with $My=0$.
+
+Order the labels lexicographically by $y_i$, then by $x_i$, in each coordinate using the binary order that favors zero at the least significant differing bit. Every child has $y_j=2y_i$ and hence precedes its parent. In a triple the three values of $y$ form an arithmetic progression, either nonconstant or constant. The binary order excludes the nonconstant case from occurrence in progression order. For the constant case the second coordinate does so. In particular there is no ordered four.
+
+A special case is a finite collection of labels $a_i n+b_i$ with $a_i>0$ for $n$ sufficiently large. Comparing first the slopes by the binary order after common scaling to integers, then the actual labels, works since all the finitely many surviving relations are identities of affine functions. The general estimate allows nonaffine, adversarially chosen labels.
+
+
+\newpage\section*{Scope and verification}
+The hypothesis that almost all child comparisons hold is local. For a listing without fours the theorem forces its failure in every interval of the indicated relative length and in every affine copy. It remains to rule out or construct listings satisfying all these failures at once.
+
+The accompanying Python scripts check the finite rule and some instances of the graph, Fourier, and finite-subset calculations. No numerical experiment is used to infer a limiting estimate.
+
+Tony Montero Canete initiated and authorized this project. OpenAI Codex (GPT-6) developed and wrote the mathematics, code and manuscript and ran the checks. Separate Codex agents reviewed the arguments adversarially. No personal verification by the submitter, human peer review or formal verification of this paper is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{problem} \href{https://erdosproblemaday.com/problem/195}{Erd\H os Problem a Day, problem 195}.
+\bibitem{aden} S. Adenwalla, \href{https://arxiv.org/abs/2211.04451}{Avoiding monotone arithmetic progressions in permutations of integers}, \emph{Discrete Math.} 347 (2024), 114183.
+\bibitem{led} A. Ledesma M\'arquez, \href{https://github.com/AbrahamCete/erdos-195-lean/tree/a5c9023/Erdos195}{Erd\H os 195 Lean}, especially \texttt{CornerFrame} and \texttt{CornerMass}, 2026.
+\bibitem{lopez} J. Lopez, \href{https://erdosproblemaday.com/submission/mjg9ve}{Opposing demands on a single ray in listings of the integers}, 2026.
+\bibitem{walk} T. Montero Canete, \href{https://github.com/mocca95/erdos-195-inversions/blob/63f306cf5076d7d3e3325735ce2dd50a45602d35/output/pdf/walk.pdf}{Two consecutive anchors and descending triples}, 2026.
+\bibitem{sz} E. Szemer\'edi, On sets of integers containing no $k$ elements in arithmetic progression, \emph{Acta Arith.} 27 (1975), 199--245.
+\bibitem{zhao} Y. Zhao, \href{https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec_full.pdf}{Graph Theory and Additive Combinatorics}, MIT 18.225, Fall 2023, Theorems 7.3.1 and 7.13.6.
+\end{thebibliography}
+\end{document}

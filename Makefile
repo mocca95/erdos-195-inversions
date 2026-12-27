@@ -93,3 +93,17 @@ walk-paper:
 	SOURCE_DATE_EPOCH=1798355700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build walk.tex >build/walk1.log
 	SOURCE_DATE_EPOCH=1798355700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build walk.tex >build/walk2.log
 	cp build/walk.pdf output/pdf/walk.pdf
+
+.PHONY: uniform uniform-tests uniform-paper
+uniform: uniform-tests uniform-paper
+uniform-tests:
+	mkdir -p build
+	$(PYTHON) -B uniform_rules.py >build/uniform_rules.txt
+	diff -u uniform_rules.txt build/uniform_rules.txt
+	$(PYTHON) -B uniform_tests.py >build/uniform_results.txt
+	diff -u uniform_checks.txt build/uniform_results.txt
+uniform-paper:
+	mkdir -p build output/pdf
+	SOURCE_DATE_EPOCH=1798358700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build uniform.tex >build/uniform1.log
+	SOURCE_DATE_EPOCH=1798358700 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build uniform.tex >build/uniform2.log
+	cp build/uniform.pdf output/pdf/uniform.pdf

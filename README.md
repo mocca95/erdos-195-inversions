@@ -1,5 +1,20 @@
 # Erdős problem 195
 
+## A uniform obstruction to two dilations
+
+**Tony Montero Canete · 27 December 2026 · Partial result**
+
+[Manuscript](output/pdf/uniform.pdf) · [LaTeX](uniform.tex) · [Transition rules](uniform_rules.txt) · [Integer check](uniform_rules.py) · [Additional tests](uniform_tests.py) · [Output](uniform_checks.txt) · [Spanish research log](RESEARCH.md)
+
+There are absolute constants $C=2^D$ and $c>0$ such that in **every** order on the integers in $[A,CA)$, for every positive integer $A$, at least one of the following holds.
+
+* There are at least $cA^2$ arithmetic progressions of four terms in occurrence order, counting both signs of the step.
+* There are at least $cA$ pairs $(x,i)$ with $i$ equal to 0 or 1 for which $x$ occurs **before** its child $2x+i$ and both are present.
+
+Consequently, a listing of all integers avoiding four must violate linearly many of the two-anchor requirements in Section 1 on every such scale and in every affine copy. Whether this can be done simultaneously remains open. The proof gives no useful numerical value for $C$. Section 8 explains why testing a fixed number of labels cannot give a uniform contradiction.
+
+Run `make uniform` with Python 3.10+ and pdfLaTeX. The Python checks use only the standard library and are separate from the proof. The previous note supplies a different bound for a positive fraction of trees and the exact threshold for lower endpoint 2.
+
 ## Two consecutive anchors and descending triples
 
 **Tony Montero Canete · 27 December 2026 · Partial result**

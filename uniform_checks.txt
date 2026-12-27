@@ -1,0 +1,3 @@
+Gadgets 780 triples 2621 child comparisons 3910
+Markov steps 384 two-step paths 6063544
+Cyclic Fourier identities 492
