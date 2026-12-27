@@ -1,0 +1,29 @@
+# A Fourier obstruction at every interior cut
+
+**Tony Montero Canete · 27 December 2026 · Partial result on [Erdős problem 195](https://erdosproblemaday.com/problem/195)**
+
+Suppose a bijection from the natural numbers onto the integers contains no four-term arithmetic progression in occurrence order, allowing either sign of the nonzero step. Fix $0<c<1/2$. In the order restricted to $[-N,N]$, consider all initial segments $L$ containing a fraction $a$ of the labels with $c\le a\le1-c$.
+
+**Theorem.** There is an $\eta>0$ such that at infinitely many radii $N=3^j$, every one of these initial segments satisfies
+
+$$
+\sup_{\xi\in\mathbb R}
+\left|\sum_{n=-N}^N (1_L(n)-a)\exp(2\pi i \xi n)\right|\ \ge\ \eta(2N+1).
+$$
+
+The radii work simultaneously for all the cuts. The frequency may depend on the cut. The proof allows $\eta$ to depend on $c$ and the listing. The same assertion holds in any fixed affine copy in its own coordinates, by restriction. The subsequences for different copies need not coincide.
+
+## Proof and example
+
+1. [Finite classification](classification.md). A cut with small Fourier coefficients splits the order into two parts. At each fixed depth, deleting a vanishing fraction of labels makes those parts follow opposite orders of the binary residue tree. The inputs include the [previous rank paper](../output/pdf/choices.pdf) and [parity separation](../output/pdf/centre.pdf).
+2. [Overlaps and pair tests](triadic.md). The tree stabilizes in overlapping windows. A label in the wrong position violates a test involving only two other labels at a time. This already rules out a square-summable sequence of normalized discrepancies. The last subsection on moving anchors is optional.
+3. [Main proof](frozen.md). Choosing a single initial profile confines the possible downward changes at all subsequent scales to a common small set, for as long as the profiles stay close. A first-exit argument ensures that they stay close forever. This contradicts Fourier uniformity.
+4. [An example with few fours through every label](barrier.md). In one genuine listing the middle cut is Fourier-uniform at every large radius, while the maximum number of ordered fours through a label in the window is $o(N)$. Some fixed label nevertheless starts infinitely many fours.
+
+Run `make profiles` from the repository root with Python 3.10 or later. The [checks](profile_checks.py) use the standard library. The [expected output](profile_checks.txt) concerns the discrete identities behind the argument. The proof of the asymptotic statements is analytic.
+
+## Remaining question
+
+This condition leaves open the case of a listing with large coefficients at those radii. To decide between three and four one must still construct an avoiding listing or prove that none exists. The example explains why uniformly small counts through individual labels alone cannot settle the issue.
+
+OpenAI Codex developed the proofs, code and text for this project, with adversarial checks by separate Codex agents. No human peer review or formal verification is claimed.

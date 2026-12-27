@@ -119,3 +119,9 @@ choices-paper:
 	SOURCE_DATE_EPOCH=1798359300 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build choices.tex >build/choices1.log
 	SOURCE_DATE_EPOCH=1798359300 pdflatex -halt-on-error -interaction=nonstopmode -output-directory build choices.tex >build/choices2.log
 	cp build/choices.pdf output/pdf/choices.pdf
+
+.PHONY: profiles
+profiles:
+	mkdir -p build
+	$(PYTHON) -B profiles/profile_checks.py >build/profile_results.txt
+	diff -u profiles/profile_checks.txt build/profile_results.txt

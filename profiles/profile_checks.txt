@@ -1,0 +1,12 @@
+Dyadic anchor configurations at depths 0..8 = 25550
+Covers by last sites giving shifts by four = 96
+Connections of the two classes modulo four = 288
+Choices of P, W, W', r0, r1 = 16
+Exact rational parent partitions = 1904
+Child cells checked = 5712
+Largest normalized cell displacement = 8
+Root witness residues and rank orientations = 65520
+Sibling witness residue configurations = 1280
+Forbidden triples (u, v, w) = [(0, 1, 1), (1, 0, 0)]
+Probability tables with denominator 12 checked = 50388
+Tables with three disagreement rates 1/2 = 256

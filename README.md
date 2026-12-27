@@ -1,5 +1,17 @@
 # Erdős problem 195
 
+## A Fourier obstruction at every interior cut
+
+**Tony Montero Canete · 27 December 2026 · Partial result**
+
+[Note and proof guide](profiles/README.md) · [Classification](profiles/classification.md) · [Pair tests](profiles/triadic.md) · [Main proof](profiles/frozen.md) · [Example](profiles/barrier.md) · [Checks](profiles/profile_checks.py)
+
+In any hypothetical avoiding listing, at infinitely many radii $N=3^j$ **every** initial segment of the order on $[-N,N]$ with density in a fixed interval $[c,1-c]$, $0<c<1/2$, has a centered Fourier sum of size at least $\eta(2N+1)$ for some frequency. The same positive $\eta$ works for all those cuts and radii but may depend on the listing and $c$. The proof uses the finite past of each label and a common exceptional set over an arbitrarily long sequence of scales.
+
+A listing with uniformly sublinear counts through each label can have Fourier-uniform middle cuts at all large radii. Its ideal two-block order avoids four exactly, but some labels then have infinitely many predecessors. The problem remains open.
+
+Run `make profiles` with Python 3.10 or later. These notes are in Markdown. The proofs use the rank and parity results below.
+
 ## Two possible ranks from linear phases
 
 **Tony Montero Canete · 27 December 2026 · Partial result**
